@@ -1,0 +1,564 @@
+/* Mobile Login Page - Optimized for Mobile */
+.login-page-mobile {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+}
+
+.login-wrapper-mobile {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.back-home-mobile {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.625rem 1rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  transition: all 0.3s ease;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.back-home-mobile:active {
+  color: var(--color-primary);
+  background: rgba(56, 189, 248, 0.15);
+  border-color: var(--color-primary);
+  transform: translateX(-2px);
+}
+
+.back-home-mobile i {
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+}
+
+.login-container-mobile {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.login-branding-mobile {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.login-logo-mobile {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.login-branding-mobile h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.login-branding-mobile p {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.login-card-mobile {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(
+    135deg,
+    rgba(18, 26, 45, 0.95) 0%,
+    rgba(30, 41, 59, 0.95) 100%
+  );
+  border: 1.5px solid rgba(56, 189, 248, 0.2);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(56, 189, 248, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  min-height: auto;
+}
+
+.login-card-mobile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.5) 25%,
+    rgba(250, 204, 21, 0.5) 50%,
+    rgba(56, 189, 248, 0.5) 75%,
+    transparent 100%
+  );
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.login-tabs-mobile {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  background: rgba(56, 189, 248, 0.08);
+  padding: 0.5rem;
+  border-radius: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.tab-mobile {
+  flex: 1;
+  padding: 0.875rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.tab-mobile i {
+  font-size: 1.1rem;
+}
+
+.tab-mobile.active {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+}
+
+.tab-mobile:active:not(.active) {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--color-text);
+}
+
+.login-form-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.form-group-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.form-group-mobile label {
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-group-mobile label i {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.form-group-mobile input {
+  padding: 1rem 1.25rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1.5px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-group-mobile input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: rgba(56, 189, 248, 0.12);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+}
+
+.form-group-mobile input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.6;
+}
+
+.form-options-mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  margin-top: -0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.checkbox-label-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.checkbox-label-mobile input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.forgot-password-mobile {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  font-size: 0.875rem;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.forgot-password-mobile:active {
+  opacity: 0.7;
+}
+
+.btn-submit-mobile {
+  padding: 1rem 1.5rem;
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}
+
+.btn-submit-mobile:active {
+  background: #0ea5e9;
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+}
+
+.btn-submit-mobile i {
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+}
+
+.btn-submit-mobile:active i {
+  transform: translateX(2px);
+}
+
+.btn-secondary-mobile {
+  padding: 1rem 1.5rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1.5px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-secondary-mobile:active {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: var(--color-primary);
+  transform: translateY(1px);
+}
+
+.signup-step-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step-indicator-mobile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.2);
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  width: 24px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-primary);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+.step-dot.completed {
+  background: rgba(56, 189, 248, 0.6);
+}
+
+.step-actions-mobile {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.step-actions-mobile .btn-submit-mobile,
+.step-actions-mobile .btn-secondary-mobile {
+  flex: 1;
+}
+
+.login-divider-mobile {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.login-divider-mobile::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.login-divider-mobile span {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(18, 26, 45, 0.95) 0%,
+    rgba(30, 41, 59, 0.95) 100%
+  );
+  padding: 0 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.social-login-mobile {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.btn-social-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1.5px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-social-mobile:active {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: var(--color-primary);
+  transform: translateY(1px);
+}
+
+.btn-social-mobile svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.signup-prompt-mobile {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.link-button-mobile,
+.link-button {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+  font-family: inherit;
+  font-size: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.link-button-mobile:active,
+.link-button:active {
+  opacity: 0.7;
+}
+
+/* Loading state */
+.btn-submit-mobile.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.btn-submit-mobile.loading i {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth transitions for form switching */
+.login-form-mobile {
+  animation: fadeIn 0.3s ease;
+}
+
+#loginForm {
+  display: flex;
+}
+
+#signupForm {
+  display: none;
+}
+
+#signupForm[style*="display: flex"] {
+  display: flex !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signup-step-mobile {
+  animation: slideIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Ensure proper spacing on smaller screens */
+@media (max-width: 375px) {
+  .login-wrapper-mobile {
+    padding: 0.75rem;
+  }
+  
+  .login-card-mobile {
+    padding: 1.75rem 1.25rem;
+  }
+  
+  .login-branding-mobile h1 {
+    font-size: 1.75rem;
+  }
+  
+  .login-logo-mobile {
+    width: 160px;
+  }
+}

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="author" content="Gabriel Telles">
+  <meta name="description" content="DevSwap - Plataforma de micro-projetos para desenvolvedores. Conecte-se, ganhe XP, badges e construa sua reputação através de entregas de qualidade.">
+  <meta name="keywords" content="desenvolvedores, micro-projetos, badges, XP, programação, freelancer, dev, projetos">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devswap.com.br/mobile/">
+  <meta property="og:title" content="DevSwap - Plataforma de Micro-Projetos para Desenvolvedores">
+  <meta property="og:description" content="Transforme seu código em oportunidades. Conecte-se com outros devs, ganhe XP, badges e construa sua reputação.">
+  <meta property="og:image" content="https://devswap.com.br/imagens/logo.svg">
+  <meta property="og:locale" content="pt_BR">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://devswap.com.br/mobile/">
+  <meta property="twitter:title" content="DevSwap - Plataforma de Micro-Projetos para Desenvolvedores">
+  <meta property="twitter:description" content="Transforme seu código em oportunidades. Conecte-se com outros devs, ganhe XP, badges e construa sua reputação.">
+  <meta property="twitter:image" content="https://devswap.com.br/imagens/logo.svg">
+  
+  <link rel="canonical" href="https://devswap.com.br/mobile/">
+  <title>DevSwap - Plataforma de Micro-Projetos para Desenvolvedores</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "DevSwap",
+    "url": "https://devswap.com.br",
+    "description": "Plataforma de micro-projetos para desenvolvedores",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://devswap.com.br/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DevSwap",
+    "url": "https://devswap.com.br",
+    "logo": "https://devswap.com.br/imagens/logo.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "contato@devswap.com.br",
+      "contactType": "customer service"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Navbar Mobile -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="#">
+          <img src="imagens/logo.svg" class="logo-img" alt="DevSwap">
+        </a>
+      </div>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+        <span class="hamburger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Recursos</a>
+      <a href="#how-it-works">Como Funciona</a>
+      <a href="#badges">Badges</a>
+      <a href="#faq">FAQ</a>
+      <a href="login.html" class="btn-secondary">Entrar</a>
+      <a href="login.html" class="btn-primary">Começar Agora</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section Mobile -->
+  <section class="hero-wrapper">
+    <div class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Transforme seu <span class="highlight">código</span> em
+          <span class="highlight-accent"> oportunidades</span>
+        </h1>
+        <p class="hero-subtitle">
+          A plataforma de micro-projetos onde devs ganham XP, badges e
+          constroem reputação real através de entregas de qualidade.
+        </p>
+        <div class="hero-actions">
+        <a href="login.html" class="btn-primary">
+          Começar Agora
+        </a>
+        <a href="#how-it-works" class="btn-secondary">
+          Saiba Mais
+        </a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <a href="#problem" class="scroll-indicator-link">
+          <div class="scroll-dot"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section id="problem" class="problem-section">
+    <div class="container">
+      <div class="problem-content">
+        <div class="problem-visual">
+          <i class="ti ti-alert-triangle problem-icon"></i>
+        </div>
+        <div class="problem-text">
+          <h2 class="section-title-left">O Problema</h2>
+          <p class="problem-description">
+            Você é um <strong>desenvolvedor sênior</strong> com uma agenda lotada. 
+            Projetos se acumulam, prazos apertam e você precisa escolher: 
+            <span class="highlight-text">recusar oportunidades</span> ou 
+            <span class="highlight-text">entregar com qualidade comprometida</span>.
+          </p>
+          <p class="problem-description">
+            Recusar projetos significa perder receita. Aceitar todos significa 
+            estresse, burnout e qualidade duvidosa. Não há como ganhar.
+          </p>
+          <div class="problem-stats">
+            <div class="stat-item">
+              <div class="stat-number">73%</div>
+              <div class="stat-label">dos devs sênior recusam projetos por falta de tempo</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">R$ 2.4M</div>
+              <div class="stat-label">em oportunidades perdidas anualmente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section id="solution" class="solution-section">
+    <div class="container">
+      <div class="solution-content">
+        <div class="solution-text">
+          <h2 class="section-title-left">A Solução DevSwap</h2>
+          <p class="solution-description">
+            <strong>Não recuse mais projetos.</strong> Publique na DevSwap e deixe 
+            que desenvolvedores em crescimento trabalhem neles. Você mantém a 
+            receita, eles ganham experiência real e todos saem ganhando.
+          </p>
+          <div class="solution-benefits">
+            <div class="benefit-item">
+              <i class="ti ti-check benefit-icon"></i>
+              <div>
+                <h3>Para Devs Sênior</h3>
+                <p>Monetize projetos que não tem tempo para fazer, sem perder qualidade ou reputação</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <i class="ti ti-arrow-up benefit-icon"></i>
+              <div>
+                <h3>Para Devs em Crescimento</h3>
+                <p>Ganhe experiência real, construa portfólio e receba por projetos de verdade</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <i class="ti ti-users benefit-icon"></i>
+              <div>
+                <h3>Para o Mercado</h3>
+                <p>Mais projetos entregues, mais desenvolvedores qualificados, ecossistema mais forte</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="solution-visual">
+          <div class="solution-card">
+            <div class="solution-card-glow"></div>
+            <div class="solution-card-content">
+              <div class="solution-icon-wrapper">
+                <i class="ti ti-arrows-exchange solution-icon"></i>
+                <div class="solution-icon-ring"></div>
+              </div>
+              <h3>Win-Win-Win</h3>
+              <p>Todos ganham: você, o dev júnior e o mercado</p>
+              <div class="solution-badges">
+                <svg class="solution-cycle" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="gradient-senior-junior-mobile" x1="50%" y1="8%" x2="90%" y2="92%">
+                      <stop offset="0%" style="stop-color:rgba(56, 189, 248, 0.7);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(250, 204, 21, 0.7);stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-junior-mercado-mobile" x1="90%" y1="92%" x2="10%" y2="92%">
+                      <stop offset="0%" style="stop-color:rgba(250, 204, 21, 0.7);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(34, 197, 94, 0.7);stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-mercado-senior-mobile" x1="10%" y1="92%" x2="50%" y2="8%">
+                      <stop offset="0%" style="stop-color:rgba(34, 197, 94, 0.7);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(56, 189, 248, 0.7);stop-opacity:1" />
+                    </linearGradient>
+                  </defs>
+                  <path class="cycle-path cycle-path-1" d="M 50 8 Q 75 50 90 92" 
+                        stroke="url(#gradient-senior-junior-mobile)" 
+                        stroke-width="2" 
+                        fill="none" 
+                        stroke-linecap="round"/>
+                  <path class="cycle-path cycle-path-2" d="M 90 92 Q 50 98 10 92" 
+                        stroke="url(#gradient-junior-mercado-mobile)" 
+                        stroke-width="2" 
+                        fill="none" 
+                        stroke-linecap="round"/>
+                  <path class="cycle-path cycle-path-3" d="M 10 92 Q 25 50 50 8" 
+                        stroke="url(#gradient-mercado-senior-mobile)" 
+                        stroke-width="2" 
+                        fill="none" 
+                        stroke-linecap="round"/>
+                </svg>
+                <span class="solution-badge solution-badge-senior">Sênior</span>
+                <span class="solution-badge solution-badge-junior">Júnior</span>
+                <span class="solution-badge solution-badge-mercado">Mercado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">Por que DevSwap?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="ti ti-trophy feature-icon"></i>
+          <h3>Sistema de Badges</h3>
+          <p>
+            Ganhe reconhecimento real. De "Iniciante" a "Lobo Solitário",
+            cada badge abre novas oportunidades.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-currency-dollar feature-icon"></i>
+          <h3>Pagamento Garantido</h3>
+          <p>
+            O dinheiro fica em escrow. Você recebe assim que o projeto é
+            aceito, sem surpresas.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-bolt feature-icon"></i>
+          <h3>Milestones Flexíveis</h3>
+          <p>
+            Projetos divididos em etapas. Receba conforme entrega: 25%,
+            50%, 75%, 100%.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-shield feature-icon"></i>
+          <h3>Sistema de Reputação</h3>
+          <p>
+            Avaliações reais de contratantes. Construa seu portfólio com
+            projetos reais e feedbacks autênticos.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-certificate feature-icon"></i>
+          <h3>Certificados Especializados</h3>
+          <p>
+            A cada 10 projetos em uma tecnologia, ganhe um certificado de
+            especialista baseado em entregas reais.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-scale feature-icon"></i>
+          <h3>Arbitragem Técnica</h3>
+          <p>
+            Disputas resolvidas por devs experientes. Sistema justo e
+            transparente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">Como Funciona</h2>
+      <div class="steps-timeline">
+        <div class="step-card">
+          <div class="step-icon-wrapper">
+            <i class="ti ti-clipboard-check step-icon"></i>
+            <span class="step-number">1</span>
+          </div>
+          <div class="step-content">
+            <h3>Passe no Teste</h3>
+            <p>
+              Faça o teste técnico automatizado e ganhe seu badge de
+              "Iniciante"
+            </p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-icon-wrapper">
+            <i class="ti ti-folder-search step-icon"></i>
+            <span class="step-number">2</span>
+          </div>
+          <div class="step-content">
+            <h3>Escolha Projetos</h3>
+            <p>
+              Explore projetos disponíveis e candidate-se aos que fazem
+              sentido para você
+            </p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-icon-wrapper">
+            <i class="ti ti-rocket step-icon"></i>
+            <span class="step-number">3</span>
+          </div>
+          <div class="step-content">
+            <h3>Entregue Qualidade</h3>
+            <p>
+              Desenvolva, entregue e receba avaliações. Ganhe XP e suba de
+              nível
+            </p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-icon-wrapper">
+            <i class="ti ti-trending-up step-icon"></i>
+            <span class="step-number">4</span>
+          </div>
+          <div class="step-content">
+            <h3>Evolua</h3>
+            <p>
+              Acumule projetos, ganhe badges e desbloqueie oportunidades
+              maiores
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Badges Section -->
+  <section id="badges" class="badges-section">
+    <div class="container">
+      <h2 class="section-title">Sistema de Badges</h2>
+      <div class="badges-grid">
+        <div class="badge-card">
+          <i class="ti ti-seeding badge-icon"></i>
+          <h3>Iniciante</h3>
+          <p class="badge-requirement">O Selo de Potencial</p>
+          <p class="badge-description">
+            Ganhe ao passar no teste técnico. Permite aplicar para projetos
+            iniciais.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-star badge-icon"></i>
+          <h3>Promessa</h3>
+          <p class="badge-requirement">5 projetos + 4.5 estrelas</p>
+          <p class="badge-description">
+            Você está no caminho certo. Projetos de qualidade média
+            desbloqueados.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-flame badge-icon"></i>
+          <h3>Sabe o que faz</h3>
+          <p class="badge-requirement">20 projetos entregues</p>
+          <p class="badge-description">
+            Experiência comprovada. Acesso a projetos mais complexos e
+            bem pagos.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-crown badge-icon"></i>
+          <h3>Lobo Solitário</h3>
+          <p class="badge-requirement">50 projetos + 0 advertências</p>
+          <p class="badge-description">
+            Elite da plataforma. Pode arbitrar disputas e acessar projetos
+            premium.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-bolt badge-icon"></i>
+          <h3>Relâmpago</h3>
+          <p class="badge-requirement">10 entregas antes do prazo</p>
+          <p class="badge-description">
+            Velocidade e eficiência comprovadas. Acesso a projetos com prazos
+            apertados e bônus de pontualidade.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-stack badge-icon"></i>
+          <h3>Mestre de Stack</h3>
+          <p class="badge-requirement">15 projetos na mesma tecnologia</p>
+          <p class="badge-description">
+            Especialista reconhecido. Projetos premium na sua stack favorita e
+            prioridade em vagas especializadas.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-users badge-icon"></i>
+          <h3>Mentor</h3>
+          <p class="badge-requirement">Ajudou 5 devs iniciantes</p>
+          <p class="badge-description">
+            Líder da comunidade. Ganhe comissão ao orientar novos devs e
+            desbloqueie projetos de mentoria pagos.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-award badge-icon"></i>
+          <h3>Perfeccionista</h3>
+          <p class="badge-requirement">10 projetos com 5 estrelas</p>
+          <p class="badge-description">
+            Qualidade impecável. Acesso exclusivo a projetos de alto padrão e
+            clientes premium que valorizam excelência.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-mountain badge-icon"></i>
+          <h3>Gigante</h3>
+          <p class="badge-requirement">5 projetos grandes concluídos</p>
+          <p class="badge-description">
+            Capacidade para grandes desafios. Projetos enterprise e equipes
+            técnicas reconhecem sua capacidade de escala.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-rocket badge-icon"></i>
+          <h3>Estrela Ascendente</h3>
+          <p class="badge-requirement">3 meses ativo + 15 projetos</p>
+          <p class="badge-description">
+            Crescimento acelerado. Badge temporário que mostra dedicação e
+            potencial para alcançar os níveis mais altos.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-shield-check badge-icon"></i>
+          <h3>Confiável</h3>
+          <p class="badge-requirement">30 projetos sem rejeição</p>
+          <p class="badge-description">
+            Confiança absoluta. Clientes priorizam você para projetos críticos
+            e você recebe propostas diretas.
+          </p>
+        </div>
+        <div class="badge-card">
+          <i class="ti ti-palette badge-icon"></i>
+          <h3>Versátil</h3>
+          <p class="badge-requirement">Projetos em 5 tecnologias diferentes</p>
+          <p class="badge-description">
+            Adaptabilidade total. Mostre que domina múltiplas stacks e acesse
+            projetos diversos e desafiadores.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Como funciona a seleção de desenvolvedores para os projetos?</span>
+            <i class="ti ti-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Quando você publica um projeto, desenvolvedores interessados se candidatam. 
+              Você vê o perfil completo: badges, avaliações, portfólio e histórico. 
+              A escolha é sua, baseada em quem melhor se encaixa no projeto.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Como é garantida a qualidade do trabalho entregue?</span>
+            <i class="ti ti-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              O sistema de badges e reputação garante que apenas devs qualificados 
+              acessem projetos. Além disso, você pode revisar o código antes de 
+              aceitar a entrega. Se houver problemas, há um sistema de arbitragem 
+              técnica com devs experientes.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Quanto custa publicar um projeto na plataforma?</span>
+            <i class="ti ti-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Você define o valor do projeto e ele fica em escrow (garantia). 
+              A plataforma cobra uma pequena taxa apenas quando o projeto é aceito 
+              e o pagamento é liberado. Se o projeto não for aceito, você recebe 
+              o reembolso completo.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Posso acompanhar o progresso do projeto em tempo real?</span>
+            <i class="ti ti-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sim! A plataforma oferece um sistema de milestones onde você pode 
+              acompanhar cada etapa do desenvolvimento. O dev pode atualizar o 
+              progresso e você pode solicitar ajustes quando necessário.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>E se o desenvolvedor abandonar o projeto?</span>
+            <i class="ti ti-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              O sistema de reputação penaliza devs que abandonam projetos. 
+              Você recebe o reembolso e pode republicar o projeto. O dev recebe 
+              uma advertência que afeta sua reputação e acesso a projetos futuros.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Como funciona o sistema de badges e XP?</span>
+            <i class="ti ti-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Desenvolvedores ganham XP ao completar projetos e receber avaliações 
+              positivas. Com XP suficiente, eles desbloqueiam badges que abrem 
+              acesso a projetos mais complexos e bem pagos. É um sistema de 
+              progressão baseado em entregas reais.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Pronto para começar sua jornada?</h2>
+        <p>
+          Junte-se a desenvolvedores que estão transformando código em
+          carreira
+        </p>
+        <a href="login.html" class="btn-cta">
+          Criar Conta Agora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <a href="#">
+            <img src="imagens/logo.svg" class="footer-logo-img" alt="DevSwap Logo">
+          </a>
+        </div>
+        <div class="footer-links-container">
+          <div class="footer-column">
+            <h4>Plataforma</h4>
+            <div class="footer-links">
+              <a href="#features">Recursos</a>
+              <a href="#how-it-works">Como Funciona</a>
+              <a href="#badges">Badges</a>
+              <a href="#faq">FAQ</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h4>Para Devs</h4>
+            <div class="footer-links">
+              <a href="#problem">O Problema</a>
+              <a href="#solution">A Solução</a>
+              <a href="login.html">Login</a>
+              <a href="login.html">Cadastrar</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <a href="legal/termos-de-uso.html">Termos de Uso</a>
+              <a href="legal/politica-de-privacidade.html">Política de Privacidade</a>
+              <a href="legal/contato.html">Contato</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 DevSwap. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function toggleFaq(button) {
+      const faqItem = button.parentElement;
+      const answer = faqItem.querySelector('.faq-answer');
+      const icon = button.querySelector('.faq-icon');
+      
+      const isOpen = faqItem.classList.contains('active');
+      
+      // Close all FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+      });
+      
+      // Open clicked item if it wasn't open
+      if (!isOpen) {
+        faqItem.classList.add('active');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+let isLogin = true;
+let currentSignupStep = 1;
+const totalSignupSteps = 3;
+
+function switchToLogin() {
+  isLogin = true;
+  currentSignupStep = 1;
+  
+  // Update tabs
+  document.getElementById('loginTab').classList.add('active');
+  document.getElementById('signupTab').classList.remove('active');
+  
+  // Show/hide forms
+  document.getElementById('loginForm').style.display = 'flex';
+  document.getElementById('signupForm').style.display = 'none';
+  
+  // Reset signup form
+  resetSignupForm();
+  
+  // Update prompt
+  document.getElementById('signupPrompt').innerHTML = 
+    'Não tem uma conta? <button type="button" class="link-button" onclick="switchToSignup()">Cadastre-se</button>';
+  
+  // Clear login form
+  document.getElementById('loginForm').reset();
+}
+
+function switchToSignup() {
+  isLogin = false;
+  currentSignupStep = 1;
+  
+  // Update tabs
+  document.getElementById('loginTab').classList.remove('active');
+  document.getElementById('signupTab').classList.add('active');
+  
+  // Show/hide forms
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('signupForm').style.display = 'flex';
+  
+  // Show first step
+  showSignupStep(1);
+  
+  // Update prompt
+  document.getElementById('signupPrompt').innerHTML = 
+    'Já tem uma conta? <button type="button" class="link-button" onclick="switchToLogin()">Entrar</button>';
+  
+  // Clear login form
+  document.getElementById('loginForm').reset();
+}
+
+function showSignupStep(step) {
+  // Hide all steps
+  for (let i = 1; i <= totalSignupSteps; i++) {
+    document.getElementById(`signupStep${i}`).style.display = 'none';
+  }
+  
+  // Show current step
+  document.getElementById(`signupStep${step}`).style.display = 'flex';
+  currentSignupStep = step;
+}
+
+function nextSignupStep() {
+  // Validate current step
+  if (!validateCurrentStep()) {
+    return;
+  }
+  
+  if (currentSignupStep < totalSignupSteps) {
+    showSignupStep(currentSignupStep + 1);
+  }
+}
+
+function prevSignupStep() {
+  if (currentSignupStep > 1) {
+    showSignupStep(currentSignupStep - 1);
+  }
+}
+
+function validateCurrentStep() {
+  switch (currentSignupStep) {
+    case 1:
+      const name = document.getElementById('signupName').value.trim();
+      if (!name) {
+        alert('Por favor, preencha seu nome completo.');
+        return false;
+      }
+      return true;
+      
+    case 2:
+      const email = document.getElementById('signupEmail').value.trim();
+      if (!email) {
+        alert('Por favor, preencha seu e-mail.');
+        return false;
+      }
+      // Basic email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Por favor, insira um e-mail válido.');
+        return false;
+      }
+      return true;
+      
+    case 3:
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+      
+      if (!password || !confirmPassword) {
+        alert('Por favor, preencha ambos os campos de senha.');
+        return false;
+      }
+      
+      if (password.length < 6) {
+        alert('A senha deve ter pelo menos 6 caracteres.');
+        return false;
+      }
+      
+      if (password !== confirmPassword) {
+        alert('As senhas não coincidem.');
+        return false;
+      }
+      return true;
+      
+    default:
+      return true;
+  }
+}
+
+function resetSignupForm() {
+  document.getElementById('signupForm').reset();
+  showSignupStep(1);
+}
+
+function handleSubmit(event) {
+  event.preventDefault();
+  
+  const formData = new FormData(event.target);
+  const data = Object.fromEntries(formData);
+  
+  console.log('Login:', data);
+  // Aqui você implementaria a lógica de login
+  alert('Funcionalidade de login será implementada em breve!');
+}
+
+function handleSignupSubmit(event) {
+  event.preventDefault();
+  
+  // Validate last step
+  if (!validateCurrentStep()) {
+    return;
+  }
+  
+  const formData = new FormData(event.target);
+  const data = Object.fromEntries(formData);
+  
+  console.log('Cadastro:', data);
+  // Aqui você implementaria a lógica de cadastro
+  alert('Funcionalidade de cadastro será implementada em breve!');
+}

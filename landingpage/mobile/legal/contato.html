@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="Entre em contato com a DevSwap - Suporte, dúvidas e informações sobre nossa plataforma de micro-projetos para desenvolvedores.">
+  <meta name="author" content="Gabriel Telles">
+  <meta name="robots" content="index, follow">
+  <title>Contato - DevSwap</title>
+  <link rel="canonical" href="https://devswap.com.br/mobile/legal/contato.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="legal-mobile.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+  <!-- Navbar Mobile -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../imagens/logo.svg" class="logo-img" alt="DevSwap Logo">
+        </a>
+      </div>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+        <span class="hamburger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Voltar ao Início</a>
+      <a href="../login.html" class="btn-primary">Entrar</a>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="legal-section">
+    <div class="container">
+      <div class="legal-content">
+        <h1>Contato</h1>
+        <p class="legal-updated">Entre em contato conosco através dos canais abaixo</p>
+
+        <div class="contact-layout">
+          <!-- Contact Information -->
+          <div class="contact-info-modern">
+            <h2>Informações de Contato</h2>
+            
+            <div class="contact-grid">
+              <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                  <i class="ti ti-mail"></i>
+                </div>
+                <h3>E-mail Geral</h3>
+                <p>Para dúvidas gerais e informações sobre a plataforma</p>
+                <a href="mailto:contato@devswap.com.br" class="contact-link">
+                  contato@devswap.com.br
+                  <i class="ti ti-external-link"></i>
+                </a>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                  <i class="ti ti-headset"></i>
+                </div>
+                <h3>Suporte Técnico</h3>
+                <p>Ajuda com problemas técnicos e uso da plataforma</p>
+                <a href="mailto:suporte@devswap.com.br" class="contact-link">
+                  suporte@devswap.com.br
+                  <i class="ti ti-external-link"></i>
+                </a>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                  <i class="ti ti-shield-lock"></i>
+                </div>
+                <h3>Proteção de Dados</h3>
+                <p>Questões relacionadas à LGPD e privacidade</p>
+                <a href="mailto:dpo@devswap.com.br" class="contact-link">
+                  dpo@devswap.com.br
+                  <i class="ti ti-external-link"></i>
+                </a>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                  <i class="ti ti-clock"></i>
+                </div>
+                <h3>Horário de Atendimento</h3>
+                <p>Nossos horários de disponibilidade</p>
+                <div class="contact-schedule">
+                  <p><strong>Segunda a Sexta:</strong> 9h às 18h (horário de Brasília)</p>
+                  <p><strong>Finais de semana:</strong> Atendimento via e-mail</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-modern-wrapper">
+            <h2>Envie sua Mensagem</h2>
+            <p class="form-description">Preencha o formulário abaixo e retornaremos o mais breve possível</p>
+            
+            <form class="contact-form-legal" id="contactForm" action="enviar-contato.php" method="POST">
+              <div class="form-row-legal">
+                <div class="form-group-legal">
+                  <label for="name">Nome Completo *</label>
+                  <input type="text" id="name" name="name" placeholder="Seu nome completo" required>
+                </div>
+                <div class="form-group-legal">
+                  <label for="email">E-mail *</label>
+                  <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+              </div>
+
+              <div class="form-group-legal">
+                <label for="subject">Assunto *</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Selecione o assunto da sua mensagem</option>
+                  <option value="suporte">Suporte Técnico</option>
+                  <option value="duvida">Dúvida sobre a Plataforma</option>
+                  <option value="parceria">Parcerias e Negócios</option>
+                  <option value="privacidade">Privacidade e Dados</option>
+                  <option value="sugestao">Sugestões e Feedback</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+
+              <div class="form-group-legal">
+                <label for="message">Mensagem *</label>
+                <textarea id="message" name="message" rows="6" placeholder="Descreva sua dúvida, sugestão ou solicitação..." required></textarea>
+                <span class="char-count-legal"><span id="charCount">0</span> / 1000 caracteres</span>
+              </div>
+
+              <div class="form-submit-legal">
+                <button type="submit" class="btn-primary">
+                  Enviar Mensagem
+                  <i class="ti ti-send"></i>
+                </button>
+                <p class="form-note-legal">Ao enviar, você concorda com nossa <a href="politica-de-privacidade.html">Política de Privacidade</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <a href="../index.html">
+            <img src="../imagens/logobw.svg" class="footer-logo-img" alt="DevSwap Logo">
+          </a>
+        </div>
+        <div class="footer-links-container">
+          <div class="footer-column">
+            <h4>Plataforma</h4>
+            <div class="footer-links">
+              <a href="../index.html#features">Recursos</a>
+              <a href="../index.html#how-it-works">Como Funciona</a>
+              <a href="../index.html#badges">Badges</a>
+              <a href="../index.html#faq">FAQ</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h4>Para Devs</h4>
+            <div class="footer-links">
+              <a href="../index.html#problem">O Problema</a>
+              <a href="../index.html#solution">A Solução</a>
+              <a href="../login.html">Login</a>
+              <a href="../login.html">Cadastrar</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <a href="termos-de-uso.html">Termos de Uso</a>
+              <a href="politica-de-privacidade.html">Política de Privacidade</a>
+              <a href="contato.html">Contato</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 DevSwap. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const messageTextarea = document.getElementById('message');
+    const charCount = document.getElementById('charCount');
+
+    // Character counter
+    if (messageTextarea && charCount) {
+      messageTextarea.addEventListener('input', function() {
+        const count = this.value.length;
+        charCount.textContent = count;
+        if (count > 1000) {
+          this.value = this.value.substring(0, 1000);
+          charCount.textContent = 1000;
+        }
+      });
+    }
+
+    // Form submission
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        const formData = new FormData(this);
+        
+        // Loading state
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = '<span>Enviando...</span><i class="ti ti-loader"></i>';
+        
+        // Remove previous messages
+        const existingMsg = this.parentElement.querySelector('.form-success-message, .form-error-message');
+        if (existingMsg) {
+          existingMsg.remove();
+        }
+        
+        // Send form data
+        fetch('enviar-contato.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            // Success state
+            submitBtn.classList.remove('loading');
+            submitBtn.innerHTML = '<span>Mensagem Enviada!</span><i class="ti ti-check"></i>';
+            submitBtn.style.background = 'var(--color-success)';
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'form-success-message';
+            successMsg.innerHTML = `
+              <i class="ti ti-check-circle"></i>
+              <div>
+                <h3>Mensagem enviada com sucesso!</h3>
+                <p>${data.message}</p>
+              </div>
+            `;
+            contactForm.parentElement.insertBefore(successMsg, contactForm);
+            
+            // Reset form
+            setTimeout(() => {
+              this.reset();
+              if (charCount) charCount.textContent = '0';
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalText;
+              submitBtn.style.background = '';
+              successMsg.remove();
+            }, 3000);
+          } else {
+            // Error state
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+            
+            // Show error message
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'form-error-message';
+            errorMsg.innerHTML = `
+              <i class="ti ti-alert-circle"></i>
+              <div>
+                <h3>Erro ao enviar mensagem</h3>
+                <p>${data.message}</p>
+              </div>
+            `;
+            contactForm.parentElement.insertBefore(errorMsg, contactForm);
+            
+            setTimeout(() => {
+              errorMsg.remove();
+            }, 5000);
+          }
+        })
+        .catch(error => {
+          // Network error
+          submitBtn.classList.remove('loading');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+          
+          const errorMsg = document.createElement('div');
+          errorMsg.className = 'form-error-message';
+          errorMsg.innerHTML = `
+            <i class="ti ti-alert-circle"></i>
+            <div>
+              <h3>Erro de conexão</h3>
+              <p>Não foi possível enviar a mensagem. Por favor, tente novamente ou entre em contato diretamente por email.</p>
+            </div>
+          `;
+          contactForm.parentElement.insertBefore(errorMsg, contactForm);
+          
+          setTimeout(() => {
+            errorMsg.remove();
+          }, 5000);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
