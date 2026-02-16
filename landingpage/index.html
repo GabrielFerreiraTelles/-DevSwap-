@@ -150,11 +150,11 @@
           </p>
           <div class="problem-stats">
             <div class="stat-item">
-              <div class="stat-number">73%</div>
+              <div class="stat-number" data-target="73" data-suffix="%">0%</div>
               <div class="stat-label">dos devs sênior recusam projetos por falta de tempo</div>
             </div>
             <div class="stat-item">
-              <div class="stat-number">R$ 2.4M</div>
+              <div class="stat-number" data-target="2.4" data-prefix="R$ " data-suffix="M">R$ 0M</div>
               <div class="stat-label">em oportunidades perdidas anualmente</div>
             </div>
           </div>
@@ -257,63 +257,6 @@
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section id="features" class="features">
-    <div class="container">
-      <h2 class="section-title">Por que DevSwap?</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <i class="ti ti-trophy feature-icon"></i>
-          <h3>Sistema de Badges</h3>
-          <p>
-            Ganhe reconhecimento real. De "Iniciante" a "Lobo Solitário",
-            cada badge abre novas oportunidades.
-          </p>
-        </div>
-        <div class="feature-card">
-          <i class="ti ti-currency-dollar feature-icon"></i>
-          <h3>Pagamento Garantido</h3>
-          <p>
-            O dinheiro fica em escrow. Você recebe assim que o projeto é
-            aceito, sem surpresas.
-          </p>
-        </div>
-        <div class="feature-card">
-          <i class="ti ti-bolt feature-icon"></i>
-          <h3>Milestones Flexíveis</h3>
-          <p>
-            Projetos divididos em etapas. Receba conforme entrega: 25%,
-            50%, 75%, 100%.
-          </p>
-        </div>
-        <div class="feature-card">
-          <i class="ti ti-shield feature-icon"></i>
-          <h3>Sistema de Reputação</h3>
-          <p>
-            Avaliações reais de contratantes. Construa seu portfólio com
-            projetos reais e feedbacks autênticos.
-          </p>
-        </div>
-        <div class="feature-card">
-          <i class="ti ti-certificate feature-icon"></i>
-          <h3>Certificados Especializados</h3>
-          <p>
-            A cada 10 projetos em uma tecnologia, ganhe um certificado de
-            especialista baseado em entregas reais.
-          </p>
-        </div>
-        <div class="feature-card">
-          <i class="ti ti-scale feature-icon"></i>
-          <h3>Arbitragem Técnica</h3>
-          <p>
-            Disputas resolvidas por devs experientes. Sistema justo e
-            transparente.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- How It Works Section -->
   <section id="how-it-works" class="how-it-works">
     <div class="container">
@@ -378,11 +321,86 @@
     </div>
   </section>
 
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">Por que DevSwap?</h2>
+      <div class="features-toggle-wrapper">
+        <button class="btn-show-features" id="showFeaturesBtn">
+          <span>Ver Mais</span>
+          <i class="ti ti-chevron-down"></i>
+        </button>
+      </div>
+      <div class="features-grid" id="featuresGrid">
+        <div class="feature-card">
+          <i class="ti ti-trophy feature-icon"></i>
+          <h3>Sistema de Badges</h3>
+          <p>
+            Ganhe reconhecimento real. De "Iniciante" a "Lobo Solitário",
+            cada badge abre novas oportunidades.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-currency-dollar feature-icon"></i>
+          <h3>Pagamento Garantido</h3>
+          <p>
+            O dinheiro fica em escrow. Você recebe assim que o projeto é
+            aceito, sem surpresas.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-bolt feature-icon"></i>
+          <h3>Milestones Flexíveis</h3>
+          <p>
+            Projetos divididos em etapas. Receba conforme entrega: 25%,
+            50%, 75%, 100%.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-shield feature-icon"></i>
+          <h3>Sistema de Reputação</h3>
+          <p>
+            Avaliações reais de contratantes. Construa seu portfólio com
+            projetos reais e feedbacks autênticos.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-certificate feature-icon"></i>
+          <h3>Certificados Especializados</h3>
+          <p>
+            A cada 10 projetos em uma tecnologia, ganhe um certificado de
+            especialista baseado em entregas reais.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="ti ti-scale feature-icon"></i>
+          <h3>Arbitragem Técnica</h3>
+          <p>
+            Disputas resolvidas por devs experientes. Sistema justo e
+            transparente.
+          </p>
+        </div>
+      </div>
+      <div class="features-toggle-wrapper" id="hideFeaturesWrapper" style="display: none;">
+        <button class="btn-hide-features" id="hideFeaturesBtn">
+          <span>Ver Menos</span>
+          <i class="ti ti-chevron-up"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- Badges Section -->
   <section id="badges" class="badges-section">
     <div class="container">
       <h2 class="section-title">Sistema de Badges</h2>
-      <div class="badges-grid">
+      <div class="badges-toggle-wrapper">
+        <button class="btn-show-badges" id="showBadgesBtn">
+          <span>Ver Mais</span>
+          <i class="ti ti-chevron-down"></i>
+        </button>
+      </div>
+      <div class="badges-grid" id="badgesGrid">
         <div class="badge-card">
           <i class="ti ti-seeding badge-icon"></i>
           <h3>Iniciante</h3>
@@ -491,6 +509,12 @@
             projetos diversos e desafiadores.
           </p>
         </div>
+      </div>
+      <div class="badges-toggle-wrapper" id="hideBadgesWrapper" style="display: none;">
+        <button class="btn-hide-badges" id="hideBadgesBtn">
+          <span>Ver Menos</span>
+          <i class="ti ti-chevron-up"></i>
+        </button>
       </div>
     </div>
   </section>

@@ -1,4 +1,4 @@
-// Mobile Menu Toggle
+// Mobile Menu Toggle - ReactBits Style
 const mobileMenuToggle = document.getElementById('mobileMenuToggle');
 const navLinks = document.querySelector('.nav-links');
 
@@ -6,20 +6,94 @@ if (mobileMenuToggle) {
   mobileMenuToggle.addEventListener('click', () => {
     navLinks.classList.toggle('active');
     
-    // Toggle icon between menu and X
+    // Toggle icon between menu and X with smooth transition
     const icon = mobileMenuToggle.querySelector('i');
     if (navLinks.classList.contains('active')) {
-      icon.classList.remove('ti-menu');
-      icon.classList.add('ti-x');
+      icon.style.transform = 'rotate(90deg)';
+      setTimeout(() => {
+        icon.classList.remove('ti-menu');
+        icon.classList.add('ti-x');
+        icon.style.transform = 'rotate(0deg)';
+      }, 150);
     } else {
-      icon.classList.remove('ti-x');
-      icon.classList.add('ti-menu');
+      icon.style.transform = 'rotate(90deg)';
+      setTimeout(() => {
+        icon.classList.remove('ti-x');
+        icon.classList.add('ti-menu');
+        icon.style.transform = 'rotate(0deg)';
+      }, 150);
+    }
+  });
+  
+  // Close menu when clicking outside or on overlay
+  document.addEventListener('click', (e) => {
+    if (!navLinks.contains(e.target) && 
+        !mobileMenuToggle.contains(e.target) && 
+        navLinks.classList.contains('active')) {
+      navLinks.classList.remove('active');
+      const icon = mobileMenuToggle.querySelector('i');
+      if (icon) {
+        icon.style.transform = 'rotate(90deg)';
+        setTimeout(() => {
+          icon.classList.remove('ti-x');
+          icon.classList.add('ti-menu');
+          icon.style.transform = 'rotate(0deg)';
+        }, 150);
+      }
+    }
+  });
+  
+  // Close menu on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+      navLinks.classList.remove('active');
+      const icon = mobileMenuToggle.querySelector('i');
+      if (icon) {
+        icon.style.transform = 'rotate(90deg)';
+        setTimeout(() => {
+          icon.classList.remove('ti-x');
+          icon.classList.add('ti-menu');
+          icon.style.transform = 'rotate(0deg)';
+        }, 150);
+      }
     }
   });
 }
 
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+// Magnetic effect for nav links - ReactBits Style
+document.querySelectorAll('.nav-links > a:not(.btn-primary):not(.btn-secondary)').forEach(link => {
+  link.addEventListener('mousemove', (e) => {
+    const rect = link.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    
+    // Magnetic attraction effect
+    const moveX = x * 0.15;
+    const moveY = y * 0.15;
+    
+    link.style.transform = `translate(${moveX}px, ${moveY}px) translateY(-1px)`;
+  });
+  
+  link.addEventListener('mouseleave', () => {
+    link.style.transform = 'translate(0, 0)';
+  });
+});
+
+// Smooth scroll for anchor links - ReactBits Style
+document.querySelectorAll('a[href^="#"]').forEach((anchor, index) => {
+  // Animate nav links on load
+  if (anchor.closest('.nav-links')) {
+    anchor.style.opacity = '0';
+    anchor.style.transform = 'translateY(-10px)';
+    anchor.style.transition = `opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s, 
+                               transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s`;
+    
+    setTimeout(() => {
+      anchor.style.opacity = '1';
+      anchor.style.transform = 'translateY(0)';
+    }, 100);
+  }
+  
   anchor.addEventListener('click', function (e) {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
@@ -30,56 +104,72 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       });
       
       // Close mobile menu if open
-      if (navLinks.classList.contains('active')) {
+      if (navLinks && navLinks.classList.contains('active')) {
         navLinks.classList.remove('active');
         const icon = mobileMenuToggle.querySelector('i');
-        icon.classList.remove('ti-x');
-        icon.classList.add('ti-menu');
+        if (icon) {
+          icon.style.transform = 'rotate(90deg)';
+          setTimeout(() => {
+            icon.classList.remove('ti-x');
+            icon.classList.add('ti-menu');
+            icon.style.transform = 'rotate(0deg)';
+          }, 150);
+        }
       }
     }
   });
 });
 
-// Add scroll effect to navbar (opacity adjustment)
+// Add scroll effect to navbar - ReactBits Desconstruído
 let lastScroll = 0;
+let ticking = false;
 const navbar = document.querySelector('.navbar');
 
-window.addEventListener('scroll', () => {
+function updateNavbar() {
   const currentScroll = window.pageYOffset;
   
-  // Ajusta a opacidade do navbar baseado no scroll
-  if (currentScroll > 50) {
-    navbar.style.backgroundColor = 'rgba(18, 26, 45, 0.85)';
-    navbar.style.borderBottomColor = 'rgba(56, 189, 248, 0.2)';
+  // Adiciona classe 'scrolled' para efeito mais suave
+  if (currentScroll > 100) {
+    navbar.classList.add('scrolled');
   } else {
-    navbar.style.backgroundColor = 'rgba(18, 26, 45, 0.7)';
-    navbar.style.borderBottomColor = 'rgba(56, 189, 248, 0.15)';
+    navbar.classList.remove('scrolled');
   }
   
   lastScroll = currentScroll;
-});
+  ticking = false;
+}
 
-// Animate elements on scroll
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateNavbar);
+    ticking = true;
+  }
+}, { passive: true });
+
+// Animate elements on scroll - ReactBits Style
 const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
+  threshold: 0.15,
+  rootMargin: '0px 0px -80px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
+  entries.forEach((entry, index) => {
     if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0) scale(1)';
+        entry.target.classList.add('animate-in');
+      }, index * 100);
     }
   });
 }, observerOptions);
 
-// Observe feature cards and badge cards
-document.querySelectorAll('.feature-card, .badge-card, .step').forEach(card => {
-  card.style.opacity = '0';
-  card.style.transform = 'translateY(20px)';
-  card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  observer.observe(card);
+// Observe all animated elements
+document.querySelectorAll('.feature-card, .badge-card, .step-card, .stat-item, .benefit-item, .faq-item, .cta-content').forEach((element, index) => {
+  element.style.opacity = '0';
+  element.style.transform = 'translateY(30px) scale(0.95)';
+  element.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+  observer.observe(element);
 });
 
 // Typing Effect for Code Block
@@ -286,5 +376,164 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     animate();
+  }
+});
+
+// Features Toggle - Ver Mais/Ver Menos
+document.addEventListener('DOMContentLoaded', () => {
+  const showFeaturesBtn = document.getElementById('showFeaturesBtn');
+  const hideFeaturesBtn = document.getElementById('hideFeaturesBtn');
+  const featuresGrid = document.getElementById('featuresGrid');
+  const hideFeaturesWrapper = document.getElementById('hideFeaturesWrapper');
+  
+  if (showFeaturesBtn && featuresGrid && hideFeaturesBtn && hideFeaturesWrapper) {
+    const featuresSection = document.querySelector('.features');
+    
+    // Ver Mais
+    showFeaturesBtn.addEventListener('click', () => {
+      showFeaturesBtn.classList.add('active');
+      
+      setTimeout(() => {
+        featuresGrid.classList.add('show');
+        if (featuresSection) featuresSection.classList.add('has-content');
+        showFeaturesBtn.style.display = 'none';
+        hideFeaturesWrapper.style.display = 'flex';
+        setTimeout(() => {
+          hideFeaturesWrapper.style.opacity = '1';
+          hideFeaturesWrapper.style.transform = 'translateY(0)';
+        }, 100);
+      }, 300);
+    });
+    
+    // Ver Menos
+    hideFeaturesBtn.addEventListener('click', () => {
+      hideFeaturesWrapper.style.opacity = '0';
+      hideFeaturesWrapper.style.transform = 'translateY(-10px)';
+      
+      setTimeout(() => {
+        featuresGrid.classList.remove('show');
+        if (featuresSection) featuresSection.classList.remove('has-content');
+        hideFeaturesWrapper.style.display = 'none';
+        
+        setTimeout(() => {
+          showFeaturesBtn.classList.remove('active');
+          showFeaturesBtn.style.display = 'flex';
+          showFeaturesBtn.style.opacity = '1';
+          showFeaturesBtn.style.transform = 'scale(1)';
+        }, 400);
+      }, 200);
+    });
+  }
+  
+  // Badges Toggle - Ver Mais/Ver Menos
+  const showBadgesBtn = document.getElementById('showBadgesBtn');
+  const hideBadgesBtn = document.getElementById('hideBadgesBtn');
+  const badgesGrid = document.getElementById('badgesGrid');
+  const hideBadgesWrapper = document.getElementById('hideBadgesWrapper');
+  
+  if (showBadgesBtn && badgesGrid && hideBadgesBtn && hideBadgesWrapper) {
+    const badgesSection = document.querySelector('.badges-section');
+    
+    // Ver Mais
+    showBadgesBtn.addEventListener('click', () => {
+      showBadgesBtn.classList.add('active');
+      
+      setTimeout(() => {
+        badgesGrid.classList.add('show');
+        if (badgesSection) badgesSection.classList.add('has-content');
+        showBadgesBtn.style.display = 'none';
+        hideBadgesWrapper.style.display = 'flex';
+        setTimeout(() => {
+          hideBadgesWrapper.style.opacity = '1';
+          hideBadgesWrapper.style.transform = 'translateY(0)';
+        }, 100);
+      }, 300);
+    });
+    
+    // Ver Menos
+    hideBadgesBtn.addEventListener('click', () => {
+      hideBadgesWrapper.style.opacity = '0';
+      hideBadgesWrapper.style.transform = 'translateY(-10px)';
+      
+      setTimeout(() => {
+        badgesGrid.classList.remove('show');
+        if (badgesSection) badgesSection.classList.remove('has-content');
+        hideBadgesWrapper.style.display = 'none';
+        
+        setTimeout(() => {
+          showBadgesBtn.classList.remove('active');
+          showBadgesBtn.style.display = 'flex';
+          showBadgesBtn.style.opacity = '1';
+          showBadgesBtn.style.transform = 'scale(1)';
+        }, 400);
+      }, 200);
+    });
+  }
+});
+
+// Animate Numbers - Count Up Animation
+function animateNumber(element, target, duration = 2000) {
+  const prefix = element.dataset.prefix || '';
+  const suffix = element.dataset.suffix || '';
+  const isDecimal = target % 1 !== 0;
+  const start = 0;
+  const steps = duration / 16; // 60fps
+  const increment = target / steps;
+  let current = start;
+  let step = 0;
+  
+  // Add animating class for visual effect
+  element.classList.add('animating');
+  
+  const timer = setInterval(() => {
+    step++;
+    current += increment;
+    
+    if (current >= target || step >= steps) {
+      current = target;
+      clearInterval(timer);
+      // Remove animating class after animation completes
+      setTimeout(() => {
+        element.classList.remove('animating');
+      }, 500);
+    }
+    
+    // Format number based on type
+    if (isDecimal) {
+      element.textContent = `${prefix}${current.toFixed(1)}${suffix}`;
+    } else {
+      element.textContent = `${prefix}${Math.floor(current)}${suffix}`;
+    }
+  }, 16);
+}
+
+// Observe problem section for number animation
+document.addEventListener('DOMContentLoaded', () => {
+  const problemSection = document.getElementById('problem');
+  const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+  
+  if (problemSection && statNumbers.length > 0) {
+    let hasAnimated = false;
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasAnimated) {
+          hasAnimated = true;
+          
+          statNumbers.forEach((statNumber, index) => {
+            const target = parseFloat(statNumber.dataset.target);
+            
+            setTimeout(() => {
+              animateNumber(statNumber, target, 2000);
+            }, index * 200); // Stagger animation
+          });
+        }
+      });
+    }, {
+      threshold: 0.3,
+      rootMargin: '0px'
+    });
+    
+    observer.observe(problemSection);
   }
 });
