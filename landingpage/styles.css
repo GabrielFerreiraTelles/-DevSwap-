@@ -122,6 +122,7 @@ button {
   box-sizing: border-box;
   pointer-events: none;
   animation: fadeInNav 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Transição removida daqui - será aplicada apenas nas classes específicas */
 }
 
 @keyframes fadeInNav {
@@ -137,6 +138,43 @@ button {
 
 .navbar.scrolled {
   top: 0.5rem;
+}
+
+.navbar.hidden {
+  opacity: 0 !important;
+  transform: translateY(-100%) !important;
+  pointer-events: none !important;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.hidden .nav-container {
+  opacity: 0 !important;
+  transform: translateY(-20px) !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+.navbar:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar:not(.hidden) .nav-container {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-container {
@@ -2371,6 +2409,34 @@ button {
 
   .navbar.scrolled {
     top: 0.25rem;
+  }
+
+  .navbar.hidden {
+    opacity: 0 !important;
+    transform: translateY(-100%) !important;
+    pointer-events: none !important;
+    visibility: hidden;
+  }
+
+  .navbar:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .navbar.hidden .nav-container {
+    opacity: 0 !important;
+    transform: translateY(-20px) !important;
+    pointer-events: none !important;
+    visibility: hidden;
+  }
+
+  .navbar:not(.hidden) .nav-container {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
   }
 
   .nav-container {

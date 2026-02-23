@@ -121,25 +121,55 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor, index) => {
 });
 
 // Add scroll effect to navbar - ReactBits Desconstruído
-let lastScroll = 0;
+// Navbar desaparece ao sair do hero e reaparece ao voltar
 let ticking = false;
 const navbar = document.querySelector('.navbar');
+const heroSection = document.querySelector('.hero-wrapper');
 
 function updateNavbar() {
-  const currentScroll = window.pageYOffset;
+  if (!navbar || !heroSection) return;
   
-  // Adiciona classe 'scrolled' para efeito mais suave
-  if (currentScroll > 100) {
-    navbar.classList.add('scrolled');
+  const currentScroll = window.pageYOffset || window.scrollY || document.documentElement.scrollTop;
+  
+  // Usa getBoundingClientRect() para cálculo mais preciso baseado na viewport
+  const heroRect = heroSection.getBoundingClientRect();
+  const heroBottom = heroRect.bottom;
+  
+  // Se a parte inferior do hero ainda está visível na tela (heroBottom > 0), mostra navbar
+  // Quando heroBottom <= 0, significa que o hero saiu completamente da viewport
+  if (heroBottom > 0) {
+    // Ainda está vendo o hero: mostra navbar
+    navbar.classList.remove('hidden');
+    // Adiciona classe 'scrolled' para efeito mais suave quando rolar um pouco
+    if (currentScroll > 100) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
   } else {
-    navbar.classList.remove('scrolled');
+    // Hero saiu completamente da viewport: esconde navbar
+    navbar.classList.add('hidden');
   }
   
-  lastScroll = currentScroll;
   ticking = false;
 }
 
+// Executa na inicialização
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', updateNavbar);
+} else {
+  updateNavbar();
+}
+
 window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateNavbar);
+    ticking = true;
+  }
+}, { passive: true });
+
+// Recalcula quando a janela é redimensionada (hero pode mudar de altura)
+window.addEventListener('resize', () => {
   if (!ticking) {
     window.requestAnimationFrame(updateNavbar);
     ticking = true;

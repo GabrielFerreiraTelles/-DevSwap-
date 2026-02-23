@@ -1,230 +1,311 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Gabriel Telles">
   <title>Login - DevSwap</title>
-  
+
   <!-- Mobile Redirect Script - Must be loaded first -->
   <script src="mobile-redirect.js"></script>
-  
+
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="login.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 </head>
+
 <body>
-  <!-- Interactive Background Overlay -->
-  <div class="mouse-interaction"></div>
-
-  <div class="login-page">
-    <div class="login-wrapper">
-      <a href="index.html" class="back-home">
-        <i class="ti ti-arrow-left"></i>
-        <span>Voltar para home</span>
-      </a>
-
-      <div class="login-container">
-        <div class="login-left">
-          <div class="login-branding">
-            <img src="imagens/logo.svg" class="login-logo" alt="DevSwap">
-            <h1>Bem-vindo de volta!</h1>
-            <p>Entre para continuar sua jornada na DevSwap</p>
+  <div class="ide-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>EXPLORER</span>
+        <i class="ti ti-dots"></i>
+      </div>
+      <div class="sidebar-content">
+        <div class="explorer-section">
+          <div class="section-header">
+            <i class="ti ti-chevron-down"></i>
+            <span>DEVSWAP</span>
           </div>
-          
-          <div class="login-features">
-            <div class="feature-item">
-              <i class="ti ti-trophy"></i>
-              <span>Ganhe badges e XP</span>
+          <div class="file-list">
+            <div class="file-item folder" onclick="toggleFolder('srcFolder')">
+              <i class="ti ti-chevron-down folder-arrow" id="srcFolderArrow"></i>
+              <i class="ti ti-folder"></i>
+              <span>src</span>
             </div>
-            <div class="feature-item">
-              <i class="ti ti-currency-dollar"></i>
-              <span>Pagamento garantido</span>
-            </div>
-            <div class="feature-item">
-              <i class="ti ti-bolt"></i>
-              <span>Projetos reais</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="login-right">
-          <div class="login-card">
-            <div class="login-tabs">
-              <button class="tab active" id="loginTab" onclick="switchToLogin()">
-                <i class="ti ti-login"></i>
-                Entrar
-              </button>
-              <button class="tab" id="signupTab" onclick="switchToSignup()">
-                <i class="ti ti-user-plus"></i>
-                Cadastrar
-              </button>
-            </div>
-
-            <!-- Login Form -->
-            <form id="loginForm" class="login-form" onsubmit="handleSubmit(event)">
-              <div class="form-group">
-                <label for="email">
-                  <i class="ti ti-mail"></i>
-                  E-mail
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="seu@email.com"
-                  required
-                />
+            <div id="srcFolderContent">
+              <div class="file-item folder indent-1" onclick="toggleFolder('authFolder')">
+                <i class="ti ti-chevron-down folder-arrow" id="authFolderArrow"></i>
+                <i class="ti ti-folder"></i>
+                <span>auth</span>
               </div>
-
-              <div class="form-group">
-                <label for="password">
-                  <i class="ti ti-lock"></i>
-                  Senha
-                </label>
-                <input
-                  type="password"
-                  id="password"
-                  name="password"
-                  placeholder="••••••••"
-                  required
-                />
-              </div>
-
-              <div class="form-options" id="rememberGroup">
-                <label class="checkbox-label">
-                  <input type="checkbox" />
-                  <span>Lembrar-me</span>
-                </label>
-                <a href="#" class="forgot-password">Esqueceu a senha?</a>
-              </div>
-
-              <button type="submit" class="btn-submit" id="submitButton">
-                <span id="submitText">Entrar</span>
-                <i class="ti ti-arrow-right" id="submitIcon"></i>
-              </button>
-            </form>
-
-            <!-- Signup Form (Multi-step) -->
-            <form id="signupForm" class="login-form" style="display: none;" onsubmit="handleSignupSubmit(event)">
-              <!-- Step 1: Nome -->
-              <div class="signup-step" id="signupStep1">
-                <div class="form-group">
-                  <label for="signupName">
-                    <i class="ti ti-user"></i>
-                    Nome completo
-                  </label>
-                  <input
-                    type="text"
-                    id="signupName"
-                    name="name"
-                    placeholder="Seu nome completo"
-                    required
-                  />
+              <div id="authFolderContent">
+                <div class="file-item active indent-2" id="sidebarLoginItem" onclick="switchToLogin()">
+                  <i class="ti ti-brand-typescript"></i>
+                  <span>login.tsx</span>
                 </div>
-                <button type="button" class="btn-submit" onclick="nextSignupStep()">
-                  <span>Continuar</span>
-                  <i class="ti ti-arrow-right"></i>
-                </button>
-              </div>
-
-              <!-- Step 2: E-mail -->
-              <div class="signup-step" id="signupStep2" style="display: none;">
-                <div class="form-group">
-                  <label for="signupEmail">
-                    <i class="ti ti-mail"></i>
-                    E-mail
-                  </label>
-                  <input
-                    type="email"
-                    id="signupEmail"
-                    name="email"
-                    placeholder="seu@email.com"
-                    required
-                  />
-                </div>
-                <div class="step-actions">
-                  <button type="button" class="btn-secondary" onclick="prevSignupStep()">
-                    <i class="ti ti-arrow-left"></i>
-                    <span>Voltar</span>
-                  </button>
-                  <button type="button" class="btn-submit" onclick="nextSignupStep()">
-                    <span>Continuar</span>
-                    <i class="ti ti-arrow-right"></i>
-                  </button>
+                <div class="file-item indent-2" id="sidebarSignupItem" onclick="switchToSignup()">
+                  <i class="ti ti-brand-typescript"></i>
+                  <span>signup.tsx</span>
                 </div>
               </div>
-
-              <!-- Step 3: Senhas -->
-              <div class="signup-step" id="signupStep3" style="display: none;">
-                <div class="form-group">
-                  <label for="signupPassword">
-                    <i class="ti ti-lock"></i>
-                    Senha
-                  </label>
-                  <input
-                    type="password"
-                    id="signupPassword"
-                    name="password"
-                    placeholder="••••••••"
-                    required
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="signupConfirmPassword">
-                  <i class="ti ti-lock-check"></i>
-                  Confirmar senha
-                </label>
-                <input
-                  type="password"
-                    id="signupConfirmPassword"
-                  name="confirmPassword"
-                  placeholder="••••••••"
-                    required
-                />
-              </div>
-                <div class="step-actions">
-                  <button type="button" class="btn-secondary" onclick="prevSignupStep()">
-                    <i class="ti ti-arrow-left"></i>
-                    <span>Voltar</span>
-                  </button>
-                  <button type="submit" class="btn-submit">
-                    <span>Criar conta</span>
-                    <i class="ti ti-check"></i>
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            <div class="login-divider">
-              <span>ou continue com</span>
             </div>
-
-            <div class="social-login">
-              <button class="btn-social" type="button">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-                </svg>
-                Google
-              </button>
-              <button class="btn-social" type="button">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-                GitHub
-              </button>
-            </div>
-
-            <p class="signup-prompt" id="signupPrompt">
-              Não tem uma conta? <button type="button" class="link-button" onclick="switchToSignup()">Cadastre-se</button>
-            </p>
           </div>
         </div>
       </div>
-    </div>
+    </aside>
+
+    <!-- Main Editor Area -->
+    <main class="editor-container">
+      <div class="editor-tabs">
+        <div class="tab active" id="editorLoginTab" onclick="switchToLogin()">
+          <i class="ti ti-brand-typescript"></i>
+          <span>login.tsx</span>
+          <i class="ti ti-x"></i>
+        </div>
+        <div class="tab" id="editorSignupTab" onclick="switchToSignup()">
+          <i class="ti ti-brand-typescript"></i>
+          <span>signup.tsx</span>
+          <i class="ti ti-x"></i>
+        </div>
+      </div>
+
+      <!-- Breadcrumbs -->
+      <div class="breadcrumbs">
+        <span onclick="toggleFolder('srcFolder')">src</span>
+        <i class="ti ti-chevron-right"></i>
+        <span onclick="toggleFolder('authFolder')">auth</span>
+        <i class="ti ti-chevron-right"></i>
+        <i class="ti ti-brand-typescript"></i>
+        <span id="breadcrumbFileName" onclick="toggleNavigation()">login.tsx</span>
+      </div>
+
+      <div class="editor-content">
+        <div class="login-wrapper">
+          <a href="index.html" class="back-home">
+            <i class="ti ti-arrow-left"></i>
+            <span>Voltar para home</span>
+          </a>
+
+          <div class="login-container">
+            <div class="login-left">
+              <div class="login-branding">
+                <img src="imagens/logo.svg" class="login-logo" alt="DevSwap">
+                <h1 id="welcomeTitle">Bem-vindo de volta!</h1>
+                <p id="welcomeSubtitle">Entre para continuar sua jornada na DevSwap</p>
+              </div>
+
+              <div class="login-features">
+                <div class="feature-item">
+                  <i class="ti ti-trophy"></i>
+                  <span>Ganhe badges e XP</span>
+                </div>
+                <div class="feature-item">
+                  <i class="ti ti-currency-dollar"></i>
+                  <span>Pagamento garantido</span>
+                </div>
+                <div class="feature-item">
+                  <i class="ti ti-bolt"></i>
+                  <span>Projetos reais</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="login-right">
+              <div class="login-card">
+
+                <!-- Login Form -->
+                <form id="loginForm" class="login-form" onsubmit="handleSubmit(event)">
+                  <div class="form-group">
+                    <label for="email">
+                      <i class="ti ti-mail"></i>
+                      E-mail
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="password">
+                      <i class="ti ti-lock"></i>
+                      Senha
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required />
+                  </div>
+
+                  <div class="form-options" id="rememberGroup">
+                    <label class="checkbox-label">
+                      <input type="checkbox" />
+                      <span>Lembrar-me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                  </div>
+
+                  <button type="submit" class="btn-submit" id="submitButton">
+                    <span id="submitText">Entrar</span>
+                    <i class="ti ti-arrow-right" id="submitIcon"></i>
+                  </button>
+                </form>
+
+                <!-- Signup Form (Multi-step Redesign) -->
+                <form id="signupForm" class="login-form" style="display: none;" onsubmit="handleSignupSubmit(event)">
+                  <!-- Progress Indicator -->
+                  <div class="signup-progress">
+                    <div class="progress-step active" id="stepIndicator1">
+                      <div class="step-dot"></div>
+                      <span>Identidade</span>
+                    </div>
+                    <div class="progress-step" id="stepIndicator2">
+                      <div class="step-dot"></div>
+                      <span>Acesso</span>
+                    </div>
+                    <div class="progress-step" id="stepIndicator3">
+                      <div class="step-dot"></div>
+                      <span>Segurança</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" id="progressBarFill"></div>
+                    </div>
+                  </div>
+
+                  <!-- Step 1: Nome -->
+                  <div class="signup-step" id="signupStep1">
+                    <div class="form-group">
+                      <label for="signupName">
+                        <i class="ti ti-user"></i>
+                        Nome completo
+                      </label>
+                      <input type="text" id="signupName" name="name" placeholder="Como devemos te chamar?" required />
+                    </div>
+                    <button type="button" class="btn-submit" onclick="nextSignupStep()">
+                      <span>Continuar</span>
+                      <i class="ti ti-arrow-right"></i>
+                    </button>
+                  </div>
+
+                  <!-- Step 2: E-mail -->
+                  <div class="signup-step" id="signupStep2" style="display: none;">
+                    <div class="form-group">
+                      <label for="signupEmail">
+                        <i class="ti ti-mail"></i>
+                        E-mail profissional
+                      </label>
+                      <input type="email" id="signupEmail" name="email" placeholder="seu@exemplo.com" required />
+                    </div>
+                    <div class="step-actions">
+                      <button type="button" class="btn-secondary" onclick="prevSignupStep()" title="Voltar">
+                        <i class="ti ti-chevron-left"></i>
+                      </button>
+                      <button type="button" class="btn-submit" onclick="nextSignupStep()">
+                        <span>Próximo</span>
+                        <i class="ti ti-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Senhas -->
+                  <div class="signup-step" id="signupStep3" style="display: none;">
+                    <div class="form-group">
+                      <label for="signupPassword">
+                        <i class="ti ti-lock"></i>
+                        Defina sua senha
+                      </label>
+                      <input type="password" id="signupPassword" name="password" placeholder="Mínimo 6 caracteres"
+                        required />
+                    </div>
+                    <div class="form-group">
+                      <label for="signupConfirmPassword">
+                        <i class="ti ti-lock-check"></i>
+                        Confirme a senha
+                      </label>
+                      <input type="password" id="signupConfirmPassword" name="confirmPassword"
+                        placeholder="Repita sua senha" required />
+                    </div>
+                    <div class="step-actions">
+                      <button type="button" class="btn-secondary" onclick="prevSignupStep()">
+                        <i class="ti ti-chevron-left"></i>
+                      </button>
+                      <button type="submit" class="btn-submit">
+                        <span>Concluir Cadastro</span>
+                        <i class="ti ti-circle-check"></i>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="login-divider">
+                  <span>ou continue com</span>
+                </div>
+
+                <div class="social-login">
+                  <button class="btn-social" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285F4" />
+                      <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34A853" />
+                      <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                        fill="#FBBC05" />
+                      <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                        fill="#EA4335" />
+                    </svg>
+                    Google
+                  </button>
+                  <button class="btn-social" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                    GitHub
+                  </button>
+                </div>
+
+                <p class="signup-prompt" id="signupPrompt">
+                  Não tem uma conta? <button type="button" class="link-button"
+                    onclick="switchToSignup()">Cadastre-se</button>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <div class="status-item git-branch">
+          <i class="ti ti-git-branch"></i>
+          <span>main*</span>
+        </div>
+        <div class="status-item">
+          <i class="ti ti-refresh"></i>
+        </div>
+        <div class="status-item error-warning">
+          <i class="ti ti-x-circle"></i>
+          <span>0</span>
+          <i class="ti ti-alert-triangle"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="status-right">
+        <div class="status-item">Ln 1, Col 1</div>
+        <div class="status-item">Spaces: 2</div>
+        <div class="status-item">UTF-8</div>
+        <div class="status-item">TypeScript JSX</div>
+        <div class="status-item feedback">
+          <i class="ti ti-message"></i>
+        </div>
+        <div class="status-item notification">
+          <i class="ti ti-bell"></i>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <script src="login.js"></script>
@@ -233,13 +314,13 @@
     document.addEventListener('DOMContentLoaded', () => {
       const mouseInteraction = document.querySelector('.mouse-interaction');
       const body = document.body;
-      
+
       if (mouseInteraction && body) {
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
         let currentX = 0;
         let currentY = 0;
-        
+
         // Create style element for dynamic updates
         let styleElement = document.getElementById('mouse-interaction-style');
         if (!styleElement) {
@@ -247,36 +328,36 @@
           styleElement.id = 'mouse-interaction-style';
           document.head.appendChild(styleElement);
         }
-        
+
         document.addEventListener('mousemove', (e) => {
           mouseX = e.clientX;
           mouseY = e.clientY;
         });
-        
+
         // Smooth animation loop
         function animate() {
           // Calculate center of screen
           const centerX = window.innerWidth / 2;
           const centerY = window.innerHeight / 2;
-          
+
           // Calculate distance from center (normalized)
           const deltaX = (mouseX - centerX) / centerX;
           const deltaY = (mouseY - centerY) / centerY;
-          
+
           // Distortion amount - like pushing fabric away from center
           const distortionAmount = 25;
           const targetX = deltaX * distortionAmount;
           const targetY = deltaY * distortionAmount;
-          
+
           // Smooth interpolation
           currentX += (targetX - currentX) * 0.15;
           currentY += (targetY - currentY) * 0.15;
-          
+
           // Update body background gradients position (distortion effect)
           // Gradients move opposite to mouse direction (like fabric being pushed)
-          body.style.backgroundPosition = 
+          body.style.backgroundPosition =
             `${20 - currentX * 0.3}% ${50 - currentY * 0.3}%, ${80 + currentX * 0.3}% ${80 + currentY * 0.3}%, 0 0`;
-          
+
           // Update texture patterns with distortion (different speeds for depth)
           styleElement.textContent = `
             body::before {
@@ -286,13 +367,14 @@
               transform: translate(${currentX * 0.5}px, ${currentY * 0.5}px);
             }
           `;
-          
+
           requestAnimationFrame(animate);
         }
-        
+
         animate();
       }
     });
   </script>
 </body>
+
 </html>
