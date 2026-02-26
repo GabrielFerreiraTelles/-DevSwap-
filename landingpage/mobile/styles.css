@@ -7,14 +7,15 @@
 :root {
   --bg-primary: #0F172A;
   --color-primary: #008AC7;
-  --color-accent: #FACC15;
+  --color-accent: #81A1C1;
   --color-success: #22C55E;
   --color-text: #F1F5F9;
   --color-text-secondary: #94A3B8;
   --navbar-height: 70px;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   overflow-x: hidden;
 }
@@ -26,7 +27,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: 
+  background:
     radial-gradient(circle at 20% 50%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
     radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.08) 0%, transparent 50%),
     var(--bg-primary);
@@ -47,7 +48,7 @@ body::before {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: 
+  background-image:
     radial-gradient(circle at 1px 1px, rgba(56, 189, 248, 0.15) 1px, transparent 0);
   background-size: 40px 40px;
   pointer-events: none;
@@ -64,21 +65,17 @@ body::after {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: 
-    repeating-linear-gradient(
-      0deg,
+  background-image:
+    repeating-linear-gradient(0deg,
       transparent,
       transparent 2px,
       rgba(56, 189, 248, 0.02) 2px,
-      rgba(56, 189, 248, 0.02) 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
+      rgba(56, 189, 248, 0.02) 4px),
+    repeating-linear-gradient(90deg,
       transparent,
       transparent 2px,
       rgba(56, 189, 248, 0.02) 2px,
-      rgba(56, 189, 248, 0.02) 4px
-    );
+      rgba(56, 189, 248, 0.02) 4px);
   pointer-events: none;
   opacity: 0.3;
   z-index: 0;
@@ -177,7 +174,7 @@ button {
   transform: translateX(0);
 }
 
-.nav-links > a:not(.btn-primary):not(.btn-secondary) {
+.nav-links>a:not(.btn-primary):not(.btn-secondary) {
   color: var(--color-text);
   font-weight: 500;
   font-size: 1rem;
@@ -188,7 +185,7 @@ button {
   text-align: left;
 }
 
-.nav-links > a:not(.btn-primary):not(.btn-secondary):hover {
+.nav-links>a:not(.btn-primary):not(.btn-secondary):hover {
   background: rgba(56, 189, 248, 0.1);
   color: var(--color-primary);
   padding-left: 1.25rem;
@@ -202,15 +199,15 @@ button {
   max-width: 100%;
 }
 
-.nav-links > a:not(.btn-primary):not(.btn-secondary)::after {
+.nav-links>a:not(.btn-primary):not(.btn-secondary)::after {
   display: none;
 }
 
-.nav-links > a:not(.btn-primary):not(.btn-secondary):hover {
+.nav-links>a:not(.btn-primary):not(.btn-secondary):hover {
   color: var(--color-primary);
 }
 
-.nav-links > a:not(.btn-primary):not(.btn-secondary):hover::after {
+.nav-links>a:not(.btn-primary):not(.btn-secondary):hover::after {
   width: 100%;
 }
 
@@ -476,7 +473,7 @@ button {
 }
 
 .code-dot:nth-child(2) {
-  background-color: #facc15;
+  background-color: var(--color-accent);
 }
 
 .code-dot:nth-child(3) {
@@ -500,10 +497,14 @@ button {
 }
 
 @keyframes blink {
-  0%, 50% {
+
+  0%,
+  50% {
     opacity: 1;
   }
-  51%, 100% {
+
+  51%,
+  100% {
     opacity: 0;
   }
 }
@@ -560,10 +561,12 @@ button {
     transform: translateY(0);
     opacity: 1;
   }
+
   50% {
     transform: translateY(15px);
     opacity: 0.6;
   }
+
   100% {
     transform: translateY(0);
     opacity: 1;
@@ -712,11 +715,9 @@ button {
   transform: translateX(-50%);
   width: 2px;
   height: 40px;
-  background: linear-gradient(
-    to bottom,
-    rgba(56, 189, 248, 0.3) 0%,
-    rgba(56, 189, 248, 0.1) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(56, 189, 248, 0.3) 0%,
+      rgba(56, 189, 248, 0.1) 100%);
   z-index: 1;
 }
 
@@ -773,11 +774,9 @@ button {
 }
 
 .badge-card {
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.1),
-    rgba(250, 204, 21, 0.05)
-  );
+  background: linear-gradient(135deg,
+      rgba(56, 189, 248, 0.1),
+      rgba(250, 204, 21, 0.05));
   border: 2px solid rgba(250, 204, 21, 0.2);
   border-radius: 12px;
   padding: 1.5rem;
@@ -880,46 +879,57 @@ button {
     opacity: 0.35;
     transform: scale(1);
   }
+
   5% {
     opacity: 0.40;
     transform: scale(1.04);
   }
+
   15% {
     opacity: 0.48;
     transform: scale(1.09);
   }
+
   25% {
     opacity: 0.57;
     transform: scale(1.13);
   }
+
   35% {
     opacity: 0.65;
     transform: scale(1.17);
   }
+
   45% {
     opacity: 0.74;
     transform: scale(1.19);
   }
+
   55% {
     opacity: 0.85;
     transform: scale(1.22);
   }
+
   65% {
     opacity: 0.75;
     transform: scale(1.19);
   }
+
   75% {
     opacity: 0.65;
     transform: scale(1.13);
   }
+
   85% {
     opacity: 0.54;
     transform: scale(1.08);
   }
+
   95% {
     opacity: 0.44;
     transform: scale(1.04);
   }
+
   100% {
     opacity: 0.35;
     transform: scale(1);
@@ -1081,12 +1091,10 @@ button {
   left: -15px;
   right: -15px;
   bottom: -15px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(56, 189, 248, 0.25) 0%,
-    rgba(250, 204, 21, 0.15) 40%,
-    transparent 70%
-  );
+  background: radial-gradient(circle at 50% 50%,
+      rgba(56, 189, 248, 0.25) 0%,
+      rgba(250, 204, 21, 0.15) 40%,
+      transparent 70%);
   border-radius: 25px;
   opacity: 0.6;
   z-index: 0;
@@ -1094,10 +1102,13 @@ button {
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.7;
     transform: scale(1.02);
@@ -1107,17 +1118,15 @@ button {
 .solution-card-content {
   position: relative;
   padding: 2.5rem 1.75rem;
-  background: linear-gradient(
-    135deg,
-    rgba(15, 23, 42, 0.85) 0%,
-    rgba(30, 41, 59, 0.9) 50%,
-    rgba(15, 23, 42, 0.85) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(15, 23, 42, 0.85) 0%,
+      rgba(30, 41, 59, 0.9) 50%,
+      rgba(15, 23, 42, 0.85) 100%);
   border: 2px solid transparent;
   border-radius: 20px;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 
+  box-shadow:
     0 10px 40px rgba(0, 0, 0, 0.4),
     0 0 0 1px rgba(56, 189, 248, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -1133,14 +1142,12 @@ button {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(56, 189, 248, 0.5) 25%,
-    rgba(250, 204, 21, 0.5) 50%,
-    rgba(56, 189, 248, 0.5) 75%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(56, 189, 248, 0.5) 25%,
+      rgba(250, 204, 21, 0.5) 50%,
+      rgba(56, 189, 248, 0.5) 75%,
+      transparent 100%);
   animation: shimmer 3s linear infinite;
   z-index: 1;
 }
@@ -1149,6 +1156,7 @@ button {
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(100%);
   }
@@ -1161,12 +1169,10 @@ button {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(
-    circle,
-    rgba(56, 189, 248, 0.1) 0%,
-    rgba(250, 204, 21, 0.05) 30%,
-    transparent 70%
-  );
+  background: radial-gradient(circle,
+      rgba(56, 189, 248, 0.1) 0%,
+      rgba(250, 204, 21, 0.05) 30%,
+      transparent 70%);
   animation: rotateGradient 20s linear infinite;
   pointer-events: none;
   z-index: 0;
@@ -1176,6 +1182,7 @@ button {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -1205,15 +1212,13 @@ button {
   height: 90px;
   border-radius: 50%;
   animation: rotateRing 8s linear infinite;
-  background: conic-gradient(
-    from 0deg,
-    rgba(56, 189, 248, 0.4) 0deg,
-    rgba(250, 204, 21, 0.4) 120deg,
-    rgba(56, 189, 248, 0.4) 240deg,
-    rgba(56, 189, 248, 0.4) 360deg
-  );
+  background: conic-gradient(from 0deg,
+      rgba(56, 189, 248, 0.4) 0deg,
+      rgba(250, 204, 21, 0.4) 120deg,
+      rgba(56, 189, 248, 0.4) 240deg,
+      rgba(56, 189, 248, 0.4) 360deg);
   padding: 2.5px;
-  box-shadow: 
+  box-shadow:
     0 0 20px rgba(56, 189, 248, 0.3),
     inset 0 0 20px rgba(250, 204, 21, 0.1);
 }
@@ -1239,7 +1244,7 @@ button {
   height: 8px;
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   border-radius: 50%;
-  box-shadow: 
+  box-shadow:
     0 0 12px rgba(250, 204, 21, 0.8),
     0 0 20px rgba(56, 189, 248, 0.4);
   transform: translateX(-50%);
@@ -1250,6 +1255,7 @@ button {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -1326,9 +1332,11 @@ button {
   0% {
     stroke-dashoffset: 100;
   }
+
   33.33% {
     stroke-dashoffset: 0;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -1913,6 +1921,7 @@ button {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

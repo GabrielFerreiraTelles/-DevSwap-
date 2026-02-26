@@ -5,7 +5,7 @@ const navLinks = document.querySelector('.nav-links');
 if (mobileMenuToggle) {
   mobileMenuToggle.addEventListener('click', () => {
     navLinks.classList.toggle('active');
-    
+
     // Toggle icon between menu and X with smooth transition
     const icon = mobileMenuToggle.querySelector('i');
     if (navLinks.classList.contains('active')) {
@@ -24,12 +24,12 @@ if (mobileMenuToggle) {
       }, 150);
     }
   });
-  
+
   // Close menu when clicking outside or on overlay
   document.addEventListener('click', (e) => {
-    if (!navLinks.contains(e.target) && 
-        !mobileMenuToggle.contains(e.target) && 
-        navLinks.classList.contains('active')) {
+    if (!navLinks.contains(e.target) &&
+      !mobileMenuToggle.contains(e.target) &&
+      navLinks.classList.contains('active')) {
       navLinks.classList.remove('active');
       const icon = mobileMenuToggle.querySelector('i');
       if (icon) {
@@ -42,7 +42,7 @@ if (mobileMenuToggle) {
       }
     }
   });
-  
+
   // Close menu on escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && navLinks.classList.contains('active')) {
@@ -66,14 +66,14 @@ document.querySelectorAll('.nav-links > a:not(.btn-primary):not(.btn-secondary)'
     const rect = link.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    
+
     // Magnetic attraction effect
     const moveX = x * 0.15;
     const moveY = y * 0.15;
-    
+
     link.style.transform = `translate(${moveX}px, ${moveY}px) translateY(-1px)`;
   });
-  
+
   link.addEventListener('mouseleave', () => {
     link.style.transform = 'translate(0, 0)';
   });
@@ -87,13 +87,13 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor, index) => {
     anchor.style.transform = 'translateY(-10px)';
     anchor.style.transition = `opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s, 
                                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s`;
-    
+
     setTimeout(() => {
       anchor.style.opacity = '1';
       anchor.style.transform = 'translateY(0)';
     }, 100);
   }
-  
+
   anchor.addEventListener('click', function (e) {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
@@ -102,7 +102,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor, index) => {
         behavior: 'smooth',
         block: 'start'
       });
-      
+
       // Close mobile menu if open
       if (navLinks && navLinks.classList.contains('active')) {
         navLinks.classList.remove('active');
@@ -128,13 +128,13 @@ const heroSection = document.querySelector('.hero-wrapper');
 
 function updateNavbar() {
   if (!navbar || !heroSection) return;
-  
+
   const currentScroll = window.pageYOffset || window.scrollY || document.documentElement.scrollTop;
-  
+
   // Usa getBoundingClientRect() para cálculo mais preciso baseado na viewport
   const heroRect = heroSection.getBoundingClientRect();
   const heroBottom = heroRect.bottom;
-  
+
   // Se a parte inferior do hero ainda está visível na tela (heroBottom > 0), mostra navbar
   // Quando heroBottom <= 0, significa que o hero saiu completamente da viewport
   if (heroBottom > 0) {
@@ -150,7 +150,7 @@ function updateNavbar() {
     // Hero saiu completamente da viewport: esconde navbar
     navbar.classList.add('hidden');
   }
-  
+
   ticking = false;
 }
 
@@ -195,166 +195,150 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe all animated elements
-document.querySelectorAll('.feature-card, .badge-card, .step-card, .stat-item, .benefit-item, .faq-item, .cta-content').forEach((element, index) => {
+document.querySelectorAll('.feature-card, .step-card, .stat-item, .benefit-item, .faq-item, .cta-content').forEach((element, index) => {
   element.style.opacity = '0';
   element.style.transform = 'translateY(30px) scale(0.95)';
   element.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
   observer.observe(element);
 });
 
-// Typing Effect for Code Block
+// Card Mouse Glow Effect
+document.querySelectorAll('.feature-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mouse-x', `${x}%`);
+    card.style.setProperty('--mouse-y', `${y}%`);
+  });
+});
+
+// Colorful Coding Animation for Hero
 document.addEventListener('DOMContentLoaded', () => {
   const codeContent = document.getElementById('codeContent');
-  
-  if (codeContent) {
-    // Define the code structure
-    const codeStructure = [
-      {
-        type: 'keyword',
-        text: 'const'
-      },
-      {
-        type: 'variable',
-        text: ' dev'
-      },
-      {
-        type: 'text',
-        text: ' = '
-      },
-      {
-        type: 'string',
-        text: "'você'"
-      },
-      {
-        type: 'text',
-        text: ';'
-      },
-      {
-        type: 'break',
-        text: ''
-      },
-      {
-        type: 'keyword',
-        text: 'const'
-      },
-      {
-        type: 'variable',
-        text: ' projeto'
-      },
-      {
-        type: 'text',
-        text: ' = '
-      },
-      {
-        type: 'function',
-        text: 'encontrarProjeto'
-      },
-      {
-        type: 'text',
-        text: '();'
-      },
-      {
-        type: 'break',
-        text: ''
-      },
-      {
-        type: 'keyword',
-        text: 'const'
-      },
-      {
-        type: 'variable',
-        text: ' badge'
-      },
-      {
-        type: 'text',
-        text: ' = '
-      },
-      {
-        type: 'function',
-        text: 'ganharBadge'
-      },
-      {
-        type: 'text',
-        text: '('
-      },
-      {
-        type: 'variable',
-        text: 'projeto'
-      },
-      {
-        type: 'text',
-        text: ');'
-      }
-    ];
-    
-    // Clear initial content but keep cursor
-    const cursor = codeContent.querySelector('.typing-cursor');
-    codeContent.innerHTML = '';
+  if (!codeContent) return;
+
+  const codeStructure = [
+    { type: 'keyword', text: 'if' },
+    { type: 'text', text: ' (' },
+    { type: 'variable', text: 'dev' },
+    { type: 'text', text: '.' },
+    { type: 'variable', text: 'agendaLotada' },
+    { type: 'text', text: ') {' },
+    { type: 'break', text: '' },
+    { type: 'text', text: '  ' },
+    { type: 'variable', text: 'DevSwap' },
+    { type: 'text', text: '.' },
+    { type: 'function', text: 'publicar' },
+    { type: 'text', text: '(' },
+    { type: 'variable', text: 'projeto' },
+    { type: 'text', text: ');' },
+    { type: 'break', text: '' },
+    { type: 'text', text: '  ' },
+    { type: 'variable', text: 'dev' },
+    { type: 'text', text: '.' },
+    { type: 'variable', text: 'lucro' },
+    { type: 'text', text: ' += ' },
+    { type: 'variable', text: 'projeto' },
+    { type: 'text', text: '.' },
+    { type: 'variable', text: 'comissao' },
+    { type: 'text', text: ';' },
+    { type: 'break', text: '' },
+    { type: 'text', text: '  ' },
+    { type: 'variable', text: 'dev' },
+    { type: 'text', text: '.' },
+    { type: 'variable', text: 'recusas' },
+    { type: 'text', text: ' = ' },
+    { type: 'number', text: '0' },
+    { type: 'text', text: ';' },
+    { type: 'break', text: '' },
+    { type: 'text', text: '  ' },
+    { type: 'function', text: 'console' },
+    { type: 'text', text: '.' },
+    { type: 'function', text: 'log' },
+    { type: 'text', text: '(' },
+    { type: 'string', text: '"Mais dinheiro no bolso, menos projetos recusados."' },
+    { type: 'text', text: ');' },
+    { type: 'break', text: '' },
+    { type: 'text', text: '}' }
+  ];
+
+  const cursor = codeContent.querySelector('.typing-cursor') || document.createElement('span');
+  if (!cursor.classList.contains('typing-cursor')) {
+    cursor.className = 'typing-cursor';
+    cursor.textContent = '|';
     codeContent.appendChild(cursor);
-    
-    let index = 0;
-    let charIndex = 0;
-    let currentElement = null;
-    
-    function typeCode() {
-      if (index >= codeStructure.length) {
-        // All done, cursor keeps blinking
-        return;
-      }
-      
-      const segment = codeStructure[index];
-      
-      if (segment.type === 'break') {
-        // Add line break
-        const br = document.createElement('br');
-        codeContent.insertBefore(br, cursor);
-        index++;
-        setTimeout(typeCode, 400); // Pause before next line
-        return;
-      }
-      
-      // Create element if needed
-      if (!currentElement || currentElement.className !== `code-${segment.type}`) {
-        if (currentElement && currentElement.textContent === '') {
-          currentElement.remove();
-        }
-        currentElement = document.createElement('span');
-        if (segment.type !== 'text') {
-          currentElement.className = `code-${segment.type}`;
-        }
-        codeContent.insertBefore(currentElement, cursor);
-      }
-      
-      // Type character
-      if (charIndex < segment.text.length) {
-        currentElement.textContent += segment.text[charIndex];
-        charIndex++;
-        setTimeout(typeCode, 40); // Typing speed
-      } else {
-        // Segment complete
-        charIndex = 0;
-        index++;
-        currentElement = null;
-        setTimeout(typeCode, 100); // Small pause between segments
-      }
-    }
-    
-    // Start typing after a short delay
-    setTimeout(typeCode, 1000);
   }
+
+  codeContent.innerHTML = '';
+  codeContent.appendChild(cursor);
+
+  let segmentIndex = 0;
+  let charIndex = 0;
+  let currentElement = null;
+
+  function typeCode() {
+    if (segmentIndex >= codeStructure.length) {
+      setTimeout(() => {
+        codeContent.innerHTML = '';
+        codeContent.appendChild(cursor);
+        segmentIndex = 0;
+        charIndex = 0;
+        currentElement = null;
+        typeCode();
+      }, 5000);
+      return;
+    }
+
+    const segment = codeStructure[segmentIndex];
+
+    if (segment.type === 'break') {
+      const br = document.createElement('br');
+      codeContent.insertBefore(br, cursor);
+      segmentIndex++;
+      charIndex = 0;
+      currentElement = null;
+      setTimeout(typeCode, 200);
+      return;
+    }
+
+    if (!currentElement) {
+      currentElement = document.createElement('span');
+      if (segment.type !== 'text') {
+        currentElement.className = `code-${segment.type}`;
+      }
+      codeContent.insertBefore(currentElement, cursor);
+    }
+
+    if (charIndex < segment.text.length) {
+      currentElement.textContent += segment.text[charIndex];
+      charIndex++;
+      setTimeout(typeCode, 20 + Math.random() * 30);
+    } else {
+      segmentIndex++;
+      charIndex = 0;
+      currentElement = null;
+      setTimeout(typeCode, 40);
+    }
+  }
+
+  // Clear initial content before starting
+  codeContent.innerHTML = '';
+  codeContent.appendChild(cursor);
+  setTimeout(typeCode, 1000);
 });
 
 // Mouse Interaction with Background - Distortion Effect (like pushing fabric)
 document.addEventListener('DOMContentLoaded', () => {
   const mouseInteraction = document.querySelector('.mouse-interaction');
   const body = document.body;
-  
+
   if (mouseInteraction && body) {
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
     let currentX = 0;
     let currentY = 0;
-    
+
     // Create style element for dynamic updates
     let styleElement = document.getElementById('mouse-interaction-style');
     if (!styleElement) {
@@ -362,36 +346,36 @@ document.addEventListener('DOMContentLoaded', () => {
       styleElement.id = 'mouse-interaction-style';
       document.head.appendChild(styleElement);
     }
-    
+
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
     });
-    
+
     // Smooth animation loop
     function animate() {
       // Calculate center of screen
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
-      
+
       // Calculate distance from center (normalized)
       const deltaX = (mouseX - centerX) / centerX;
       const deltaY = (mouseY - centerY) / centerY;
-      
+
       // Distortion amount - like pushing fabric away from center
       const distortionAmount = 25;
       const targetX = deltaX * distortionAmount;
       const targetY = deltaY * distortionAmount;
-      
+
       // Smooth interpolation
       currentX += (targetX - currentX) * 0.15;
       currentY += (targetY - currentY) * 0.15;
-      
+
       // Update body background gradients position (distortion effect)
       // Gradients move opposite to mouse direction (like fabric being pushed)
-      body.style.backgroundPosition = 
+      body.style.backgroundPosition =
         `${20 - currentX * 0.3}% ${50 - currentY * 0.3}%, ${80 + currentX * 0.3}% ${80 + currentY * 0.3}%, 0 0`;
-      
+
       // Update texture patterns with distortion (different speeds for depth)
       styleElement.textContent = `
         body::before {
@@ -401,103 +385,11 @@ document.addEventListener('DOMContentLoaded', () => {
           transform: translate(${currentX * 0.5}px, ${currentY * 0.5}px);
         }
       `;
-      
+
       requestAnimationFrame(animate);
     }
-    
-    animate();
-  }
-});
 
-// Features Toggle - Ver Mais/Ver Menos
-document.addEventListener('DOMContentLoaded', () => {
-  const showFeaturesBtn = document.getElementById('showFeaturesBtn');
-  const hideFeaturesBtn = document.getElementById('hideFeaturesBtn');
-  const featuresGrid = document.getElementById('featuresGrid');
-  const hideFeaturesWrapper = document.getElementById('hideFeaturesWrapper');
-  
-  if (showFeaturesBtn && featuresGrid && hideFeaturesBtn && hideFeaturesWrapper) {
-    const featuresSection = document.querySelector('.features');
-    
-    // Ver Mais
-    showFeaturesBtn.addEventListener('click', () => {
-      showFeaturesBtn.classList.add('active');
-      
-      setTimeout(() => {
-        featuresGrid.classList.add('show');
-        if (featuresSection) featuresSection.classList.add('has-content');
-        showFeaturesBtn.style.display = 'none';
-        hideFeaturesWrapper.style.display = 'flex';
-        setTimeout(() => {
-          hideFeaturesWrapper.style.opacity = '1';
-          hideFeaturesWrapper.style.transform = 'translateY(0)';
-        }, 100);
-      }, 300);
-    });
-    
-    // Ver Menos
-    hideFeaturesBtn.addEventListener('click', () => {
-      hideFeaturesWrapper.style.opacity = '0';
-      hideFeaturesWrapper.style.transform = 'translateY(-10px)';
-      
-      setTimeout(() => {
-        featuresGrid.classList.remove('show');
-        if (featuresSection) featuresSection.classList.remove('has-content');
-        hideFeaturesWrapper.style.display = 'none';
-        
-        setTimeout(() => {
-          showFeaturesBtn.classList.remove('active');
-          showFeaturesBtn.style.display = 'flex';
-          showFeaturesBtn.style.opacity = '1';
-          showFeaturesBtn.style.transform = 'scale(1)';
-        }, 400);
-      }, 200);
-    });
-  }
-  
-  // Badges Toggle - Ver Mais/Ver Menos
-  const showBadgesBtn = document.getElementById('showBadgesBtn');
-  const hideBadgesBtn = document.getElementById('hideBadgesBtn');
-  const badgesGrid = document.getElementById('badgesGrid');
-  const hideBadgesWrapper = document.getElementById('hideBadgesWrapper');
-  
-  if (showBadgesBtn && badgesGrid && hideBadgesBtn && hideBadgesWrapper) {
-    const badgesSection = document.querySelector('.badges-section');
-    
-    // Ver Mais
-    showBadgesBtn.addEventListener('click', () => {
-      showBadgesBtn.classList.add('active');
-      
-      setTimeout(() => {
-        badgesGrid.classList.add('show');
-        if (badgesSection) badgesSection.classList.add('has-content');
-        showBadgesBtn.style.display = 'none';
-        hideBadgesWrapper.style.display = 'flex';
-        setTimeout(() => {
-          hideBadgesWrapper.style.opacity = '1';
-          hideBadgesWrapper.style.transform = 'translateY(0)';
-        }, 100);
-      }, 300);
-    });
-    
-    // Ver Menos
-    hideBadgesBtn.addEventListener('click', () => {
-      hideBadgesWrapper.style.opacity = '0';
-      hideBadgesWrapper.style.transform = 'translateY(-10px)';
-      
-      setTimeout(() => {
-        badgesGrid.classList.remove('show');
-        if (badgesSection) badgesSection.classList.remove('has-content');
-        hideBadgesWrapper.style.display = 'none';
-        
-        setTimeout(() => {
-          showBadgesBtn.classList.remove('active');
-          showBadgesBtn.style.display = 'flex';
-          showBadgesBtn.style.opacity = '1';
-          showBadgesBtn.style.transform = 'scale(1)';
-        }, 400);
-      }, 200);
-    });
+    animate();
   }
 });
 
@@ -511,14 +403,14 @@ function animateNumber(element, target, duration = 2000) {
   const increment = target / steps;
   let current = start;
   let step = 0;
-  
+
   // Add animating class for visual effect
   element.classList.add('animating');
-  
+
   const timer = setInterval(() => {
     step++;
     current += increment;
-    
+
     if (current >= target || step >= steps) {
       current = target;
       clearInterval(timer);
@@ -527,7 +419,7 @@ function animateNumber(element, target, duration = 2000) {
         element.classList.remove('animating');
       }, 500);
     }
-    
+
     // Format number based on type
     if (isDecimal) {
       element.textContent = `${prefix}${current.toFixed(1)}${suffix}`;
@@ -541,18 +433,18 @@ function animateNumber(element, target, duration = 2000) {
 document.addEventListener('DOMContentLoaded', () => {
   const problemSection = document.getElementById('problem');
   const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-  
+
   if (problemSection && statNumbers.length > 0) {
     let hasAnimated = false;
-    
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting && !hasAnimated) {
           hasAnimated = true;
-          
+
           statNumbers.forEach((statNumber, index) => {
             const target = parseFloat(statNumber.dataset.target);
-            
+
             setTimeout(() => {
               animateNumber(statNumber, target, 2000);
             }, index * 200); // Stagger animation
@@ -560,10 +452,166 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }, {
-      threshold: 0.3,
-      rootMargin: '0px'
+      threshold: 0.3
     });
-    
+
     observer.observe(problemSection);
   }
+});
+
+// Badge Data Dictionary
+const badgeDetails = {
+  'Iniciante': {
+    icon: 'ti-seeding',
+    category: 'Nível I',
+    description: 'A porta de entrada na DevSwap. Esta badge mostra que você passou no teste técnico e está pronto para seu primeiro projeto.',
+    requirements: ['Aprovação no Teste de Lógica/Algoritmos', 'Perfil completo com Stack definida']
+  },
+  'Promessa': {
+    icon: 'ti-star',
+    category: 'Nível II',
+    description: 'Reconhecimento para desenvolvedores que mostram potencial e consistência nas primeiras entregas.',
+    requirements: ['3 projetos entregues com sucesso', 'Média de avaliação acima de 4.0']
+  },
+  'Expert': {
+    icon: 'ti-flame',
+    category: 'Elite',
+    description: 'Para quem domina sua stack e entrega código de alta complexidade com perfeição técnica.',
+    requirements: ['10 projetos complexos finalizados', 'Mínimo de 3 tecnologias dominadas']
+  },
+  'Lobo Solitário': {
+    icon: 'ti-crown',
+    category: 'Especial',
+    description: 'A badge mais cobiçada. Representa o desenvolvedor que resolve problemas críticos de ponta a ponta sem ajuda.',
+    requirements: ['Resolver um projeto em estado de emergência/disputa', 'Entrega antecipada em 20% do prazo']
+  },
+  'Relâmpago': {
+    icon: 'ti-bolt',
+    category: 'Agilidade',
+    description: 'Focada em velocidade. Premiada para quem entrega micro-projetos em tempo recorde.',
+    requirements: ['5 projetos entregues em menos de 24h', 'Zero bugs reportados no QA']
+  },
+  'Mestre de Stack': {
+    icon: 'ti-stack',
+    category: 'Técnico',
+    description: 'Dada àqueles que completaram projetos em todas as camadas de uma stack específica.',
+    requirements: ['Projetos em Frontend, Backend e DB da mesma stack', 'Mentoria para iniciantes daquela stack']
+  },
+  'Mentor': {
+    icon: 'ti-users',
+    category: 'Comunidade',
+    description: 'Para desenvolvedores que ajudam a crescer o ecossistema revisando e auxiliando outros devs.',
+    requirements: ['5 revisões de código aprovadas', 'Resposta útil em 10 tópicos da comunidade']
+  },
+  'Perfeccionista': {
+    icon: 'ti-award',
+    category: 'Qualidade',
+    description: 'Selo de qualidade máxima. Código limpo, documentado e testado.',
+    requirements: ['100% de cobertura de testes em 3 projetos', 'Documentação elogiada em 3 projetos consecutivos']
+  },
+  'Foguete': {
+    icon: 'ti-rocket',
+    category: 'Nível III',
+    description: 'Crescimento exponencial. Para devs que subiram de XP mais rápido que a média.',
+    requirements: ['Dobrar a média de XP mensal', '5 avaliações 5 estrelas em sequência']
+  },
+  'Code Master': {
+    icon: 'ti-code',
+    category: 'Técnico',
+    description: 'Domínio absoluto de ferramentas de desenvolvimento e padrões de projeto.',
+    requirements: ['Implementar 3 padrões de projeto (Design Patterns)', 'Refatoração aprovada de projeto legado']
+  },
+  'Bug Hunter': {
+    icon: 'ti-bug',
+    category: 'Técnico',
+    description: 'Especialista em encontrar e resolver problemas difíceis em projetos complexos.',
+    requirements: ['Encontrar 5 bugs críticos em projetos abertos', 'Resolver 3 disputas técnicas']
+  },
+  'Git God': {
+    icon: 'ti-brand-github',
+    category: 'Ferramentas',
+    description: 'Mestre no controle de versão e fluxos de trabalho colaborativos.',
+    requirements: ['Zero conflitos em projetos complexos', 'Uso avançado de CI/CD e Actions']
+  },
+  'FullStack': { icon: 'ti-device-laptop', category: 'Técnico', description: 'Versatilidade total. Desenvolvedores que entregam tanto no front quanto no back.', requirements: ['3 projetos FullStack entregues', 'Domínio de framework moderno + DB'] },
+  'DB Architect': { icon: 'ti-database', category: 'Técnico', description: 'Mestre dos dados. Especialista em modelagem e otimização de bancos de dados.', requirements: ['Desenhar esquema para sistema escalável', 'Otimização de query recorde'] },
+  'Cloud Guru': { icon: 'ti-cloud', category: 'Infra', description: 'Especialista em computação em nuvem e arquiteturas distribuídas.', requirements: ['Deploy em múltiplas regiões', 'Setup de auto-scaling group'] },
+  'Linux Wizard': { icon: 'ti-terminal-2', category: 'Sistemas', description: 'Mestre da linha de comando e administração de sistemas.', requirements: ['Script de automação complexo', 'Hardening de servidor'] },
+  'JS Ninja': { icon: 'ti-brand-javascript', category: 'Linguagem', description: 'Domínio profundo do ecossistema JavaScript e suas nuances.', requirements: ['Projeto complexo em JS puro', 'Uso avançado de Promises/Async'] },
+  'PyMagic': { icon: 'ti-brand-python', category: 'Linguagem', description: 'Especialista na linguagem Python, para automação ou ciência de dados.', requirements: ['Processamento de dados massivos', 'Criação de API robusta'] },
+  'AI Specialist': { icon: 'ti-brain', category: 'Técnico', description: 'Desenvolvedor focado em integração de modelos de IA e machine learning.', requirements: ['Integração de LLMs em projetos', 'Treinamento de modelo customizado'] },
+  'Segurança': { icon: 'ti-shield-check', category: 'Técnico', description: 'Focado em proteger aplicações contra vulnerabilidades e ataques.', requirements: ['Zero vulnerabilidades no Pentest', 'Implementação de Auth 2FA'] }
+};
+
+// Modal Logic
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('badge-modal');
+  const badgeItems = document.querySelectorAll('.badge-item');
+  const closeModalBtn = document.getElementById('closeModal');
+
+  const modalIcon = document.getElementById('modalIcon');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCategory = document.getElementById('modalCategory');
+  const modalDescription = document.getElementById('modalDescription');
+  const modalRequirements = document.getElementById('modalRequirements');
+
+  function openBadgeModal(badgeName) {
+    const data = badgeDetails[badgeName] || {
+      icon: 'ti-award',
+      category: 'Badge DevSwap',
+      description: `A badge "${badgeName}" é uma prova de suas habilidades e conquistas na DevSwap.`,
+      requirements: ['Complete projetos relevantes', 'Mantenha sua reputação alta']
+    };
+
+    // Update Modal Content
+    modalIcon.className = `ti ${data.icon}`;
+    modalTitle.textContent = badgeName;
+    modalCategory.textContent = data.category;
+    modalDescription.textContent = data.description;
+
+    // Update Requirements
+    modalRequirements.innerHTML = '';
+    data.requirements.forEach(req => {
+      const li = document.createElement('li');
+      li.textContent = req;
+      modalRequirements.appendChild(li);
+    });
+
+    // Show Modal
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevent scroll
+  }
+
+  function closeBadgeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = ''; // Restore scroll
+  }
+
+  // Event Listeners for Badge Items
+  badgeItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const badgeName = item.querySelector('span').textContent;
+      openBadgeModal(badgeName);
+    });
+    // Add cursor pointer style
+    item.style.cursor = 'pointer';
+  });
+
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', closeBadgeModal);
+  }
+
+  // Close on backdrop click
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBadgeModal();
+    });
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+      closeBadgeModal();
+    }
+  });
 });
