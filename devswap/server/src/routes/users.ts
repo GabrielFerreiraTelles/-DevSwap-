@@ -27,147 +27,20 @@ const getUnlockedBadges = (user: User): string[] => {
     .map(badge => badge.id);
 };
 
-// Mock user data
-const currentUser: User = {
-  id: 1,
-  name: 'João Silva',
-  email: 'joao@example.com',
-  xp: 1250,
-  currentBadge: 'Promessa',
-  nextBadge: 'Sabe o que faz',
-  xpForNextBadge: 2000,
-  projectsCompleted: 8,
-  rating: 4.7,
-  avatar: 'JS',
-  bio: 'Desenvolvedor Full Stack com experiência em React, Node.js e MongoDB. Apaixonado por criar soluções eficientes e escaláveis.',
-  skills: ['React', 'Node.js', 'MongoDB', 'TypeScript', 'Express'],
-  yearsOfExperience: 5,
-  education: 'Superior Completo',
-  location: 'São Paulo, Brasil',
-  github: 'joaosilva',
-  linkedin: 'joaosilva',
-  activeBadges: ['iniciante', 'promessa'],
-  unlockedBadges: ['iniciante', 'promessa'],
-  warnings: 0,
-};
+// In-memory storage (temporary until database implementation)
+let users: User[] = [];
+let currentUser: User | null = null;
 
-// GET /api/users/me - Get current user
+// Get current user
 router.get('/me', (req, res) => {
-  // Calculate average rating from ratings
-  const { averageRating } = getRatingsForUser(currentUser.id);
-  
-  // Update unlocked badges
-  const unlockedBadges = getUnlockedBadges({
-    ...currentUser,
-    rating: averageRating || currentUser.rating,
-  });
-  
-  res.json({
-    ...currentUser,
-    rating: averageRating || currentUser.rating,
-    unlockedBadges,
-    // Ensure activeBadges only contains unlocked badges
-    activeBadges: (currentUser.activeBadges || []).filter(badgeId => 
-      unlockedBadges.includes(badgeId)
-    ),
-  });
-});
-
-// PUT /api/users/me - Update current user
-router.put('/me', (req, res) => {
-  // Update user data
-  const updateData = { ...req.body };
-  
-  // Handle avatar update (can be base64 string or URL)
-  if (updateData.avatar !== undefined) {
-    if (updateData.avatar === '' || updateData.avatar === null) {
-      // Remove avatar, use initials
-      currentUser.avatar = undefined;
-    } else {
-      // Set avatar (base64 data URL or URL string)
-      currentUser.avatar = updateData.avatar;
-    }
-    delete updateData.avatar; // Remove from updateData to avoid overwriting
+  if (!currentUser) {
+    return res.status(401).json({ error: 'User not authenticated' });
   }
-  
-  // Update other fields
-  Object.assign(currentUser, updateData);
-  
-  // Recalculate unlocked badges
-  const { averageRating } = getRatingsForUser(currentUser.id);
-  const unlockedBadges = getUnlockedBadges({
-    ...currentUser,
-    rating: averageRating || currentUser.rating,
-  });
-  
-  // Ensure activeBadges only contains unlocked badges
-  if (req.body.activeBadges) {
-    currentUser.activeBadges = req.body.activeBadges.filter((badgeId: string) => 
-      unlockedBadges.includes(badgeId)
-    );
-  }
-  
-  res.json({
-    ...currentUser,
-    unlockedBadges,
-  });
+  res.json(currentUser);
 });
 
-// Mock users data
-const users = [
-  {
-    id: 1,
-    name: 'João Silva',
-    email: 'joao@example.com',
-    xp: 1250,
-    currentBadge: 'Promessa',
-    nextBadge: 'Sabe o que faz',
-    xpForNextBadge: 2000,
-    projectsCompleted: 8,
-    rating: 4.7,
-    avatar: 'JS',
-    bio: 'Desenvolvedor Full Stack com experiência em React, Node.js e MongoDB. Apaixonado por criar soluções eficientes e escaláveis.',
-    skills: ['React', 'Node.js', 'MongoDB', 'TypeScript', 'Express'],
-  },
-  {
-    id: 2,
-    name: 'Maria Santos',
-    email: 'maria@example.com',
-    xp: 2500,
-    currentBadge: 'Sabe o que faz',
-    nextBadge: 'Lobo Solitário',
-    xpForNextBadge: 5000,
-    projectsCompleted: 15,
-    rating: 4.9,
-    avatar: 'MS',
-    bio: 'Especialista em autenticação e segurança. Já desenvolvi diversos sistemas JWT e OAuth.',
-    skills: ['JWT', 'OAuth', 'Node.js', 'React', 'Security'],
-  },
-  {
-    id: 3,
-    name: 'Pedro Oliveira',
-    email: 'pedro@example.com',
-    xp: 1800,
-    currentBadge: 'Promessa',
-    nextBadge: 'Sabe o que faz',
-    xpForNextBadge: 2000,
-    projectsCompleted: 12,
-    rating: 4.5,
-    avatar: 'PO',
-    bio: 'Desenvolvedor focado em APIs REST e integrações. Experiência com e-commerce e pagamentos.',
-    skills: ['Node.js', 'PostgreSQL', 'Stripe', 'API', 'Express'],
-  },
-];
-
-// GET /api/users - Get all users (for search)
-router.get('/', (req, res) => {
-  // In a real app, this would be a search endpoint with pagination
-  // For now, return mock users
-  res.json(users);
-});
-
-// GET /api/users/:id - Get user by ID
-router.get('/:id', async (req, res) => {
+// Get user by ID
+router.get('/:id', (req, res) => {
   const userId = parseInt(req.params.id);
   const user = users.find(u => u.id === userId);
   
@@ -175,35 +48,126 @@ router.get('/:id', async (req, res) => {
     return res.status(404).json({ error: 'User not found' });
   }
   
-  // Calculate average rating from ratings
-  const { averageRating } = getRatingsForUser(userId);
-  
-  // Get social stats
-  let friendsCount = 0;
-  let followersCount = 0;
-  let followingCount = 0;
-  
-  try {
-    const socialModule = await import('./social.js');
-    // In a real app, these would be database queries
-    // For now, we'll calculate from mock data
-    friendsCount = userId === 1 ? 2 : 1; // Mock
-    followersCount = userId === 1 ? 5 : 2; // Mock
-    followingCount = userId === 1 ? 3 : 1; // Mock
-  } catch (error) {
-    // If social module not available, use defaults
-  }
-  
-  res.json({
-    ...user,
-    rating: averageRating || user.rating,
-    friendsCount,
-    followersCount,
-    followingCount,
-  });
+  res.json(user);
 });
 
-// Export currentUser for use in other routes
-export { currentUser };
+// Login
+router.post('/login', (req, res) => {
+  const { email, password } = req.body;
+  
+  const user = users.find(u => u.email === email);
+  
+  if (!user) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  
+  // TODO: Implement proper password hashing
+  if (user.password !== password) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  
+  currentUser = user;
+  res.json(user);
+});
+
+// Register
+router.post('/register', (req, res) => {
+  const { name, email, password } = req.body;
+  
+  // Check if user already exists
+  if (users.find(u => u.email === email)) {
+    return res.status(400).json({ error: 'User already exists' });
+  }
+  
+  const newUser: User = {
+    id: users.length + 1,
+    name,
+    email,
+    password, // TODO: Implement proper password hashing
+    xp: 0,
+    currentBadge: 'iniciante',
+    nextBadge: 'promessa',
+    xpForNextBadge: 100,
+    projectsCompleted: 0,
+    rating: 0,
+    avatar: name.substring(0, 2).toUpperCase(),
+    bio: '',
+    skills: [],
+    yearsOfExperience: 0,
+    education: '',
+    location: '',
+    github: '',
+    linkedin: '',
+    activeBadges: [],
+    unlockedBadges: ['iniciante'], // Always unlock iniciante badge
+    warnings: 0,
+    createdAt: new Date().toISOString(),
+  };
+  
+  users.push(newUser);
+  currentUser = newUser;
+  
+  res.status(201).json(newUser);
+});
+
+// Update user
+router.put('/me', (req, res) => {
+  if (!currentUser) {
+    return res.status(401).json({ error: 'User not authenticated' });
+  }
+  
+  const updates = req.body;
+  currentUser = { ...currentUser, ...updates };
+  
+  // Update in users array
+  const index = users.findIndex(u => u.id === currentUser!.id);
+  if (index !== -1) {
+    users[index] = currentUser!;
+  }
+  
+  res.json(currentUser);
+});
+
+// Delete account
+router.delete('/me', (req, res) => {
+  if (!currentUser) {
+    return res.status(401).json({ error: 'User not authenticated' });
+  }
+  
+  users = users.filter(u => u.id !== currentUser.id);
+  currentUser = null;
+  
+  res.json({ message: 'Account deleted successfully' });
+});
+
+// Update user badges
+router.put('/me/badges', (req, res) => {
+  if (!currentUser) {
+    return res.status(401).json({ error: 'User not authenticated' });
+  }
+  
+  const { activeBadges } = req.body;
+  
+  // Validate that all badges are unlocked
+  const unlockedBadges = getUnlockedBadges(currentUser);
+  const invalidBadges = activeBadges.filter((badge: string) => !unlockedBadges.includes(badge));
+  
+  if (invalidBadges.length > 0) {
+    return res.status(400).json({ 
+      error: 'Cannot activate locked badges', 
+      invalidBadges 
+    });
+  }
+  
+  currentUser.activeBadges = activeBadges;
+  
+  // Update in users array
+  const index = users.findIndex(u => u.id === currentUser!.id);
+  if (index !== -1) {
+    users[index] = currentUser!;
+  }
+  
+  res.json(currentUser);
+});
 
 export default router;

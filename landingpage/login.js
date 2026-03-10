@@ -187,8 +187,33 @@ function handleSubmit(event) {
   const data = Object.fromEntries(formData);
 
   console.log('Login:', data);
-  // Aqui você implementaria a lógica de login
-  alert('Funcionalidade de login será implementada em breve!');
+  
+  // Enviar requisição para o backend do DevSwap
+  fetch('http://localhost:5000/api/users/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data)
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Credenciais inválidas');
+    }
+    return response.json();
+  })
+  .then(user => {
+    console.log('Login successful:', user);
+    // Armazenar token/session (simplificado)
+    localStorage.setItem('devswap_user', JSON.stringify(user));
+    
+    // Redirecionar para o DevSwap
+    window.location.href = '../devswap/client/index.html';
+  })
+  .catch(error => {
+    console.error('Login error:', error);
+    alert('Erro ao fazer login: ' + error.message);
+  });
 }
 
 function handleSignupSubmit(event) {
@@ -203,6 +228,31 @@ function handleSignupSubmit(event) {
   const data = Object.fromEntries(formData);
 
   console.log('Cadastro:', data);
-  // Aqui você implementaria a lógica de cadastro
-  alert('Funcionalidade de cadastro será implementada em breve!');
+  
+  // Enviar requisição para o backend do DevSwap
+  fetch('http://localhost:5000/api/users/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data)
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Erro ao cadastrar usuário');
+    }
+    return response.json();
+  })
+  .then(user => {
+    console.log('Cadastro successful:', user);
+    // Armazenar token/session (simplificado)
+    localStorage.setItem('devswap_user', JSON.stringify(user));
+    
+    // Redirecionar para o DevSwap
+    window.location.href = '../devswap/client/index.html';
+  })
+  .catch(error => {
+    console.error('Cadastro error:', error);
+    alert('Erro ao fazer cadastro: ' + error.message);
+  });
 }

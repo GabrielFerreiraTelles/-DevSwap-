@@ -51,6 +51,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  password?: string; // Password field for authentication
   xp: number;
   currentBadge: string; // Deprecated, use activeBadges instead
   nextBadge: string;
@@ -68,11 +69,12 @@ export interface User {
   github?: string;
   linkedin?: string;
   activeBadges?: string[]; // Array of badge IDs that are currently active/displayed
-  unlockedBadges?: string[]; // Array of badge IDs that the user has unlocked
+  unlockedBadges?: string[]; // Array of badge IDs that user has unlocked
   warnings?: number; // Number of warnings received
   friendsCount?: number;
   followersCount?: number;
   followingCount?: number;
+  createdAt?: string; // Account creation date
 }
 
 export interface Conversation {

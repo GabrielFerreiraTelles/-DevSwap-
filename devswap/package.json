@@ -11,10 +11,18 @@
     "build:client": "cd client && npm run build",
     "install:all": "npm install && cd server && npm install && cd ../client && npm install"
   },
-  "keywords": ["devswap", "micro-projects", "platform"],
+  "keywords": [
+    "devswap",
+    "micro-projects",
+    "platform"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.4.2",
+    "prisma": "^7.4.2"
   }
 }
