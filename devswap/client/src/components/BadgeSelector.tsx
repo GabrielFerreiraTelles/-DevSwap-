@@ -76,7 +76,7 @@ const BadgeSelector = ({ userId, onUpdate }: BadgeSelectorProps) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <div className="w-6 h-6 border-2 border-primary/20 border-t-primary rounded-full animate-spin"></div>
       </div>
     )
   }
@@ -84,7 +84,7 @@ const BadgeSelector = ({ userId, onUpdate }: BadgeSelectorProps) => {
   return (
     <div className="space-y-6">
       <div className="mb-4">
-        <h3 className="text-xl font-bold text-text mb-2">Selecione suas Badges Ativas</h3>
+        <h3 className="text-base font-semibold text-text mb-2">Selecione suas Badges Ativas</h3>
         <p className="text-text-secondary text-sm">
           Você pode selecionar múltiplas badges para exibir no seu perfil. Apenas badges desbloqueadas podem ser ativadas.
         </p>
@@ -104,8 +104,8 @@ const BadgeSelector = ({ userId, onUpdate }: BadgeSelectorProps) => {
               className={`relative p-4 rounded-xl border transition-all ${
                 isUnlocked
                   ? isActive
-                    ? 'bg-primary/10 border-primary/30 ring-2 ring-primary/20'
-                    : 'bg-primary-dark/30 border-primary/20 hover:border-primary/40'
+                    ? 'bg-primary/[0.06] border-primary/30 ring-2 ring-primary/20'
+                    : 'bg-primary-dark/30 border-primary/[0.08] hover:border-primary/20'
                   : 'bg-primary-dark/10 border-primary/5 opacity-60'
               }`}
             >
@@ -168,7 +168,7 @@ const BadgeSelector = ({ userId, onUpdate }: BadgeSelectorProps) => {
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                       isActive
                         ? 'bg-primary text-primary-dark'
-                        : 'bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20'
+                        : 'bg-primary/[0.08] text-primary border border-primary/[0.08] hover:bg-primary/[0.12]'
                     }`}
                   >
                     {isActive ? 'Ativa' : 'Ativar'}

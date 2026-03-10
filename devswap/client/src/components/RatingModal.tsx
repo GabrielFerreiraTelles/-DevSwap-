@@ -97,11 +97,11 @@ const RatingModal = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-primary-dark border border-primary/20 rounded-2xl shadow-2xl overflow-hidden pointer-events-auto"
+              className="w-full max-w-md bg-primary-dark border border-primary/[0.08] rounded-2xl shadow-2xl overflow-hidden pointer-events-auto"
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-bold text-text">Avaliar {ratedUserName}</h2>
+                  <h2 className="text-base font-semibold text-text">Avaliar {ratedUserName}</h2>
                   <button
                     onClick={onClose}
                     className="text-text-secondary hover:text-text transition-colors"
@@ -159,7 +159,7 @@ const RatingModal = ({
                       onChange={(e) => setComment(e.target.value)}
                       rows={4}
                       maxLength={500}
-                      className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
+                      className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15 resize-none"
                       placeholder="Deixe um comentário sobre o trabalho realizado..."
                     />
                     <p className="text-text-secondary text-sm mt-1">
@@ -174,7 +174,7 @@ const RatingModal = ({
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={onClose}
-                      className="flex-1 px-6 py-3 border border-primary/20 rounded-lg text-text hover:bg-primary/10 transition-colors"
+                      className="flex-1 px-6 py-3 border border-primary/[0.08] rounded-lg text-text hover:bg-primary/[0.08] transition-colors"
                     >
                       Cancelar
                     </motion.button>
@@ -183,7 +183,7 @@ const RatingModal = ({
                       disabled={loading || rating === 0}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="flex-1 px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="flex-1 px-6 py-3 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {loading ? (
                         <>

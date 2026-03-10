@@ -104,7 +104,7 @@ const ProjectDetail = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <div className="w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin"></div>
       </div>
     )
   }
@@ -138,17 +138,17 @@ const ProjectDetail = () => {
       <motion.div
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-8"
+        className="bg-surface/40 border border-primary/[0.06] rounded-xl p-8"
       >
         <div className="flex justify-between items-start mb-6">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-4">
-              <h1 className="text-4xl font-bold text-text">{project.title}</h1>
+              <h1 className="text-2xl lg:text-3xl font-bold text-text">{project.title}</h1>
               {project.urgent && (
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="px-3 py-1 bg-accent/20 text-accent border border-accent/40 rounded-full text-sm font-bold flex items-center gap-2"
+                  className="px-3 py-1 bg-warning/10 text-warning border border-warning/15 rounded-full text-sm font-bold flex items-center gap-2"
                 >
                   <Zap size={16} />
                   URGENTE
@@ -177,9 +177,9 @@ const ProjectDetail = () => {
                 onClick={() => {
                   setShowOwnerProfile(true)
                 }}
-                className="flex items-center gap-3 p-3 bg-primary-dark/30 border border-primary/20 rounded-lg cursor-pointer hover:bg-primary-dark/50 transition-all max-w-fit"
+                className="flex items-center gap-3 p-3 bg-surface/50 border border-primary/[0.06] rounded-lg cursor-pointer hover:bg-surface/60 transition-all max-w-fit"
               >
-                <div className="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center text-sm font-bold text-primary-dark overflow-hidden">
+                <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-sm font-bold text-primary-dark overflow-hidden">
                   {ownerAvatar && (ownerAvatar.startsWith('data:') || ownerAvatar.startsWith('http')) ? (
                     <img
                       src={ownerAvatar}
@@ -212,7 +212,7 @@ const ProjectDetail = () => {
             whileHover={{ scale: 1.05 }}
             className="text-right"
           >
-            <div className="text-4xl font-bold text-success">
+            <div className="text-2xl lg:text-3xl font-bold text-success">
               R$ {project.budget.toLocaleString('pt-BR')}
             </div>
             {project.urgent && project.originalBudget && (
@@ -227,7 +227,7 @@ const ProjectDetail = () => {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-sm text-primary"
+              className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-full text-sm text-primary"
             >
               {tag}
             </span>
@@ -239,9 +239,9 @@ const ProjectDetail = () => {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-8"
+        className="bg-surface/40 border border-primary/[0.06] rounded-xl p-8"
       >
-        <h2 className="text-2xl font-bold text-text mb-4">Descrição do Projeto</h2>
+        <h2 className="text-base font-semibold text-text mb-4">Descrição do Projeto</h2>
         <p className="text-text-secondary leading-relaxed whitespace-pre-line">
           {project.description}
         </p>
@@ -251,9 +251,9 @@ const ProjectDetail = () => {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-8"
+        className="bg-surface/40 border border-primary/[0.06] rounded-xl p-8"
       >
-        <h2 className="text-2xl font-bold text-text mb-6">Requisitos Técnicos</h2>
+        <h2 className="text-base font-semibold text-text mb-6">Requisitos Técnicos</h2>
         <div className="space-y-3">
           {project.technologies.map((tech) => (
             <div key={tech} className="flex items-center gap-3">
@@ -270,9 +270,9 @@ const ProjectDetail = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.25 }}
-          className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-8"
+          className="bg-surface/40 border border-primary/[0.06] rounded-xl p-8"
         >
-          <h2 className="text-2xl font-bold text-text mb-6 flex items-center gap-2">
+          <h2 className="text-base font-semibold text-text mb-6 flex items-center gap-2">
             <Target size={24} />
             Milestones de Pagamento
           </h2>
@@ -280,7 +280,7 @@ const ProjectDetail = () => {
             {project.milestones.map((milestone, index) => (
               <div
                 key={milestone.id || index}
-                className="p-4 bg-primary-dark/30 border border-primary/10 rounded-lg"
+                className="p-4 bg-surface/40 border border-primary/[0.04] rounded-lg"
               >
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-lg font-semibold text-text">{milestone.name}</h3>
@@ -294,7 +294,7 @@ const ProjectDetail = () => {
                     <DollarSign size={18} />
                     <span className="font-semibold">R$ {milestone.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-accent">
+                  <div className="flex items-center gap-2 text-warning">
                     <Clock size={16} />
                     <span className="text-sm font-medium">{milestone.deadline} dias para entrega</span>
                   </div>
@@ -311,9 +311,9 @@ const ProjectDetail = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-8"
+          className="bg-surface/40 border border-primary/[0.06] rounded-xl p-8"
         >
-          <h2 className="text-2xl font-bold text-text mb-6 flex items-center gap-2">
+          <h2 className="text-base font-semibold text-text mb-6 flex items-center gap-2">
             <File size={24} />
             Anexos do Projeto
           </h2>
@@ -321,7 +321,7 @@ const ProjectDetail = () => {
             {project.attachments.map((attachment, index) => (
               <div
                 key={attachment.id || index}
-                className="flex items-center justify-between p-4 bg-primary-dark/30 border border-primary/10 rounded-lg"
+                className="flex items-center justify-between p-4 bg-surface/40 border border-primary/[0.04] rounded-lg"
               >
                 <div className="flex items-center gap-3 flex-1">
                   <File size={20} className="text-primary" />
@@ -344,7 +344,7 @@ const ProjectDetail = () => {
                     link.click()
                     document.body.removeChild(link)
                   }}
-                  className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors flex items-center gap-2"
+                  className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-colors flex items-center gap-2"
                 >
                   <Download size={18} />
                   Download
@@ -361,18 +361,18 @@ const ProjectDetail = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.25 }}
-          className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-8"
+          className="bg-surface/40 border border-primary/[0.06] rounded-xl p-8"
         >
-          <h2 className="text-2xl font-bold text-text mb-6">Candidatos ({project.candidates.length})</h2>
+          <h2 className="text-base font-semibold text-text mb-6">Candidatos ({project.candidates.length})</h2>
           <div className="space-y-4">
             {project.candidates.map((candidate) => (
               <div
                 key={candidate.id}
-                className="p-4 bg-primary-dark/30 border border-primary/10 rounded-lg space-y-3"
+                className="p-4 bg-surface/40 border border-primary/[0.04] rounded-lg space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center text-lg font-bold text-primary-dark">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-lg font-bold text-primary-dark">
                       {candidate.userId}
                     </div>
                     <div>
@@ -404,7 +404,7 @@ const ProjectDetail = () => {
                         alert('Erro ao aceitar candidato')
                       }
                     }}
-                      className="px-6 py-2 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all"
+                      className="px-6 py-2 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all"
                     >
                       Aceitar
                     </motion.button>
@@ -413,7 +413,7 @@ const ProjectDetail = () => {
                       Aceito
                     </span>
                   ) : (
-                    <span className="px-4 py-2 bg-red-500/20 text-red-500 border border-red-500/30 rounded-lg text-sm font-medium">
+                    <span className="px-4 py-2 bg-red-500/20 text-danger border border-danger/[0.1] rounded-lg text-sm font-medium">
                       Rejeitado
                     </span>
                   )}
@@ -421,7 +421,7 @@ const ProjectDetail = () => {
 
                 {/* Candidate Message */}
                 {candidate.message && (
-                  <div className="mt-3 p-3 bg-primary-dark/50 border border-primary/10 rounded-lg">
+                  <div className="mt-3 p-3 bg-primary-dark/50 border border-primary/[0.05] rounded-lg">
                     <p className="text-sm text-text-secondary mb-1">Mensagem do candidato:</p>
                     <p className="text-text">{candidate.message}</p>
                   </div>
@@ -444,7 +444,7 @@ const ProjectDetail = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowApplyModal(true)}
-            className="flex-1 px-6 py-4 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all"
+            className="flex-1 px-6 py-4 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all"
           >
             Candidatar-se ao Projeto
           </motion.button>
@@ -490,7 +490,7 @@ const ProjectDetail = () => {
                 setShowRatingModal(true)
               }
             }}
-            className="flex-1 px-6 py-4 bg-accent text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all flex items-center justify-center gap-2"
+            className="flex-1 px-6 py-4 bg-warning text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all flex items-center justify-center gap-2"
           >
             <Star size={20} />
             Avaliar Projeto
@@ -534,10 +534,10 @@ const ProjectDetail = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-primary-dark border border-primary/20 rounded-xl p-6 max-w-md w-full"
+              className="bg-primary-dark border border-primary/[0.08] rounded-xl p-6 max-w-md w-full"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-bold text-text">Candidatar-se ao Projeto</h3>
+                <h3 className="text-base font-semibold text-text">Candidatar-se ao Projeto</h3>
                 <button
                   onClick={() => setShowApplyModal(false)}
                   className="text-text-secondary hover:text-text transition-colors"
@@ -557,7 +557,7 @@ const ProjectDetail = () => {
                 value={applyMessage}
                 onChange={(e) => setApplyMessage(e.target.value)}
                 placeholder="Conte um pouco sobre você e por que você é a pessoa certa para este projeto..."
-                className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 mb-4 min-h-[120px]"
+                className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15 mb-4 min-h-[120px]"
               />
 
               <div className="flex justify-end gap-4">
@@ -566,7 +566,7 @@ const ProjectDetail = () => {
                     setShowApplyModal(false)
                     setApplyMessage('')
                   }}
-                  className="px-6 py-3 border border-primary/20 rounded-lg text-text hover:bg-primary/10 transition-colors"
+                  className="px-6 py-3 border border-primary/[0.08] rounded-lg text-text hover:bg-primary/[0.08] transition-colors"
                 >
                   Cancelar
                 </button>
@@ -588,7 +588,7 @@ const ProjectDetail = () => {
                       alert(error.response?.data?.error || 'Erro ao se candidatar')
                     }
                   }}
-                  className="px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2"
+                  className="px-6 py-3 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all flex items-center gap-2"
                 >
                   <Send size={18} />
                   Enviar Candidatura

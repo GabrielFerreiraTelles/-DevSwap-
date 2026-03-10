@@ -223,10 +223,10 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-primary-dark border border-primary/20 rounded-xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+          className="bg-primary-dark border border-primary/[0.08] rounded-xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
         >
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-text">Publicar Novo Projeto</h2>
+            <h2 className="text-base font-semibold text-text">Publicar Novo Projeto</h2>
             <button
               onClick={onClose}
               className="text-text-secondary hover:text-text transition-colors"
@@ -249,7 +249,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
               >
                 <CheckCircle2 className="text-success" size={40} />
               </motion.div>
-              <h3 className="text-2xl font-bold text-text mb-2">Projeto Publicado!</h3>
+              <h3 className="text-base font-semibold text-text mb-2">Projeto Publicado!</h3>
               <p className="text-text-secondary">Seu projeto foi publicado com sucesso.</p>
             </motion.div>
           ) : (
@@ -272,7 +272,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   className={`w-full px-4 py-3 bg-primary-dark border rounded-lg text-text focus:outline-none focus:ring-2 transition-all ${
                     errors.title
                       ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-primary/20 focus:border-primary focus:ring-primary/20'
+                      : 'border-primary/[0.08] focus:border-primary focus:ring-primary/20'
                   }`}
                   placeholder="Ex: Sistema de Autenticação JWT"
                 />
@@ -280,7 +280,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   <motion.p
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-red-500 text-sm mt-1 flex items-center gap-1"
+                    className="text-danger text-sm mt-1 flex items-center gap-1"
                   >
                     <AlertCircle size={14} />
                     {errors.title}
@@ -306,7 +306,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   className={`w-full px-4 py-3 bg-primary-dark border rounded-lg text-text focus:outline-none focus:ring-2 resize-none transition-all ${
                     errors.description
                       ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-primary/20 focus:border-primary focus:ring-primary/20'
+                      : 'border-primary/[0.08] focus:border-primary focus:ring-primary/20'
                   }`}
                   placeholder="Descreva o projeto em detalhes, incluindo requisitos técnicos, funcionalidades esperadas..."
                 />
@@ -314,7 +314,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   <motion.p
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-red-500 text-sm mt-1 flex items-center gap-1"
+                    className="text-danger text-sm mt-1 flex items-center gap-1"
                   >
                     <AlertCircle size={14} />
                     {errors.description}
@@ -344,7 +344,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                     className={`w-full px-4 py-3 bg-primary-dark border rounded-lg text-text focus:outline-none focus:ring-2 transition-all ${
                       errors.budget
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                        : 'border-primary/20 focus:border-primary focus:ring-primary/20'
+                        : 'border-primary/[0.08] focus:border-primary focus:ring-primary/20'
                     }`}
                     placeholder="1500.00"
                   />
@@ -352,7 +352,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                     <motion.p
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="text-red-500 text-sm mt-1 flex items-center gap-1"
+                      className="text-danger text-sm mt-1 flex items-center gap-1"
                     >
                       <AlertCircle size={14} />
                       {errors.budget}
@@ -374,14 +374,14 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                     className={`w-full px-4 py-3 bg-primary-dark border rounded-lg text-text focus:outline-none focus:ring-2 transition-all ${
                       errors.deadline
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                        : 'border-primary/20 focus:border-primary focus:ring-primary/20'
+                        : 'border-primary/[0.08] focus:border-primary focus:ring-primary/20'
                     }`}
                   />
                   {errors.deadline && (
                     <motion.p
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="text-red-500 text-sm mt-1 flex items-center gap-1"
+                      className="text-danger text-sm mt-1 flex items-center gap-1"
                     >
                       <AlertCircle size={14} />
                       {errors.deadline}
@@ -391,10 +391,10 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
               </div>
 
               {/* Urgent Toggle */}
-              <div className="p-4 bg-accent/10 border border-accent/20 rounded-lg">
+              <div className="p-4 bg-warning/10 border border-accent/20 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Zap className="text-accent" size={20} />
+                    <Zap className="text-warning" size={20} />
                     <div>
                       <label className="block text-text font-medium cursor-pointer">
                         Projeto Urgente
@@ -411,7 +411,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                       onChange={(e) => setFormData({ ...formData, urgent: e.target.checked })}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-primary-dark border border-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                    <div className="w-11 h-6 bg-primary-dark border border-primary/[0.08] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-warning"></div>
                   </label>
                 </div>
                 {urgent && baseBudget > 0 && (
@@ -423,7 +423,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                     <p className="text-sm text-text-secondary">
                       Valor original: <span className="text-text font-semibold">R$ {baseBudget.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                     </p>
-                    <p className="text-sm text-accent font-semibold">
+                    <p className="text-sm text-warning font-semibold">
                       Valor final: R$ {finalBudget.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (+10%)
                     </p>
                   </motion.div>
@@ -442,7 +442,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   className={`w-full px-4 py-3 bg-primary-dark border rounded-lg text-text focus:outline-none focus:ring-2 transition-all ${
                     errors.technologies
                       ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-primary/20 focus:border-primary focus:ring-primary/20'
+                      : 'border-primary/[0.08] focus:border-primary focus:ring-primary/20'
                   }`}
                   placeholder="React, Node.js, MongoDB"
                 />
@@ -451,7 +451,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   <motion.p
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-red-500 text-sm mt-1 flex items-center gap-1"
+                    className="text-danger text-sm mt-1 flex items-center gap-1"
                   >
                     <AlertCircle size={14} />
                     {errors.technologies}
@@ -465,14 +465,14 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   type="text"
                   value={formData.tags}
                   onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
-                  className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                  className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15 transition-all"
                   placeholder="API, Frontend, Backend"
                 />
                 <p className="text-text-secondary text-sm mt-1">Separe por vírgula para facilitar a busca</p>
               </div>
 
               {/* Milestones Section */}
-              <div className="border border-primary/20 rounded-lg p-4">
+              <div className="border border-primary/[0.08] rounded-lg p-4">
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <label className="block text-text font-medium mb-1">Milestones de Pagamento (opcional)</label>
@@ -486,7 +486,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                     whileTap={{ scale: 0.95 }}
                     onClick={addMilestone}
                     disabled={milestones.length >= 4}
-                    className="px-3 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                    className="px-3 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                   >
                     <Plus size={16} />
                     Adicionar
@@ -496,7 +496,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   <motion.p
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-red-500 text-sm mb-2 flex items-center gap-1"
+                    className="text-danger text-sm mb-2 flex items-center gap-1"
                   >
                     <AlertCircle size={14} />
                     {errors.milestones}
@@ -508,7 +508,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                       key={milestone.id}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="p-3 bg-primary-dark/30 border border-primary/10 rounded-lg"
+                      className="p-3 bg-surface/40 border border-primary/[0.04] rounded-lg"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 space-y-2">
@@ -517,20 +517,20 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                             value={milestone.name}
                             onChange={(e) => updateMilestone(milestone.id, 'name', e.target.value)}
                             placeholder="Nome da milestone"
-                            className="w-full px-3 py-2 bg-primary-dark border border-primary/20 rounded-lg text-text text-sm focus:outline-none focus:border-primary"
+                            className="w-full px-3 py-2 bg-primary-dark border border-primary/[0.08] rounded-lg text-text text-sm focus:outline-none focus:border-primary"
                           />
                           <textarea
                             value={milestone.description}
                             onChange={(e) => updateMilestone(milestone.id, 'description', e.target.value)}
                             placeholder="Descrição do que deve ser entregue"
                             rows={2}
-                            className="w-full px-3 py-2 bg-primary-dark border border-primary/20 rounded-lg text-text text-sm focus:outline-none focus:border-primary resize-none"
+                            className="w-full px-3 py-2 bg-primary-dark border border-primary/[0.08] rounded-lg text-text text-sm focus:outline-none focus:border-primary resize-none"
                           />
                           <div className="flex items-center gap-2 flex-wrap">
                             <select
                               value={milestone.percentage}
                               onChange={(e) => updateMilestone(milestone.id, 'percentage', parseInt(e.target.value))}
-                              className="px-3 py-2 bg-primary-dark border border-primary/20 rounded-lg text-text text-sm focus:outline-none focus:border-primary"
+                              className="px-3 py-2 bg-primary-dark border border-primary/[0.08] rounded-lg text-text text-sm focus:outline-none focus:border-primary"
                             >
                               <option value={25}>25%</option>
                               <option value={50}>50%</option>
@@ -548,7 +548,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                                 max="365"
                                 value={milestone.deadline || 7}
                                 onChange={(e) => updateMilestone(milestone.id, 'deadline', parseInt(e.target.value))}
-                                className="w-20 px-2 py-1 bg-primary-dark border border-primary/20 rounded-lg text-text text-sm focus:outline-none focus:border-primary"
+                                className="w-20 px-2 py-1 bg-primary-dark border border-primary/[0.08] rounded-lg text-text text-sm focus:outline-none focus:border-primary"
                                 placeholder="7"
                               />
                               <span className="text-text-secondary text-sm">dias</span>
@@ -560,7 +560,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                           whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.9 }}
                           onClick={() => removeMilestone(milestone.id)}
-                          className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
+                          className="p-2 text-danger hover:bg-danger/[0.06] rounded-lg transition-colors"
                         >
                           <Trash2 size={18} />
                         </motion.button>
@@ -576,7 +576,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
               </div>
 
               {/* Attachments Section */}
-              <div className="border border-primary/20 rounded-lg p-4">
+              <div className="border border-primary/[0.08] rounded-lg p-4">
                 <label className="block text-text font-medium mb-3">Anexos (opcional)</label>
                 <input
                   type="file"
@@ -587,7 +587,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                 />
                 <label
                   htmlFor="file-upload"
-                  className="flex items-center justify-center gap-2 px-4 py-3 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-4 py-3 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-all cursor-pointer"
                 >
                   <Upload size={18} />
                   Selecionar Arquivos
@@ -597,7 +597,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                     {attachments.map((file, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between p-2 bg-primary-dark/30 border border-primary/10 rounded-lg"
+                        className="flex items-center justify-between p-2 bg-surface/40 border border-primary/[0.04] rounded-lg"
                       >
                         <div className="flex items-center gap-2 flex-1">
                           <File size={16} className="text-primary" />
@@ -609,7 +609,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                         <button
                           type="button"
                           onClick={() => removeAttachment(index)}
-                          className="p-1 text-red-500 hover:bg-red-500/10 rounded transition-colors"
+                          className="p-1 text-danger hover:bg-danger/[0.06] rounded transition-colors"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -625,7 +625,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   onClick={onClose}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-1 px-6 py-3 border border-primary/20 rounded-lg text-text hover:bg-primary/10 transition-colors"
+                  className="flex-1 px-6 py-3 border border-primary/[0.08] rounded-lg text-text hover:bg-primary/[0.08] transition-colors"
                 >
                   Cancelar
                 </motion.button>
@@ -634,7 +634,7 @@ const PublishModal = ({ onClose, onSuccess }: PublishModalProps) => {
                   disabled={loading}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-1 px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 px-6 py-3 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <span className="flex items-center justify-center gap-2">
