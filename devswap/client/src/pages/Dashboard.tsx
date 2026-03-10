@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Search, Filter, X } from 'lucide-react'
-import axios from 'axios'
+import api from '../lib/api'
 import BadgeCard from '../components/BadgeCard'
 import ProjectCard from '../components/ProjectCard'
 import PublishModal from '../components/PublishModal'
 import { Project } from '../types'
 import { usePublishModal } from '../hooks/usePublishModal'
+import { useAuth } from '../hooks/useAuth'
 
 const Dashboard = () => {
   const [projects, setProjects] = useState<Project[]>([])
@@ -29,7 +30,7 @@ const Dashboard = () => {
 
   const fetchProjects = async () => {
     try {
-      const response = await axios.get('/api/projects')
+      const response = await api.get('/projects')
       setProjects(response.data)
       setFilteredProjects(response.data)
       setLoading(false)

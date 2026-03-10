@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Heart, MessageCircle, Share2, X, Send, Search, Filter, User, FileText, Image as ImageIcon, File, Download, BarChart3 } from 'lucide-react'
-import axios from 'axios'
+import api from '../lib/api'
 import { Post, Comment, User as UserType, PollOption } from '../types'
 import UserProfile from '../components/UserProfile'
 import CreatePostModal from '../components/CreatePostModal'
+import { useAuth } from '../hooks/useAuth'
 
 const Social = () => {
+  const { currentUserId, isAuthenticated } = useAuth()
+  const userId = currentUserId || 0; 
   const [posts, setPosts] = useState<Post[]>([])
   const [allPosts, setAllPosts] = useState<Post[]>([])
   const [users, setUsers] = useState<UserType[]>([])
@@ -22,7 +25,6 @@ const Social = () => {
   const [search, setSearch] = useState('')
   const [searchType, setSearchType] = useState<'posts' | 'users'>('posts')
   const [showFilters, setShowFilters] = useState(false)
-  const currentUserId = 1 // Mock current user ID
 
   useEffect(() => {
     fetchPosts()
@@ -35,7 +37,7 @@ const Social = () => {
 
   const fetchPosts = async () => {
     try {
-      const response = await axios.get('/api/social/posts')
+      const response = await api.get('/social/posts')
       setAllPosts(response.data)
       setFilteredPosts(response.data)
       setPosts(response.data)
@@ -49,7 +51,7 @@ const Social = () => {
   const fetchUsers = async () => {
     try {
       // Fetch all users (in real app, this would be a search endpoint)
-      const response = await axios.get('/api/users')
+      const response = await api.get('/users')
       setUsers(response.data || [])
       setFilteredUsers(response.data || [])
     } catch (error) {
@@ -91,22 +93,22 @@ const Social = () => {
 
   const handleLike = async (postId: number) => {
     try {
-      const response = await axios.post(`/api/social/posts/${postId}/like`)
+      const response = await api.post(`/social/posts/${postId}/like`)
       setAllPosts(allPosts.map(p => 
         p.id === postId 
-          ? { ...p, likes: response.data.likes, likedBy: response.data.liked ? [...p.likedBy, currentUserId] : p.likedBy.filter(id => id !== currentUserId) }
+          ? { ...p, likes: response.data.likes, likedBy: response.data.liked ? [...p.likedBy, userId] : p.likedBy.filter(id => id !== userId) }
           : p
       ))
       setFilteredPosts(filteredPosts.map(p => 
         p.id === postId 
-          ? { ...p, likes: response.data.likes, likedBy: response.data.liked ? [...p.likedBy, currentUserId] : p.likedBy.filter(id => id !== currentUserId) }
+          ? { ...p, likes: response.data.likes, likedBy: response.data.liked ? [...p.likedBy, userId] : p.likedBy.filter(id => id !== userId) }
           : p
       ))
       if (selectedPost?.id === postId) {
         setSelectedPost({
           ...selectedPost,
           likes: response.data.likes,
-          likedBy: response.data.liked ? [...selectedPost.likedBy, currentUserId] : selectedPost.likedBy.filter(id => id !== currentUserId)
+          likedBy: response.data.liked ? [...selectedPost.likedBy, userId] : selectedPost.likedBy.filter(id => id !== userId)
         })
       }
     } catch (error) {
@@ -118,7 +120,7 @@ const Social = () => {
     if (!commentContent.trim()) return
 
     try {
-      const response = await axios.post(`/api/social/posts/${postId}/comment`, {
+      const response = await api.post(`/social/posts/${postId}/comment`, {
         content: commentContent,
       })
       
@@ -158,7 +160,7 @@ const Social = () => {
 
   const handleShare = async (postId: number) => {
     try {
-      const response = await axios.post(`/api/social/posts/${postId}/share`)
+      const response = await api.post(`/social/posts/${postId}/share`)
       setAllPosts(allPosts.map(p => 
         p.id === postId ? { ...p, shares: response.data.shares } : p
       ))
@@ -175,7 +177,7 @@ const Social = () => {
 
   const handlePollVote = async (postId: number, optionId: number) => {
     try {
-      const response = await axios.post(`/api/social/posts/${postId}/poll/vote`, {
+      const response = await api.post(`/social/posts/${postId}/poll/vote`, {
         optionId,
       })
       
@@ -186,9 +188,9 @@ const Social = () => {
             ...p.poll,
             options: p.poll.options.map(opt => 
               opt.id === optionId 
-                ? { ...opt, votes: response.data.votes, votedBy: response.data.voted ? [...opt.votedBy, currentUserId] : opt.votedBy.filter(id => id !== currentUserId) }
+                ? { ...opt, votes: response.data.votes, votedBy: response.data.voted ? [...opt.votedBy, userId] : opt.votedBy.filter(id => id !== userId) }
                 : response.data.voted && !p.poll.allowMultiple
-                  ? { ...opt, votedBy: opt.votedBy.filter(id => id !== currentUserId), votes: Math.max(0, opt.votes - (opt.votedBy.includes(currentUserId) ? 1 : 0)) }
+                  ? { ...opt, votedBy: opt.votedBy.filter(id => id !== userId), votes: Math.max(0, opt.votes - (opt.votedBy.includes(userId) ? 1 : 0)) }
                   : opt
             ),
           }
@@ -484,7 +486,7 @@ const Social = () => {
                     {selectedPost.poll.options.map((option) => {
                       const totalVotes = selectedPost.poll!.options.reduce((sum, opt) => sum + opt.votes, 0)
                       const percentage = totalVotes > 0 ? (option.votes / totalVotes) * 100 : 0
-                      const hasVoted = option.votedBy.includes(currentUserId)
+                      const hasVoted = option.votedBy.includes(userId)
                       
                       return (
                         <motion.button
@@ -531,12 +533,12 @@ const Social = () => {
                   whileTap={{ scale: 0.9 }}
                   onClick={() => handleLike(selectedPost.id)}
                   className={`flex items-center gap-2 transition-colors ${
-                    selectedPost.likedBy.includes(currentUserId)
+                    selectedPost.likedBy.includes(userId)
                       ? 'text-danger'
                       : 'text-text-secondary hover:text-danger'
                   }`}
                 >
-                  <Heart size={20} className={selectedPost.likedBy.includes(currentUserId) ? 'fill-current' : ''} />
+                  <Heart size={20} className={selectedPost.likedBy.includes(userId) ? 'fill-current' : ''} />
                   <span>{selectedPost.likes}</span>
                 </motion.button>
                 
@@ -730,7 +732,7 @@ const Social = () => {
                 {/* Post Actions */}
                 <div className="flex items-center gap-6 pt-4 border-t border-primary/[0.05]">
                   <div className="flex items-center gap-2 text-text-secondary">
-                    <Heart size={18} className={post.likedBy.includes(currentUserId) ? 'text-danger fill-current' : ''} />
+                    <Heart size={18} className={post.likedBy.includes(userId) ? 'text-danger fill-current' : ''} />
                     <span className="text-sm">{post.likes}</span>
                   </div>
                   <div className="flex items-center gap-2 text-text-secondary">

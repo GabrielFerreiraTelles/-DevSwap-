@@ -1,22 +1,34 @@
 import admin from 'firebase-admin';
-import dotenv from 'dotenv';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
 
-dotenv.config();
-
-// Para configurar o Firebase Admin, você precisará baixar o arquivo JSON de Service Account
-// no console do Firebase (Project Settings > Service Accounts > Generate new private key).
-// Por enquanto, usaremos variáveis de ambiente para simular a configuração básica.
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 if (!admin.apps.length) {
   try {
-    admin.initializeApp({
-      credential: admin.credential.cert({
-        projectId: process.env.FIREBASE_PROJECT_ID,
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-      }),
-    });
-    console.log('✅ Firebase Admin initialized');
+    // Tenta primeiro pelas variáveis de ambiente
+    if (process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_PRIVATE_KEY && process.env.FIREBASE_CLIENT_EMAIL) {
+      admin.initializeApp({
+        credential: admin.credential.cert({
+          projectId: process.env.FIREBASE_PROJECT_ID,
+          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+          privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+        }),
+      });
+      console.log('✅ Firebase Admin initialized with Environment Variables');
+    } else {
+      // Fallback para o arquivo JSON
+      const serviceAccountPath = join(__dirname, '../../config/firebase-service-account.json');
+      const serviceAccount = JSON.parse(readFileSync(serviceAccountPath, 'utf8'));
+
+      admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount),
+      });
+      console.log('✅ Firebase Admin initialized with service account file');
+    }
   } catch (error) {
     console.error('❌ Firebase Admin initialization error:', error);
   }

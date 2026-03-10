@@ -1,9 +1,31 @@
 import { Router, Response } from 'express';
-import { PrismaClient } from '../../generated/prisma/client.js';
+import prisma from '../lib/prisma.js';
 import { authenticate, AuthRequest } from '../auth/middleware.js';
+import { ALL_BADGES } from '../types/badges.js';
 
 const router = Router();
-const prisma = new PrismaClient();
+
+// Helper function to check if badge is unlocked
+const checkBadgeUnlocked = (badgeId: string, user: any): boolean => {
+  const badge = ALL_BADGES.find(b => b.id === badgeId);
+  if (!badge) return false;
+  
+  const req = badge.requirements;
+  
+  if (req.xp !== undefined && user.xp < req.xp) return false;
+  if (req.projectsCompleted !== undefined && user.projectsCompleted < req.projectsCompleted) return false;
+  if (req.rating !== undefined && user.rating < req.rating) return false;
+  if (req.warnings !== undefined && (user.warnings || 0) > req.warnings) return false;
+  
+  return true;
+};
+
+// Helper function to get unlocked badges
+const getUnlockedBadges = (user: any): string[] => {
+  return ALL_BADGES
+    .filter(badge => checkBadgeUnlocked(badge.id, user))
+    .map(badge => badge.id);
+};
 
 // Get current user (Protegido por Firebase Auth)
 router.get('/me', authenticate, async (req: AuthRequest, res: Response) => {
@@ -34,7 +56,6 @@ router.post('/sync', authenticate, async (req: AuthRequest, res: Response) => {
   try {
     const { uid, email, name, picture } = req.user;
 
-    // Busca ou cria o usuário baseado no firebaseUid
     let user = await prisma.user.findUnique({
       where: { firebaseUid: uid },
     });
@@ -53,16 +74,6 @@ router.post('/sync', authenticate, async (req: AuthRequest, res: Response) => {
           xpForNextBadge: 100,
         },
       });
-    } else {
-      // Opcional: Atualizar dados do usuário se mudarem no Firebase
-      user = await prisma.user.update({
-        where: { firebaseUid: uid },
-        data: {
-          email: email || user.email,
-          name: name || user.name,
-          avatar: picture || user.avatar,
-        }
-      });
     }
 
     res.json(user);
@@ -72,12 +83,114 @@ router.post('/sync', authenticate, async (req: AuthRequest, res: Response) => {
   }
 });
 
-// Buscar usuário por ID
+// Atualizar perfil do usuário logado
+router.put('/me', authenticate, async (req: AuthRequest, res: Response) => {
+  try {
+    const firebaseUid = req.user.uid;
+    const updates = req.body;
+    
+    // Campos permitidos para atualização via payload
+    const allowedUpdates = {
+      name: updates.name,
+      avatar: updates.avatar,
+      bio: updates.bio,
+      location: updates.location,
+      website: updates.website,
+      github: updates.github,
+      linkedin: updates.linkedin,
+      skills: updates.skills ? JSON.stringify(updates.skills) : undefined,
+      yearsOfExperience: updates.yearsOfExperience,
+      education: updates.education,
+    };
+
+    // Filtra undefined
+    const cleanUpdates = Object.fromEntries(Object.entries(allowedUpdates).filter(([_, v]) => v !== undefined));
+
+    const updatedUser = await prisma.user.update({
+      where: { firebaseUid },
+      data: cleanUpdates,
+    });
+
+    res.json(updatedUser);
+  } catch (error) {
+    console.error('❌ Error updating user:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Deletar conta do usuário logado
+router.delete('/me', authenticate, async (req: AuthRequest, res: Response) => {
+  try {
+    const firebaseUid = req.user.uid;
+    
+    await prisma.user.delete({
+      where: { firebaseUid }
+    });
+    
+    res.json({ message: 'Account deleted successfully' });
+  } catch (error) {
+    console.error('❌ Error deleting user:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Atualizar badges ativas do usuário logado
+router.put('/me/badges', authenticate, async (req: AuthRequest, res: Response) => {
+  try {
+    const firebaseUid = req.user.uid;
+    const { activeBadges } = req.body;
+
+    const user = await prisma.user.findUnique({ where: { firebaseUid } });
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    // Validar se o usuário possui os requisitos para as badges
+    const unlockedBadges = getUnlockedBadges(user);
+    const invalidBadges = activeBadges.filter((badge: string) => !unlockedBadges.includes(badge));
+
+    if (invalidBadges.length > 0) {
+      return res.status(400).json({ 
+        error: 'Cannot activate locked badges', 
+        invalidBadges 
+      });
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { firebaseUid },
+      data: {
+        activeBadges: JSON.stringify(activeBadges),
+      }
+    });
+
+    res.json(updatedUser);
+  } catch (error) {
+    console.error('❌ Error updating badges:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Buscar usuário por ID (Público)
 router.get('/:id', async (req, res) => {
   try {
     const userId = parseInt(req.params.id);
     const user = await prisma.user.findUnique({
       where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        avatar: true,
+        bio: true,
+        skills: true,
+        location: true,
+        currentBadge: true,
+        xp: true,
+        projectsCompleted: true,
+        rating: true,
+        activeBadges: true,
+        github: true,
+        linkedin: true
+      }
     });
 
     if (!user) {

@@ -1,31 +1,35 @@
 import { Router } from 'express';
 import { ALL_BADGES } from '../types/badges.js';
-import { getRatingsForUser } from './ratings.js';
-import { currentUser } from './users.js';
+import prisma from '../lib/prisma.js';
+import { authenticate, AuthRequest } from '../auth/middleware.js';
 
 const router = Router();
 
 // GET /api/badges - Get all badges with unlock status for current user
-router.get('/', (req, res) => {
-  const { averageRating } = getRatingsForUser(currentUser.id);
-  
-  const user = {
-    ...currentUser,
-    rating: averageRating || currentUser.rating,
-  };
-  
-  const badgesWithStatus = ALL_BADGES.map(badge => {
-    const unlocked = checkBadgeUnlocked(badge.id, user);
-    const isActive = (user.activeBadges || []).includes(badge.id);
+router.get('/', authenticate, async (req: AuthRequest, res) => {
+  try {
+    const firebaseUid = req.user.uid;
+    const user = await prisma.user.findUnique({ where: { firebaseUid } });
+    if (!user) return res.status(404).json({ error: 'User not found' });
     
-    return {
-      ...badge,
-      unlocked,
-      isActive,
-    };
-  });
-  
-  res.json(badgesWithStatus);
+    const activeBadges = user.activeBadges ? JSON.parse(user.activeBadges) : [];
+    
+    const badgesWithStatus = ALL_BADGES.map(badge => {
+      const unlocked = checkBadgeUnlocked(badge.id, user);
+      const isActive = activeBadges.includes(badge.id);
+      
+      return {
+        ...badge,
+        unlocked,
+        isActive,
+      };
+    });
+    
+    res.json(badgesWithStatus);
+  } catch (error) {
+    console.error('❌ Error fetching badges:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
 });
 
 // Helper function to check if badge is unlocked

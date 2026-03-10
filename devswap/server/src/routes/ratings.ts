@@ -1,119 +1,113 @@
 import { Router } from 'express';
-import { Rating } from '../types/index.js';
+import prisma from '../lib/prisma.js';
+import { authenticate, AuthRequest } from '../auth/middleware.js';
 
 const router = Router();
 
-// Mock ratings data
-let ratings: Rating[] = [
-  {
-    id: 1,
-    projectId: 1,
-    projectTitle: 'Sistema de Autenticação JWT',
-    raterId: 1,
-    raterName: 'João Silva',
-    ratedUserId: 2,
-    rating: 5,
-    comment: 'Excelente trabalho! Entregou antes do prazo e com qualidade superior.',
-    createdAt: new Date('2024-01-20T10:00:00').toISOString(),
-  },
-  {
-    id: 2,
-    projectId: 1,
-    projectTitle: 'Sistema de Autenticação JWT',
-    raterId: 2,
-    raterName: 'Maria Santos',
-    ratedUserId: 1,
-    rating: 5,
-    comment: 'Cliente muito claro nas especificações e sempre disponível para tirar dúvidas.',
-    createdAt: new Date('2024-01-20T10:30:00').toISOString(),
-  },
-  {
-    id: 3,
-    projectId: 4,
-    projectTitle: 'Sistema de Pagamentos',
-    raterId: 1,
-    raterName: 'João Silva',
-    ratedUserId: 2,
-    rating: 4.5,
-    comment: 'Bom trabalho, mas teve alguns pequenos ajustes necessários.',
-    createdAt: new Date('2024-01-15T14:00:00').toISOString(),
-  },
-];
-
 // Export function to get ratings for a user (for use in other routes)
-export const getRatingsForUser = (userId: number): { ratings: Rating[]; averageRating: number } => {
-  const userRatings = ratings.filter(r => r.ratedUserId === userId);
-  const averageRating = userRatings.length > 0
-    ? userRatings.reduce((sum, r) => sum + r.rating, 0) / userRatings.length
+export const getRatingsForUser = async (userId: number) => {
+  const ratings = await prisma.rating.findMany({
+    where: { ratedUserId: Number(userId) },
+    orderBy: { createdAt: 'desc' },
+    include: { rater: true, rated: true }
+  });
+  
+  const averageRating = ratings.length > 0
+    ? ratings.reduce((sum: number, r: { rating: number }) => sum + r.rating, 0) / ratings.length
     : 0;
   
   return {
-    ratings: userRatings,
+    ratings: ratings,
     averageRating: Math.round(averageRating * 10) / 10,
   };
 };
 
 // GET /api/ratings/user/:userId - Get all ratings for a user
-router.get('/user/:userId', (req, res) => {
-  const userId = parseInt(req.params.userId);
-  const result = getRatingsForUser(userId);
-  
-  res.json({
-    ...result,
-    totalRatings: result.ratings.length,
-  });
+router.get('/user/:userId', async (req, res) => {
+  try {
+    const userId = parseInt(req.params.userId);
+    const result = await getRatingsForUser(userId);
+    
+    res.json({
+      ...result,
+      totalRatings: result.ratings.length,
+    });
+  } catch (error) {
+    console.error('❌ Error fetching ratings:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
 });
 
 // POST /api/ratings - Create a new rating
-router.post('/', (req, res) => {
-  const { projectId, projectTitle, raterId, raterName, ratedUserId, rating, comment } = req.body;
-  
-  if (!projectId || !raterId || !ratedUserId || rating === undefined) {
-    return res.status(400).json({ error: 'Missing required fields' });
+router.post('/', authenticate, async (req: AuthRequest, res) => {
+  try {
+    const firebaseUid = req.user.uid;
+    const { projectId, ratedUserId, rating, comment } = req.body;
+    
+    const rater = await prisma.user.findUnique({ where: { firebaseUid } });
+    if (!rater) return res.status(404).json({ error: 'User not found' });
+    
+    if (!projectId || !ratedUserId || rating === undefined) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+    
+    if (rating < 0 || rating > 5) {
+      return res.status(400).json({ error: 'Rating must be between 0 and 5' });
+    }
+
+    const project = await prisma.project.findUnique({ where: { id: projectId } });
+    if (!project) return res.status(404).json({ error: 'Project not found' });
+    
+    // Check if user already rated this project for this user
+    const existingRating = await prisma.rating.findFirst({
+      where: { projectId, raterId: rater.id, ratedUserId }
+    });
+    
+    if (existingRating) {
+      return res.status(400).json({ error: 'You have already rated this user for this project' });
+    }
+    
+    const newRating = await prisma.rating.create({
+      data: {
+        projectId,
+        projectTitle: project.title,
+        raterId: rater.id,
+        raterName: rater.name,
+        ratedUserId,
+        rating: parseFloat(rating),
+        comment: comment || undefined,
+      }
+    });
+    
+    // Calculate new average for the rated user and update their profile
+    const result = await getRatingsForUser(ratedUserId);
+    await prisma.user.update({
+      where: { id: ratedUserId },
+      data: { rating: result.averageRating }
+    });
+    
+    res.status(201).json({
+      rating: newRating,
+      newAverageRating: result.averageRating,
+    });
+  } catch (error) {
+    console.error('❌ Error creating rating:', error);
+    res.status(500).json({ error: 'Internal server error' });
   }
-  
-  if (rating < 0 || rating > 5) {
-    return res.status(400).json({ error: 'Rating must be between 0 and 5' });
-  }
-  
-  // Check if user already rated this project
-  const existingRating = ratings.find(
-    r => r.projectId === projectId && r.raterId === raterId
-  );
-  
-  if (existingRating) {
-    return res.status(400).json({ error: 'You have already rated this project' });
-  }
-  
-  const newRating: Rating = {
-    id: ratings.length + 1,
-    projectId,
-    projectTitle: projectTitle || 'Projeto',
-    raterId,
-    raterName: raterName || `User ${raterId}`,
-    ratedUserId,
-    rating: parseFloat(rating),
-    comment: comment || undefined,
-    createdAt: new Date().toISOString(),
-  };
-  
-  ratings.push(newRating);
-  
-  // Calculate new average for the rated user
-  const userRatings = ratings.filter(r => r.ratedUserId === ratedUserId);
-  const averageRating = userRatings.reduce((sum, r) => sum + r.rating, 0) / userRatings.length;
-  
-  res.status(201).json({
-    rating: newRating,
-    newAverageRating: Math.round(averageRating * 10) / 10,
-  });
 });
 
 // GET /api/ratings/project/:projectId - Get ratings for a specific project
-router.get('/project/:projectId', (req, res) => {
-  const projectId = parseInt(req.params.projectId);
-  const projectRatings = ratings.filter(r => r.projectId === projectId);
-  res.json(projectRatings);
+router.get('/project/:projectId', async (req, res) => {
+  try {
+    const projectId = parseInt(req.params.projectId);
+    const projectRatings = await prisma.rating.findMany({
+      where: { projectId }
+    });
+    res.json(projectRatings);
+  } catch (error) {
+    console.error('❌ Error fetching project ratings:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
 });
 
 export default router;

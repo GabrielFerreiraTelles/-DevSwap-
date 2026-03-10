@@ -5,8 +5,7 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -148,10 +147,10 @@ model Conversation {
   timerStartedAt     String?
 
   // Relations
-  project  Project   @relation(fields: [projectId], references: [id])
-  user1    User      @relation("Conversation1", fields: [participant1Id], references: [id])
-  user2    User      @relation("Conversation2", fields: [participant2Id], references: [id])
-  messages Message[]
+  project      Project   @relation(fields: [projectId], references: [id])
+  participant1 User      @relation("Conversation1", fields: [participant1Id], references: [id])
+  participant2 User      @relation("Conversation2", fields: [participant2Id], references: [id])
+  messages     Message[]
 }
 
 // Message Model
@@ -188,30 +187,40 @@ model Attachment {
 
 // Rating Model
 model Rating {
-  id        Int      @id @default(autoincrement())
-  raterId   Int
-  ratedId   Int
-  projectId Int
-  rating    Float
-  comment   String?  @db.Text
-  createdAt DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  raterId      Int
+  raterName    String?
+  ratedUserId  Int
+  projectTitle String?
+  projectId    Int
+  rating       Float
+  comment      String?  @db.Text
+  createdAt    DateTime @default(now())
 
   // Relations
-  rater User @relation("RatingsGiven", fields: [raterId], references: [id])
-  rated User @relation("RatingsReceived", fields: [ratedId], references: [id])
+  rater    User @relation("RatingsGiven", fields: [raterId], references: [id])
+  rated    User @relation("RatingsReceived", fields: [ratedUserId], references: [id])
 }
 
 // Social Post Model
 model SocialPost {
-  id        Int      @id @default(autoincrement())
-  content   String   @db.Text
-  authorId  Int
-  likes     Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           Int      @id @default(autoincrement())
+  content      String   @db.Text
+  userId       Int
+  type         String   @default("text") // text, image, mixed, poll, attachment
+  images       String?  @db.Text // JSON string
+  attachments  String?  @db.Text // JSON string
+  poll         String?  @db.Text // JSON string
+  likedBy      String?  @db.Text // JSON array of user IDs
+  likes        Int      @default(0)
+  shares       Int      @default(0)
+  comments     Int      @default(0)
+  commentsList String?  @db.Text // JSON array of comments
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   // Relations
-  author User @relation(fields: [authorId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 }
 
 // Badge Progress Model (for tracking user badge progress)
