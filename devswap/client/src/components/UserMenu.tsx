@@ -34,10 +34,10 @@ interface UserData {
 }
 
 const BADGES = [
-  { name: 'Iniciante', xp: 0, description: 'O Selo de Potencial', color: 'from-blue-500 to-cyan-500' },
-  { name: 'Promessa', xp: 1000, description: '5 projetos entregues com avaliação acima de 4.5 estrelas', color: 'from-green-500 to-emerald-500' },
-  { name: 'Sabe o que faz', xp: 2000, description: '20 projetos entregues', color: 'from-purple-500 to-pink-500' },
-  { name: 'Lobo Solitário', xp: 5000, description: '50 projetos entregues + 0 advertências nos últimos 6 meses', color: 'from-yellow-500 to-orange-500' },
+  { name: 'Iniciante', xp: 0, description: 'O Selo de Potencial', color: 'from-primary/60 to-accent/60' },
+  { name: 'Promessa', xp: 1000, description: '5 projetos com avaliação 4.5+', color: 'from-success/60 to-accent/60' },
+  { name: 'Sabe o que faz', xp: 2000, description: '20 projetos entregues', color: 'from-accent/60 to-primary/60' },
+  { name: 'Lobo Solitário', xp: 5000, description: '50 projetos + 0 advertências em 6 meses', color: 'from-warning/60 to-primary/60' },
 ]
 
 const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
@@ -58,7 +58,7 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
     try {
       const [userResponse, ratingsResponse] = await Promise.all([
         axios.get('/api/users/me'),
-        axios.get(`/api/ratings/user/${1}`), // Current user ID
+        axios.get(`/api/ratings/user/${1}`),
       ])
       setUser(userResponse.data)
       setRatings(ratingsResponse.data.ratings || [])
@@ -70,12 +70,7 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
   }
 
   const handleSave = () => {
-    fetchUser() // Refresh user data after saving
-  }
-
-  const handleViewProfile = () => {
-    // Open own profile using UserProfile component
-    setShowOwnProfile(true)
+    fetchUser()
   }
 
   const getCurrentBadgeIndex = () => {
@@ -96,43 +91,45 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={onClose}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
             />
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
               <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ type: 'spring', duration: 0.3 }}
+                exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-2xl bg-primary-dark border border-primary/20 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col pointer-events-auto"
+                className="w-full max-w-lg overflow-hidden max-h-[85vh] flex flex-col pointer-events-auto rounded-xl"
+                style={{
+                  background: 'rgba(36, 40, 59, 0.95)',
+                  backdropFilter: 'blur(24px) saturate(180%)',
+                  border: '1px solid rgba(129, 161, 193, 0.1)',
+                  boxShadow: '0 24px 64px rgba(0, 0, 0, 0.5)',
+                }}
               >
                 {loading ? (
                   <div className="flex items-center justify-center py-16">
-                    <div className="inline-block animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
+                    <div className="w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
                   </div>
                 ) : user ? (
                   <div className="overflow-y-auto">
                     {/* User Header */}
-                    <div className="p-8 bg-gradient-to-br from-primary-dark via-primary-dark to-primary-dark/80 border-b border-primary/20 relative">
+                    <div className="p-6 relative" style={{ borderBottom: '1px solid rgba(129, 161, 193, 0.06)' }}>
                       <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
                         onClick={() => setShowEditModal(true)}
-                        className="absolute top-4 right-4 p-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors"
+                        className="absolute top-4 right-4 p-2 rounded-lg text-text-secondary hover:text-primary hover:bg-primary/[0.06] transition-all"
                         title="Editar perfil"
                       >
-                        <Edit size={18} />
+                        <Edit size={16} strokeWidth={1.8} />
                       </motion.button>
-                      
-                      <div className="flex flex-col items-center text-center gap-4">
-                        <div className="w-24 h-24 rounded-full bg-gradient-primary flex items-center justify-center text-3xl font-bold text-primary-dark ring-4 ring-primary/30 shadow-lg overflow-hidden">
+
+                      <div className="flex flex-col items-center text-center gap-3">
+                        <div className="w-20 h-20 rounded-2xl bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-2xl font-bold text-primary overflow-hidden">
                           {user.avatar && user.avatar.startsWith('data:') ? (
-                            <img
-                              src={user.avatar}
-                              alt={user.name}
-                              className="w-full h-full object-cover"
-                            />
+                            <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                           ) : user.avatar && user.avatar.startsWith('http') ? (
                             <img
                               src={user.avatar}
@@ -142,24 +139,22 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
                                 const target = e.target as HTMLImageElement
                                 target.style.display = 'none'
                                 const parent = target.parentElement
-                                if (parent) {
-                                  parent.innerHTML = user.name.charAt(0)
-                                }
+                                if (parent) parent.innerHTML = user.name.charAt(0)
                               }}
                             />
                           ) : (
                             <span>{user.name.charAt(0)}</span>
                           )}
                         </div>
-                        <div className="flex-1 min-w-0 w-full">
-                          <h3 className="text-2xl font-bold text-text mb-1">{user.name}</h3>
-                          <p className="text-text-secondary text-sm mb-3">{user.email}</p>
-                          <div className="flex items-center justify-center gap-3 flex-wrap">
-                            <span className="px-3 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-sm text-primary font-medium">
+                        <div>
+                          <h3 className="text-xl font-bold text-text mb-0.5">{user.name}</h3>
+                          <p className="text-text-secondary text-xs mb-2">{user.email}</p>
+                          <div className="flex items-center justify-center gap-2">
+                            <span className="px-2 py-0.5 bg-primary/[0.08] border border-primary/[0.1] rounded-md text-xs text-primary font-medium">
                               {user.currentBadge}
                             </span>
-                            <span className="text-text-secondary text-sm flex items-center gap-1">
-                              <Star size={16} className="text-yellow-400" />
+                            <span className="text-text-secondary text-xs flex items-center gap-1">
+                              <Star size={12} className="text-warning" />
                               {user.rating.toFixed(1)}
                             </span>
                           </div>
@@ -168,41 +163,39 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
                     </div>
 
                     {/* Stats */}
-                    <div className="p-6 border-b border-primary/20 grid grid-cols-3 gap-4">
+                    <div className="px-6 py-4 grid grid-cols-3 gap-3" style={{ borderBottom: '1px solid rgba(129, 161, 193, 0.06)' }}>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-primary mb-1">{user.xp.toLocaleString()}</div>
-                        <div className="text-xs text-text-secondary">XP</div>
+                        <div className="text-lg font-bold text-primary mb-0.5">{user.xp.toLocaleString()}</div>
+                        <div className="text-[10px] text-text-secondary uppercase tracking-wider">XP</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-accent mb-1">{user.rating.toFixed(1)}</div>
-                        <div className="text-xs text-text-secondary">Avaliação</div>
+                        <div className="text-lg font-bold text-accent mb-0.5">{user.rating.toFixed(1)}</div>
+                        <div className="text-[10px] text-text-secondary uppercase tracking-wider">Rating</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-success mb-1">{user.projectsCompleted}</div>
-                        <div className="text-xs text-text-secondary">Projetos</div>
+                        <div className="text-lg font-bold text-success mb-0.5">{user.projectsCompleted}</div>
+                        <div className="text-[10px] text-text-secondary uppercase tracking-wider">Projetos</div>
                       </div>
                     </div>
 
                     {/* Profile Info */}
                     {(user.bio || user.skills || user.location || user.yearsOfExperience || user.education) && (
-                      <div className="p-6 border-b border-primary/20 space-y-4">
+                      <div className="px-6 py-4 space-y-3" style={{ borderBottom: '1px solid rgba(129, 161, 193, 0.06)' }}>
                         {user.bio && (
-                          <div>
-                            <p className="text-text-secondary text-sm leading-relaxed">{user.bio}</p>
-                          </div>
+                          <p className="text-text-secondary text-sm leading-relaxed">{user.bio}</p>
                         )}
-                        
+
                         {user.skills && user.skills.length > 0 && (
                           <div>
-                            <h4 className="text-sm font-semibold text-text-secondary mb-2 flex items-center gap-2">
-                              <Code size={16} />
+                            <h4 className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                              <Code size={12} strokeWidth={1.8} />
                               Habilidades
                             </h4>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="flex flex-wrap gap-1.5">
                               {user.skills.map((skill) => (
                                 <span
                                   key={skill}
-                                  className="px-2 py-1 bg-primary/10 border border-primary/20 rounded-full text-xs text-primary"
+                                  className="px-2 py-0.5 bg-primary/[0.06] border border-primary/[0.08] rounded-md text-[11px] text-primary/80 font-medium"
                                 >
                                   {skill}
                                 </span>
@@ -211,61 +204,42 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
                           </div>
                         )}
 
-                        <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div className="grid grid-cols-2 gap-2 text-xs">
                           {user.yearsOfExperience && (
-                            <div className="flex items-center gap-2 text-text-secondary">
-                              <Calendar size={16} />
-                              <span>{user.yearsOfExperience} anos de experiência</span>
+                            <div className="flex items-center gap-1.5 text-text-secondary">
+                              <Calendar size={12} strokeWidth={1.8} />
+                              <span>{user.yearsOfExperience} anos</span>
                             </div>
                           )}
                           {user.education && (
-                            <div className="flex items-center gap-2 text-text-secondary">
-                              <GraduationCap size={16} />
-                              <span>{user.education}</span>
+                            <div className="flex items-center gap-1.5 text-text-secondary">
+                              <GraduationCap size={12} strokeWidth={1.8} />
+                              <span className="truncate">{user.education}</span>
                             </div>
                           )}
                           {user.location && (
-                            <div className="flex items-center gap-2 text-text-secondary">
-                              <MapPin size={16} />
+                            <div className="flex items-center gap-1.5 text-text-secondary">
+                              <MapPin size={12} strokeWidth={1.8} />
                               <span>{user.location}</span>
                             </div>
                           )}
                         </div>
 
-                        {/* Social Links */}
                         {(user.website || user.github || user.linkedin) && (
-                          <div className="flex items-center gap-3 pt-2">
+                          <div className="flex items-center gap-2 pt-1">
                             {user.website && (
-                              <a
-                                href={user.website.startsWith('http') ? user.website : `https://${user.website}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 text-text-secondary hover:text-primary transition-colors"
-                                title="Website"
-                              >
-                                <Globe size={18} />
+                              <a href={user.website.startsWith('http') ? user.website : `https://${user.website}`} target="_blank" rel="noopener noreferrer" className="p-1.5 text-text-secondary hover:text-primary transition-colors rounded-md hover:bg-primary/[0.06]">
+                                <Globe size={14} strokeWidth={1.8} />
                               </a>
                             )}
                             {user.github && (
-                              <a
-                                href={`https://github.com/${user.github}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 text-text-secondary hover:text-primary transition-colors"
-                                title="GitHub"
-                              >
-                                <Github size={18} />
+                              <a href={`https://github.com/${user.github}`} target="_blank" rel="noopener noreferrer" className="p-1.5 text-text-secondary hover:text-primary transition-colors rounded-md hover:bg-primary/[0.06]">
+                                <Github size={14} strokeWidth={1.8} />
                               </a>
                             )}
                             {user.linkedin && (
-                              <a
-                                href={`https://linkedin.com/in/${user.linkedin}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 text-text-secondary hover:text-primary transition-colors"
-                                title="LinkedIn"
-                              >
-                                <Linkedin size={18} />
+                              <a href={`https://linkedin.com/in/${user.linkedin}`} target="_blank" rel="noopener noreferrer" className="p-1.5 text-text-secondary hover:text-primary transition-colors rounded-md hover:bg-primary/[0.06]">
+                                <Linkedin size={14} strokeWidth={1.8} />
                               </a>
                             )}
                           </div>
@@ -273,92 +247,78 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
                       </div>
                     )}
 
-                    {/* Badge & XP Section - Simplified */}
-                    <div className="p-6 border-b border-primary/20">
-                      <h4 className="text-lg font-bold text-text mb-4 flex items-center gap-2">
-                        <Award size={20} />
-                        Badge Atual
-                      </h4>
-                      
-                      {/* Current Badge */}
-                      <div className="mb-4">
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className={`w-14 h-14 rounded-full bg-gradient-to-br ${BADGES[getCurrentBadgeIndex()]?.color || 'from-primary to-primary'} flex items-center justify-center text-xl font-bold text-white shadow-lg`}>
-                            <Award size={20} />
-                          </div>
-                          <div className="flex-1">
-                            <h5 className="text-lg font-bold text-text">{user.currentBadge}</h5>
-                            <p className="text-text-secondary text-sm">
-                              {BADGES[getCurrentBadgeIndex()]?.description || 'Badge atual'}
-                            </p>
-                          </div>
+                    {/* Badge & XP */}
+                    <div className="px-6 py-4" style={{ borderBottom: '1px solid rgba(129, 161, 193, 0.06)' }}>
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${BADGES[getCurrentBadgeIndex()]?.color || 'from-primary to-accent'} flex items-center justify-center`}>
+                          <Award size={16} className="text-white" />
                         </div>
-                        
-                        {/* XP Progress */}
-                        <div className="space-y-2">
-                          <div className="flex justify-between text-sm">
-                            <span className="text-text-secondary">
-                              <span className="text-primary font-semibold">{user.xp.toLocaleString()}</span> XP
-                            </span>
-                            <span className="text-text-secondary">
-                              Faltam <span className="text-accent font-semibold">{xpNeeded.toLocaleString()}</span> XP para {user.nextBadge}
-                            </span>
-                          </div>
-                          <div className="h-3 bg-primary-dark rounded-full overflow-hidden border border-primary/20">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${progress}%` }}
-                              transition={{ duration: 1, ease: 'easeOut' }}
-                              className="h-full bg-gradient-primary rounded-full"
-                            />
-                          </div>
+                        <div className="flex-1">
+                          <h5 className="text-sm font-semibold text-text">{user.currentBadge}</h5>
+                          <p className="text-text-secondary text-[11px]">
+                            {BADGES[getCurrentBadgeIndex()]?.description || 'Badge atual'}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex justify-between text-[11px]">
+                          <span className="text-text-secondary">
+                            <span className="text-primary font-semibold">{user.xp.toLocaleString()}</span> / {user.xpForNextBadge.toLocaleString()} XP
+                          </span>
+                          <span className="text-primary/60">
+                            {xpNeeded.toLocaleString()} → {user.nextBadge}
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-primary-dark/60 rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${progress}%` }}
+                            transition={{ duration: 1, ease: 'easeOut' }}
+                            className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                          />
                         </div>
                       </div>
                     </div>
 
                     {/* Actions */}
-                    <div className="p-6 pt-4 space-y-3">
+                    <div className="p-4 space-y-2">
                       <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          setShowEditModal(true)
-                        }}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-all"
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
+                        onClick={() => setShowEditModal(true)}
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.1] transition-all text-sm font-medium"
                       >
-                        <Edit size={18} />
-                        <span className="font-medium">Editar Perfil</span>
+                        <Edit size={15} strokeWidth={1.8} />
+                        Editar Perfil
                       </motion.button>
-                      
+
                       <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
                         onClick={() => {
                           setShowUserProfile(true)
                           setViewingUserId(user.id)
                         }}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-all"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.1] transition-all text-sm font-medium"
                       >
-                        <User size={18} />
-                        <span className="font-medium">Ver meu perfil</span>
+                        <User size={15} strokeWidth={1.8} />
+                        Ver meu perfil
                       </motion.button>
-                      
+
                       <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          // Handle logout
-                          onClose()
-                        }}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 hover:bg-red-500/20 transition-all"
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
+                        onClick={() => onClose()}
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-danger/[0.06] border border-danger/[0.08] rounded-lg text-danger hover:bg-danger/[0.1] transition-all text-sm font-medium"
                       >
-                        <LogOut size={18} />
-                        <span className="font-medium">Sair</span>
+                        <LogOut size={15} strokeWidth={1.8} />
+                        Sair
                       </motion.button>
                     </div>
                   </div>
                 ) : (
-                  <div className="text-center py-16 text-text-secondary">
+                  <div className="text-center py-16 text-text-secondary text-sm">
                     <p>Erro ao carregar perfil</p>
                   </div>
                 )}
@@ -368,7 +328,6 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
         )}
       </AnimatePresence>
 
-      {/* Edit Profile Modal */}
       <EditProfileModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -376,7 +335,6 @@ const UserMenu = ({ isOpen, onClose }: UserMenuProps) => {
         user={user}
       />
 
-      {/* User Profile Modal */}
       {showUserProfile && viewingUserId && (
         <UserProfile
           userId={viewingUserId}

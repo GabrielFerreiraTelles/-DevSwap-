@@ -152,10 +152,10 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-primary-dark border border-primary/20 rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          className="bg-primary-dark border border-primary/[0.08] rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold text-text">Nova Publicação</h2>
+            <h2 className="text-base font-semibold text-text">Nova Publicação</h2>
             <button
               onClick={onClose}
               className="text-text-secondary hover:text-text transition-colors"
@@ -176,7 +176,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
               className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
                 postType === 'text' && !poll
                   ? 'bg-primary text-primary-dark'
-                  : 'bg-primary-dark border border-primary/20 text-text hover:bg-primary/10'
+                  : 'bg-primary-dark border border-primary/[0.08] text-text hover:bg-primary/[0.08]'
               }`}
             >
               <Send size={18} />
@@ -192,7 +192,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
               className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
                 postType === 'image'
                   ? 'bg-primary text-primary-dark'
-                  : 'bg-primary-dark border border-primary/20 text-text hover:bg-primary/10'
+                  : 'bg-primary-dark border border-primary/[0.08] text-text hover:bg-primary/[0.08]'
               }`}
             >
               <ImageIcon size={18} />
@@ -210,7 +210,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
               className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
                 postType === 'poll' || poll
                   ? 'bg-primary text-primary-dark'
-                  : 'bg-primary-dark border border-primary/20 text-text hover:bg-primary/10'
+                  : 'bg-primary-dark border border-primary/[0.08] text-text hover:bg-primary/[0.08]'
               }`}
             >
               <BarChart3 size={18} />
@@ -226,7 +226,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
               className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
                 postType === 'attachment'
                   ? 'bg-primary text-primary-dark'
-                  : 'bg-primary-dark border border-primary/20 text-text hover:bg-primary/10'
+                  : 'bg-primary-dark border border-primary/[0.08] text-text hover:bg-primary/[0.08]'
               }`}
             >
               <File size={18} />
@@ -242,7 +242,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
               placeholder="O que você está pensando?"
               rows={6}
               maxLength={500}
-              className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none mb-4"
+              className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15 resize-none mb-4"
             />
           ) : (
             <div className="space-y-4 mb-4">
@@ -253,7 +253,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                   value={poll.question}
                   onChange={(e) => setPoll({ ...poll, question: e.target.value })}
                   placeholder="Digite a pergunta..."
-                  className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                 />
               </div>
               <div>
@@ -269,14 +269,14 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                           newOptions[index] = e.target.value
                           setPoll({ ...poll, options: newOptions })
                         }}
-                        className="flex-1 px-4 py-2 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="flex-1 px-4 py-2 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                         placeholder={`Opção ${index + 1}`}
                       />
                       <motion.button
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         onClick={() => removePollOption(index)}
-                        className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
+                        className="p-2 text-danger hover:bg-danger/[0.06] rounded-lg transition-colors"
                       >
                         <Trash2 size={18} />
                       </motion.button>
@@ -291,13 +291,13 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                       onChange={(e) => setNewPollOption(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && addPollOption()}
                       placeholder="Adicionar opção..."
-                      className="flex-1 px-4 py-2 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="flex-1 px-4 py-2 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                     />
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={addPollOption}
-                      className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors"
+                      className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-colors"
                     >
                       <Plus size={18} />
                     </motion.button>
@@ -325,7 +325,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={() => removeImage(index)}
-                      className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute top-2 right-2 p-1 bg-danger text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <X size={16} />
                     </motion.button>
@@ -339,7 +339,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
           {attachments.length > 0 && (
             <div className="mb-4 space-y-2">
               {attachments.map((file, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-primary-dark/30 border border-primary/10 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-surface/40 border border-primary/[0.04] rounded-lg">
                   <div className="flex items-center gap-2">
                     <File size={18} className="text-primary" />
                     <div>
@@ -353,7 +353,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={() => removeAttachment(index)}
-                    className="p-1 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
+                    className="p-1 text-danger hover:bg-danger/[0.06] rounded-lg transition-colors"
                   >
                     <Trash2 size={16} />
                   </motion.button>
@@ -378,7 +378,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => imageInputRef.current?.click()}
-                  className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors flex items-center gap-2"
+                  className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-colors flex items-center gap-2"
                 >
                   <ImageIcon size={18} />
                   Imagens
@@ -398,7 +398,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors flex items-center gap-2"
+                  className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-colors flex items-center gap-2"
                 >
                   <File size={18} />
                   Anexos
@@ -420,7 +420,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onClose}
-              className="flex-1 px-4 py-2 border border-primary/20 rounded-lg text-text hover:bg-primary/10 transition-colors"
+              className="flex-1 px-4 py-2 border border-primary/[0.08] rounded-lg text-text hover:bg-primary/[0.08] transition-colors"
             >
               Cancelar
             </motion.button>
@@ -432,7 +432,7 @@ const CreatePostModal = ({ isOpen, onClose, onSuccess }: CreatePostModalProps) =
                 (!content.trim() && !poll && images.length === 0 && attachments.length === 0) ||
                 (poll && (!poll.question.trim() || poll.options.length < 2))
               }
-              className="flex-1 px-4 py-2 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-4 py-2 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Publicar
             </motion.button>

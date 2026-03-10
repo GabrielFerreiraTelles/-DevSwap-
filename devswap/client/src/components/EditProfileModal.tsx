@@ -159,11 +159,11 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-primary-dark border border-primary/20 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col pointer-events-auto"
+              className="w-full max-w-2xl bg-primary-dark border border-primary/[0.08] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col pointer-events-auto"
             >
               {/* Header */}
-              <div className="p-6 border-b border-primary/20 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-text">Editar Perfil</h2>
+              <div className="p-6 border-b border-primary/[0.08] flex items-center justify-between">
+                <h2 className="text-base font-semibold text-text">Editar Perfil</h2>
                 <button
                   onClick={onClose}
                   className="text-text-secondary hover:text-text transition-colors"
@@ -179,7 +179,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                   <label className="block text-text mb-2 font-medium">Foto de Perfil</label>
                   <div className="flex items-center gap-4">
                     <div className="relative">
-                      <div className="w-24 h-24 rounded-full bg-gradient-primary flex items-center justify-center text-2xl font-bold text-primary-dark overflow-hidden border-4 border-primary/30">
+                      <div className="w-24 h-24 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-2xl font-bold text-primary-dark overflow-hidden border-4 border-primary/30">
                         {avatarPreview ? (
                           <img
                             src={avatarPreview}
@@ -215,7 +215,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           onClick={() => fileInputRef.current?.click()}
-                          className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors flex items-center gap-2"
+                          className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-colors flex items-center gap-2"
                         >
                           <ImageIcon size={16} />
                           {avatarPreview ? 'Alterar Foto' : 'Adicionar Foto'}
@@ -226,7 +226,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             onClick={handleRemoveAvatar}
-                            className="px-4 py-2 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 hover:bg-red-500/20 transition-colors flex items-center gap-2"
+                            className="px-4 py-2 bg-danger/[0.06] border border-danger/[0.08] rounded-lg text-danger hover:bg-red-500/20 transition-colors flex items-center gap-2"
                           >
                             <Trash2 size={16} />
                             Remover Foto
@@ -248,7 +248,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     rows={4}
                     maxLength={500}
-                    className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
+                    className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15 resize-none"
                     placeholder="Descreva sua experiência, especialidades e o que você busca..."
                   />
                   <p className="text-text-secondary text-sm mt-1">
@@ -266,14 +266,14 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                       onChange={(e) => setSkillInput(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
                       placeholder="Ex: React, Node.js, TypeScript"
-                      className="flex-1 px-4 py-2 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="flex-1 px-4 py-2 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                     />
                     <motion.button
                       type="button"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={addSkill}
-                      className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg text-primary hover:bg-primary/20 transition-colors"
+                      className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-primary hover:bg-primary/[0.12] transition-colors"
                     >
                       <Plus size={18} />
                     </motion.button>
@@ -284,13 +284,13 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                         key={skill}
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-sm text-primary flex items-center gap-2"
+                        className="px-3 py-1 bg-primary/[0.06] border border-primary/[0.08] rounded-full text-sm text-primary flex items-center gap-2"
                       >
                         {skill}
                         <button
                           type="button"
                           onClick={() => removeSkill(skill)}
-                          className="text-primary hover:text-red-500 transition-colors"
+                          className="text-primary hover:text-danger transition-colors"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -309,7 +309,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                       max="50"
                       value={formData.yearsOfExperience}
                       onChange={(e) => setFormData({ ...formData, yearsOfExperience: e.target.value })}
-                      className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                       placeholder="Ex: 5"
                     />
                   </div>
@@ -318,7 +318,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                     <select
                       value={formData.education}
                       onChange={(e) => setFormData({ ...formData, education: e.target.value })}
-                      className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                     >
                       <option value="">Selecione...</option>
                       <option value="Ensino Médio">Ensino Médio</option>
@@ -339,7 +339,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                     type="text"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                     placeholder="Ex: São Paulo, Brasil"
                   />
                 </div>
@@ -352,7 +352,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                       type="url"
                       value={formData.website}
                       onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                       placeholder="https://..."
                     />
                   </div>
@@ -362,7 +362,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                       type="text"
                       value={formData.github}
                       onChange={(e) => setFormData({ ...formData, github: e.target.value })}
-                      className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                       placeholder="username"
                     />
                   </div>
@@ -372,7 +372,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                       type="text"
                       value={formData.linkedin}
                       onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
-                      className="w-full px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                       placeholder="username"
                     />
                   </div>
@@ -388,13 +388,13 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                       {availableProjects.map((project) => (
                         <label
                           key={project.id}
-                          className="flex items-center gap-3 p-3 bg-primary-dark/30 border border-primary/10 rounded-lg cursor-pointer hover:bg-primary-dark/50 transition-colors"
+                          className="flex items-center gap-3 p-3 bg-surface/40 border border-primary/[0.04] rounded-lg cursor-pointer hover:bg-surface/60 transition-colors"
                         >
                           <input
                             type="checkbox"
                             checked={formData.portfolioProjects.includes(project.id)}
                             onChange={() => togglePortfolioProject(project.id)}
-                            className="w-4 h-4 text-primary bg-primary-dark border-primary/20 rounded focus:ring-primary/20"
+                            className="w-4 h-4 text-primary bg-primary-dark border-primary/[0.08] rounded focus:ring-primary/20"
                           />
                           <div className="flex-1">
                             <p className="text-text font-medium">{project.title}</p>
@@ -415,7 +415,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={onClose}
-                    className="flex-1 px-6 py-3 border border-primary/20 rounded-lg text-text hover:bg-primary/10 transition-colors"
+                    className="flex-1 px-6 py-3 border border-primary/[0.08] rounded-lg text-text hover:bg-primary/[0.08] transition-colors"
                   >
                     Cancelar
                   </motion.button>
@@ -424,7 +424,7 @@ const EditProfileModal = ({ isOpen, onClose, onSave, user }: EditProfileModalPro
                     disabled={loading}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="flex-1 px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="flex-1 px-6 py-3 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <>

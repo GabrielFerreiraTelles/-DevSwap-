@@ -55,33 +55,26 @@ const Messages = () => {
   } | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
-  const currentUserId = 1 // Mock current user ID
+  const currentUserId = 1
 
   useEffect(() => {
     fetchConversations()
-    
-    // Check for conversation ID in URL params
     const urlParams = new URLSearchParams(window.location.search)
     const conversationId = urlParams.get('conversation')
     if (conversationId) {
       setSelectedConversation(parseInt(conversationId))
-      // Clean URL
       window.history.replaceState({}, '', '/messages')
     }
   }, [])
 
   useEffect(() => {
-    if (selectedConversation) {
-      fetchMessages(selectedConversation)
-    }
+    if (selectedConversation) fetchMessages(selectedConversation)
   }, [selectedConversation])
 
   useEffect(() => {
     if (selectedConversation) {
       const conv = conversations.find(c => c.id === selectedConversation)
       setSelectedConversationData(conv || null)
-      
-      // Update conversation meta from conversations list
       if (conv) {
         setConversationMeta({
           proposalAccepted: conv.proposalAccepted,
@@ -112,16 +105,13 @@ const Messages = () => {
 
   const fetchMessages = async (conversationId: number) => {
     try {
-      setMessages([]) // Clear messages first for better UX
+      setMessages([])
       const response = await axios.get(`/api/messages/${conversationId}`)
-      
-      // Handle both old and new response formats
       if (response.data.messages) {
         setMessages(response.data.messages)
         setConversationMeta(response.data.conversation || null)
       } else {
         setMessages(response.data)
-        // Try to get conversation meta from conversations list
         const conv = conversations.find(c => c.id === conversationId)
         if (conv) {
           setConversationMeta({
@@ -131,11 +121,8 @@ const Messages = () => {
           })
         }
       }
-      
-      // Mark conversation as read when messages are fetched
       try {
         await axios.put(`/api/messages/${conversationId}/read`)
-        // Refresh conversations to update unread count (but preserve current selection)
         const convResponse = await axios.get('/api/messages/conversations')
         setConversations(convResponse.data)
       } catch (error) {
@@ -148,10 +135,8 @@ const Messages = () => {
 
   const handleAcceptProposal = async () => {
     if (!selectedConversation) return
-
     try {
       await axios.post(`/api/messages/${selectedConversation}/accept-proposal`)
-      // Refresh messages and conversation data
       fetchMessages(selectedConversation)
       fetchConversations()
     } catch (error: any) {
@@ -177,19 +162,11 @@ const Messages = () => {
 
   const sendMessage = async () => {
     if ((!messageInput.trim() && attachments.length === 0) || !selectedConversation) return
-
     try {
       let uploadedAttachments = []
-      
-      // Upload attachments if any
       if (attachments.length > 0) {
         const formData = new FormData()
-        attachments.forEach((file) => {
-          formData.append('files', file)
-        })
-        
-        // In a real app, upload files to server
-        // For now, create mock attachment objects
+        attachments.forEach((file) => formData.append('files', file))
         uploadedAttachments = attachments.map((file, index) => ({
           id: Date.now() + index,
           fileName: file.name,
@@ -198,19 +175,15 @@ const Messages = () => {
           fileSize: file.size,
         }))
       }
-
       const response = await axios.post('/api/messages', {
         conversationId: selectedConversation,
         receiverId: selectedConversationData?.otherUserId,
         content: messageInput,
         attachments: uploadedAttachments,
       })
-      
       setMessages([...messages, response.data])
       setMessageInput('')
       setAttachments([])
-      
-      // Refresh conversations to update last message
       fetchConversations()
     } catch (error) {
       console.error('Error sending message:', error)
@@ -223,62 +196,58 @@ const Messages = () => {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-5 animate-fade-in">
       <div>
-        <h1 className="text-4xl font-bold text-text mb-2">Mensagens</h1>
-        <p className="text-text-secondary">Converse com clientes e desenvolvedores</p>
+        <h1 className="text-2xl lg:text-3xl font-bold text-text mb-1 tracking-tight">Mensagens</h1>
+        <p className="text-text-secondary text-sm">Converse com clientes e desenvolvedores</p>
       </div>
 
-      <div className="flex gap-6 h-[calc(100vh-250px)]">
+      <div className="flex gap-4 h-[calc(100vh-220px)]">
         {/* Conversations List */}
         <motion.div
           initial={{ x: -20, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          className="w-80 bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-4 overflow-y-auto"
+          className="w-72 lg:w-80 bg-surface/40 border border-primary/[0.06] rounded-xl p-3 overflow-y-auto flex-shrink-0"
         >
           {loading ? (
-            <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            <div className="flex items-center justify-center py-12">
+              <div className="w-6 h-6 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
             </div>
           ) : conversations.length === 0 ? (
-            <div className="text-center py-8 text-text-secondary">
-              <p>Nenhuma conversa ainda</p>
+            <div className="text-center py-12 text-text-secondary text-sm">
+              <p>Nenhuma conversa</p>
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-1">
               {conversations.map((conv) => (
                 <motion.div
                   key={conv.id}
-                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={(e) => {
                     e.stopPropagation()
-                    if (selectedConversation !== conv.id) {
-                      setSelectedConversation(conv.id)
-                    }
+                    if (selectedConversation !== conv.id) setSelectedConversation(conv.id)
                   }}
-                  className={`p-4 rounded-lg cursor-pointer transition-all border ${
-                    selectedConversation === conv.id
-                      ? 'bg-primary/20 border-primary/40'
-                      : 'bg-primary-dark/30 border-primary/10 hover:border-primary/20'
-                  }`}
+                  className={`p-3 rounded-lg cursor-pointer transition-all duration-200 ${selectedConversation === conv.id
+                      ? 'bg-primary/[0.1] border border-primary/20'
+                      : 'border border-transparent hover:bg-primary/[0.04]'
+                    }`}
                 >
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-text">{conv.otherUserName}</h3>
-                      <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
-                        <Briefcase size={12} />
+                  <div className="flex justify-between items-start mb-1">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-medium text-text text-sm truncate">{conv.otherUserName}</h3>
+                      <p className="text-text-secondary text-[10px] mt-0.5 flex items-center gap-1 truncate">
+                        <Briefcase size={10} strokeWidth={1.5} />
                         {conv.projectTitle}
                       </p>
                     </div>
                     {conv.unread > 0 && (
-                      <span className="bg-primary text-primary-dark text-xs px-2 py-1 rounded-full">
+                      <span className="bg-primary text-primary-dark text-[10px] font-bold px-1.5 py-0.5 rounded-md ml-2 flex-shrink-0">
                         {conv.unread}
                       </span>
                     )}
                   </div>
-                  <p className="text-text-secondary text-sm line-clamp-2 mt-2">{conv.lastMessage}</p>
-                  <p className="text-text-secondary text-xs mt-2">{formatTime(conv.timestamp)}</p>
+                  <p className="text-text-secondary text-xs line-clamp-1 mt-1">{conv.lastMessage}</p>
+                  <p className="text-text-secondary/50 text-[10px] mt-1">{formatTime(conv.timestamp)}</p>
                 </motion.div>
               ))}
             </div>
@@ -289,71 +258,65 @@ const Messages = () => {
         <motion.div
           initial={{ x: 20, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          className="flex-1 bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl flex flex-col"
+          className="flex-1 bg-surface/30 border border-primary/[0.06] rounded-xl flex flex-col overflow-hidden"
         >
           {selectedConversation ? (
             <>
-              <div className="p-6 border-b border-primary/20">
-                <div className="flex items-center justify-between mb-4">
+              {/* Chat Header */}
+              <div className="px-5 py-4" style={{ borderBottom: '1px solid rgba(129, 161, 193, 0.06)' }}>
+                <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h2 className="text-xl font-bold text-text">
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <h2 className="text-base font-semibold text-text">
                         {selectedConversationData?.otherUserName}
                       </h2>
-                      <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
+                      <button
                         onClick={() => {
                           setViewingUserId(selectedConversationData?.otherUserId || null)
                           setShowUserProfile(true)
                         }}
-                        className="p-1.5 text-text-secondary hover:text-primary transition-colors"
-                        title="Ver perfil"
+                        className="p-1 text-text-secondary hover:text-primary transition-colors rounded-md hover:bg-primary/[0.06]"
                       >
-                        <User size={18} />
-                      </motion.button>
+                        <User size={14} strokeWidth={1.8} />
+                      </button>
                     </div>
-                    <div className="flex items-center gap-2 text-text-secondary text-sm">
-                      <Briefcase size={14} />
+                    <div className="flex items-center gap-1.5 text-text-secondary text-xs">
+                      <Briefcase size={12} strokeWidth={1.5} />
                       <span>{selectedConversationData?.projectTitle}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Timer or Accept Proposal Button */}
                 {conversationMeta && (
-                  <div className="mt-4">
+                  <div className="mt-3">
                     {conversationMeta.proposalAccepted && conversationMeta.timerStartedAt && conversationMeta.deadline ? (
-                      <Timer
-                        deadline={conversationMeta.deadline}
-                        startedAt={conversationMeta.timerStartedAt}
-                      />
+                      <Timer deadline={conversationMeta.deadline} startedAt={conversationMeta.timerStartedAt} />
                     ) : !conversationMeta.proposalAccepted && selectedConversationData?.isCandidate ? (
                       <motion.div
-                        initial={{ opacity: 0, y: -10 }}
+                        initial={{ opacity: 0, y: -5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="bg-accent/10 border border-accent/20 rounded-lg p-4"
+                        className="bg-primary/[0.06] border border-primary/[0.1] rounded-lg p-3"
                       >
-                        <div className="flex items-center justify-between flex-wrap gap-4">
+                        <div className="flex items-center justify-between flex-wrap gap-3">
                           <div>
-                            <p className="text-text font-semibold mb-1">Proposta de Projeto</p>
-                            <p className="text-text-secondary text-sm">
-                              Prazo: {conversationMeta.deadline} dias após confirmação
+                            <p className="text-text font-medium text-sm mb-0.5">Proposta de Projeto</p>
+                            <p className="text-text-secondary text-xs">
+                              Prazo: {conversationMeta.deadline} dias
                             </p>
                           </div>
                           <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
                             onClick={handleAcceptProposal}
-                            className="px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2"
+                            className="px-4 py-2 bg-primary text-primary-dark font-medium rounded-lg transition-all flex items-center gap-1.5 text-sm"
                           >
-                            <CheckCircle2 size={20} />
-                            Aceitar Proposta
+                            <CheckCircle2 size={16} />
+                            Aceitar
                           </motion.button>
                         </div>
                       </motion.div>
                     ) : !conversationMeta.proposalAccepted ? (
-                      <div className="text-text-secondary text-sm bg-primary/5 border border-primary/10 rounded-lg p-3">
+                      <div className="text-text-secondary text-xs bg-primary/[0.03] border border-primary/[0.06] rounded-lg p-2.5">
                         Aguardando confirmação do desenvolvedor...
                       </div>
                     ) : null}
@@ -361,29 +324,28 @@ const Messages = () => {
                 )}
               </div>
 
-              <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {/* Messages */}
+              <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
                 {messages.map((msg) => (
                   <motion.div
                     key={msg.id}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={`flex ${msg.senderId === 1 ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[70%] rounded-lg p-4 ${
-                        msg.senderId === 1
-                          ? 'bg-gradient-primary text-primary-dark'
-                          : 'bg-primary-dark/50 border border-primary/20 text-text'
-                      }`}
+                      className={`max-w-[70%] rounded-xl p-3.5 ${msg.senderId === 1
+                          ? 'bg-primary/20 border border-primary/15 text-text'
+                          : 'bg-surface/70 border border-primary/[0.06] text-text'
+                        }`}
                     >
-                      {msg.content && <p className="mb-2">{msg.content}</p>}
-                      
+                      {msg.content && <p className="text-sm mb-1.5 leading-relaxed">{msg.content}</p>}
+
                       {msg.attachments && msg.attachments.length > 0 && (
-                        <div className="space-y-2 mb-2">
+                        <div className="space-y-1.5 mb-1.5">
                           {msg.attachments.map((attachment) => {
-                            const handleDownload = async () => {
+                            const handleDownload = () => {
                               try {
-                                // Create a temporary link to download the file
                                 const link = document.createElement('a')
                                 link.href = attachment.fileUrl
                                 link.download = attachment.fileName
@@ -392,60 +354,33 @@ const Messages = () => {
                                 link.click()
                                 document.body.removeChild(link)
                               } catch (error) {
-                                console.error('Error downloading file:', error)
-                                // Fallback: open in new tab
                                 window.open(attachment.fileUrl, '_blank')
                               }
                             }
 
                             return (
-                              <motion.div
+                              <div
                                 key={attachment.id}
-                                whileHover={{ scale: 1.02 }}
-                                className={`flex items-center gap-3 p-3 rounded-lg transition-all ${
-                                  msg.senderId === 1
-                                    ? 'bg-primary-dark/20 border border-primary-dark/30'
-                                    : 'bg-primary-dark/30 border border-primary/20'
-                                }`}
+                                className="flex items-center gap-2.5 p-2.5 rounded-lg bg-primary-dark/40 border border-primary/[0.06]"
                               >
-                                <div className="flex-shrink-0">
-                                  <File 
-                                    size={20} 
-                                    className={msg.senderId === 1 ? 'text-primary-dark' : 'text-primary'} 
-                                  />
-                                </div>
+                                <File size={14} className="text-primary/60 flex-shrink-0" strokeWidth={1.8} />
                                 <div className="flex-1 min-w-0">
-                                  <p className={`text-sm font-medium truncate ${
-                                    msg.senderId === 1 ? 'text-primary-dark' : 'text-text'
-                                  }`}>
-                                    {attachment.fileName}
-                                  </p>
-                                  <p className={`text-xs ${
-                                    msg.senderId === 1 ? 'text-primary-dark/70' : 'text-text-secondary'
-                                  }`}>
-                                    {formatFileSize(attachment.fileSize)} • {attachment.fileType || 'Arquivo'}
-                                  </p>
+                                  <p className="text-xs font-medium text-text truncate">{attachment.fileName}</p>
+                                  <p className="text-[10px] text-text-secondary">{formatFileSize(attachment.fileSize)}</p>
                                 </div>
-                                <motion.button
-                                  whileHover={{ scale: 1.1 }}
-                                  whileTap={{ scale: 0.9 }}
+                                <button
                                   onClick={handleDownload}
-                                  className={`flex-shrink-0 p-2 rounded-lg transition-all ${
-                                    msg.senderId === 1
-                                      ? 'bg-primary-dark/30 hover:bg-primary-dark/50 text-primary-dark'
-                                      : 'bg-primary/10 hover:bg-primary/20 text-primary'
-                                  }`}
-                                  title="Baixar arquivo"
+                                  className="p-1.5 rounded-md text-primary/50 hover:text-primary hover:bg-primary/[0.06] transition-all flex-shrink-0"
                                 >
-                                  <Download size={18} />
-                                </motion.button>
-                              </motion.div>
+                                  <Download size={13} strokeWidth={1.8} />
+                                </button>
+                              </div>
                             )
                           })}
                         </div>
                       )}
-                      
-                      <p className={`text-xs ${msg.senderId === 1 ? 'text-primary-dark/70' : 'text-text-secondary'}`}>
+
+                      <p className="text-[10px] text-text-secondary/60">
                         {formatTime(msg.timestamp)}
                       </p>
                     </div>
@@ -454,78 +389,60 @@ const Messages = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              <div className="p-6 border-t border-primary/20">
-                {/* Attachments Preview */}
+              {/* Input */}
+              <div className="px-5 py-3" style={{ borderTop: '1px solid rgba(129, 161, 193, 0.06)' }}>
                 {attachments.length > 0 && (
-                  <div className="mb-3 flex flex-wrap gap-2">
+                  <div className="mb-2 flex flex-wrap gap-1.5">
                     {attachments.map((file, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="flex items-center gap-2 px-3 py-2 bg-primary/10 border border-primary/20 rounded-lg"
-                      >
-                        <File size={16} className="text-primary" />
-                        <span className="text-sm text-text truncate max-w-[150px]">{file.name}</span>
-                        <button
-                          onClick={() => removeAttachment(index)}
-                          className="text-text-secondary hover:text-text transition-colors"
-                        >
-                          <X size={14} />
+                      <div key={index} className="flex items-center gap-1.5 px-2 py-1 bg-primary/[0.06] border border-primary/[0.08] rounded-md">
+                        <File size={12} className="text-primary/60" strokeWidth={1.8} />
+                        <span className="text-[11px] text-text truncate max-w-[120px]">{file.name}</span>
+                        <button onClick={() => removeAttachment(index)} className="text-text-secondary hover:text-text transition-colors">
+                          <X size={11} />
                         </button>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 )}
-                
-                <div className="flex gap-4">
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    multiple
-                    onChange={handleFileSelect}
-                    className="hidden"
-                  />
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+
+                <div className="flex gap-2">
+                  <input ref={fileInputRef} type="file" multiple onChange={handleFileSelect} className="hidden" />
+                  <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text-secondary hover:text-text hover:border-primary/40 transition-all"
-                    title="Anexar arquivo"
+                    className="p-2.5 bg-surface/50 border border-primary/[0.06] rounded-lg text-text-secondary hover:text-primary hover:border-primary/15 transition-all"
                   >
-                    <Paperclip size={20} />
-                  </motion.button>
-                  
+                    <Paperclip size={16} strokeWidth={1.8} />
+                  </button>
+
                   <input
                     type="text"
                     value={messageInput}
                     onChange={(e) => setMessageInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
                     placeholder="Digite sua mensagem..."
-                    className="flex-1 px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="flex-1 px-3.5 py-2.5 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text text-sm placeholder-text-secondary focus:border-primary/20 focus:ring-1 focus:ring-primary/15 transition-all"
                   />
-                  
+
                   <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={sendMessage}
                     disabled={!messageInput.trim() && attachments.length === 0}
-                    className="px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 bg-primary text-primary-dark font-medium rounded-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed text-sm"
                   >
-                    <Send size={20} />
+                    <Send size={16} strokeWidth={1.8} />
                   </motion.button>
                 </div>
               </div>
             </>
           ) : (
-            <div className="flex-1 flex items-center justify-center text-text-secondary">
-              <p>Selecione uma conversa para começar</p>
+            <div className="flex-1 flex items-center justify-center text-text-secondary text-sm">
+              <p>Selecione uma conversa</p>
             </div>
           )}
         </motion.div>
       </div>
 
-      {/* User Profile Modal */}
       {showUserProfile && viewingUserId && (
         <UserProfile
           userId={viewingUserId}

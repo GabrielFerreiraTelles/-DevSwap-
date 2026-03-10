@@ -60,10 +60,10 @@ const Timer = ({ deadline, startedAt }: TimerProps) => {
       animate={{ scale: 1, opacity: 1 }}
       className={`flex items-center gap-3 px-4 py-2 rounded-lg border ${
         isExpired
-          ? 'bg-red-500/20 border-red-500/40 text-red-500'
+          ? 'bg-red-500/20 border-red-500/40 text-danger'
           : isUrgent
-          ? 'bg-accent/20 border-accent/40 text-accent'
-          : 'bg-primary/10 border-primary/20 text-primary'
+          ? 'bg-warning/20 border-warning/15 text-warning'
+          : 'bg-primary/[0.06] border-primary/[0.08] text-primary'
       }`}
     >
       {isExpired ? (

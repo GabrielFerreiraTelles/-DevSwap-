@@ -94,16 +94,16 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-primary-dark border border-primary/20 rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          className="bg-primary-dark border border-primary/[0.08] rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         >
           {loading ? (
             <div className="text-center py-12">
-              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+              <div className="w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin"></div>
             </div>
           ) : user ? (
             <>
               <div className="flex justify-between items-start mb-6">
-                <h2 className="text-2xl font-bold text-text">
+                <h2 className="text-base font-semibold text-text">
                   {isOwnProfile ? 'Meu Perfil' : 'Perfil do Usuário'}
                 </h2>
                 {!isOwnProfile && (
@@ -119,7 +119,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
               <div className="space-y-6">
                 {/* Header */}
                 <div className="flex items-center gap-6">
-                  <div className="w-24 h-24 rounded-full bg-gradient-primary flex items-center justify-center text-3xl font-bold text-primary-dark overflow-hidden border-4 border-primary/30">
+                  <div className="w-24 h-24 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-3xl font-bold text-primary-dark overflow-hidden border-4 border-primary/30">
                     {user.avatar && user.avatar.startsWith('data:') ? (
                       <img
                         src={user.avatar}
@@ -146,10 +146,10 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                     )}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-text mb-2">{user.name}</h3>
+                    <h3 className="text-base font-semibold text-text mb-2">{user.name}</h3>
                     <div className="flex items-center gap-4 text-text-secondary">
                       <div className="flex items-center gap-1">
-                        <Star className="text-accent" size={16} />
+                        <Star className="text-warning" size={16} />
                         <span className="font-semibold text-text">{user.rating}</span>
                       </div>
                       <div className="flex items-center gap-1">
@@ -161,9 +161,9 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                 </div>
 
                 {/* Badge */}
-                <div className="bg-gradient-dark border border-primary/20 rounded-lg p-4">
+                <div className="bg-gradient-dark border border-primary/[0.08] rounded-lg p-4">
                   <div className="flex items-center gap-3">
-                    <Award className="text-accent" size={24} />
+                    <Award className="text-warning" size={24} />
                     <div>
                       <p className="text-text font-semibold">{user.currentBadge}</p>
                       <p className="text-text-secondary text-sm">
@@ -192,7 +192,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                       {user.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-sm text-primary"
+                          className="px-3 py-1 bg-primary/[0.06] border border-primary/[0.08] rounded-full text-sm text-primary"
                         >
                           {skill}
                         </span>
@@ -266,22 +266,22 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
 
                 {/* Stats */}
                 <div className="grid grid-cols-3 gap-4">
-                  <div className="bg-primary-dark/50 border border-primary/20 rounded-lg p-4 text-center">
+                  <div className="bg-surface/40 border border-primary/[0.06] rounded-lg p-4 text-center">
                     <div className="text-2xl font-bold text-primary mb-1">{user.xp.toLocaleString()}</div>
                     <div className="text-text-secondary text-sm">XP Total</div>
                   </div>
-                  <div className="bg-primary-dark/50 border border-primary/20 rounded-lg p-4 text-center">
-                    <div className="text-2xl font-bold text-accent mb-1">{user.rating}</div>
+                  <div className="bg-surface/40 border border-primary/[0.06] rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-warning mb-1">{user.rating}</div>
                     <div className="text-text-secondary text-sm">Avaliação</div>
                   </div>
-                  <div className="bg-primary-dark/50 border border-primary/20 rounded-lg p-4 text-center">
+                  <div className="bg-surface/40 border border-primary/[0.06] rounded-lg p-4 text-center">
                     <div className="text-2xl font-bold text-success mb-1">{user.projectsCompleted}</div>
                     <div className="text-text-secondary text-sm">Projetos</div>
                   </div>
                 </div>
 
                 {/* Social Stats */}
-                <div className="grid grid-cols-4 gap-4 pt-4 border-t border-primary/20">
+                <div className="grid grid-cols-4 gap-4 pt-4 border-t border-primary/[0.08]">
                   <div className="text-center">
                     <div className="text-xl font-bold text-primary mb-1">{user.friendsCount || 0}</div>
                     <div className="text-text-secondary text-xs">Amigos</div>
@@ -302,7 +302,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
 
                 {/* User Posts */}
                 {userPosts.length > 0 && (
-                  <div className="pt-4 border-t border-primary/20">
+                  <div className="pt-4 border-t border-primary/[0.08]">
                     <h4 className="text-text font-semibold mb-3 flex items-center gap-2">
                       <MessageSquare size={18} />
                       Publicações ({userPosts.length})
@@ -311,7 +311,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                       {userPosts.slice(0, 3).map((post) => (
                         <div
                           key={post.id}
-                          className="p-3 bg-primary-dark/30 border border-primary/10 rounded-lg"
+                          className="p-3 bg-surface/40 border border-primary/[0.04] rounded-lg"
                         >
                           <p className="text-text-secondary text-sm line-clamp-2">{post.content}</p>
                           <div className="flex items-center gap-4 mt-2 text-xs text-text-secondary">
@@ -332,7 +332,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
 
                 {/* Actions */}
                 {!isOwnProfile && (
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-primary/20">
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-primary/[0.08]">
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
@@ -340,7 +340,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                         navigate(`/messages?userId=${userId}`)
                         onClose()
                       }}
-                      className="flex-1 px-4 py-2 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                      className="flex-1 px-4 py-2 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all flex items-center justify-center gap-2"
                     >
                       <Mail size={16} />
                       Mensagem
@@ -353,7 +353,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             onClick={handleFriendRequest}
-                            className="px-4 py-2 bg-primary/10 border border-primary/20 text-primary rounded-lg hover:bg-primary/20 transition-all flex items-center gap-2"
+                            className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] text-primary rounded-lg hover:bg-primary/[0.12] transition-all flex items-center gap-2"
                           >
                             <UserPlus size={16} />
                             Adicionar
@@ -365,7 +365,7 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             disabled
-                            className="px-4 py-2 bg-primary/10 border border-primary/20 text-primary rounded-lg opacity-50 cursor-not-allowed flex items-center gap-2"
+                            className="px-4 py-2 bg-primary/[0.06] border border-primary/[0.08] text-primary rounded-lg opacity-50 cursor-not-allowed flex items-center gap-2"
                           >
                             <UserCheck size={16} />
                             Pendente
@@ -378,8 +378,8 @@ const UserProfile = ({ userId, onClose, isOwnProfile = false }: UserProfileProps
                           onClick={handleFollow}
                           className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
                             relationshipStatus.isFollowing
-                              ? 'bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20'
-                              : 'bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20'
+                              ? 'bg-danger/[0.06] border border-danger/[0.08] text-danger hover:bg-red-500/20'
+                              : 'bg-primary/[0.06] border border-primary/[0.08] text-primary hover:bg-primary/[0.12]'
                           }`}
                         >
                           {relationshipStatus.isFollowing ? (

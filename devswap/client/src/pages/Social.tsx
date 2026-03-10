@@ -239,7 +239,7 @@ const Social = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <div className="w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin"></div>
       </div>
     )
   }
@@ -249,14 +249,14 @@ const Social = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold text-text mb-2">Social</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold text-text mb-2">Social</h1>
           <p className="text-text-secondary">Conecte-se com outros desenvolvedores</p>
         </div>
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowCreatePost(true)}
-          className="px-6 py-3 bg-gradient-primary text-primary-dark font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2"
+          className="px-6 py-3 bg-primary text-primary-dark font-medium rounded-lg hover:shadow-lg transition-all flex items-center gap-2"
         >
           <Plus size={20} />
           Nova Publicação
@@ -267,7 +267,7 @@ const Social = () => {
       <motion.div
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-4 lg:p-6"
+        className="bg-surface/40 border border-primary/[0.06] rounded-xl p-4 lg:p-6"
       >
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="flex-1 relative">
@@ -277,7 +277,7 @@ const Social = () => {
               placeholder={searchType === 'posts' ? 'Buscar publicações...' : 'Buscar usuários...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+              className="w-full pl-12 pr-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15 transition-all"
             />
           </div>
           
@@ -286,7 +286,7 @@ const Social = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden px-4 py-3 bg-primary/10 border border-primary/20 rounded-lg text-text hover:bg-primary/20 transition-all flex items-center gap-2"
+              className="lg:hidden px-4 py-3 bg-primary/[0.06] border border-primary/[0.08] rounded-lg text-text hover:bg-primary/[0.12] transition-all flex items-center gap-2"
             >
               <Filter size={18} />
               <span>Filtros</span>
@@ -301,7 +301,7 @@ const Social = () => {
                   className={`px-4 py-3 rounded-lg transition-all flex items-center gap-2 ${
                     searchType === 'posts'
                       ? 'bg-primary text-primary-dark'
-                      : 'bg-primary-dark border border-primary/20 text-text hover:bg-primary/10'
+                      : 'bg-primary-dark border border-primary/[0.08] text-text hover:bg-primary/[0.08]'
                   }`}
                 >
                   <FileText size={18} />
@@ -315,7 +315,7 @@ const Social = () => {
                   className={`px-4 py-3 rounded-lg transition-all flex items-center gap-2 ${
                     searchType === 'users'
                       ? 'bg-primary text-primary-dark'
-                      : 'bg-primary-dark border border-primary/20 text-text hover:bg-primary/10'
+                      : 'bg-primary-dark border border-primary/[0.08] text-text hover:bg-primary/[0.08]'
                   }`}
                 >
                   <User size={18} />
@@ -333,7 +333,7 @@ const Social = () => {
                     setSearch('')
                     setSearchType('posts')
                   }}
-                  className="px-4 py-3 bg-accent/20 border border-accent/30 rounded-lg text-accent hover:bg-accent/30 transition-all flex items-center gap-2"
+                  className="px-4 py-3 bg-warning/10 border border-warning/15 rounded-lg text-warning hover:bg-warning/15 transition-all flex items-center gap-2"
                 >
                   <X size={16} />
                   <span>Limpar</span>
@@ -369,10 +369,10 @@ const Social = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-primary-dark border border-primary/20 rounded-xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-primary-dark border border-primary/[0.08] rounded-xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-text">Publicação</h2>
+                <h2 className="text-base font-semibold text-text">Publicação</h2>
                 <button
                   onClick={() => {
                     setShowPostDetail(false)
@@ -385,9 +385,9 @@ const Social = () => {
               </div>
 
               {/* Post Header */}
-              <div className="flex items-center gap-3 mb-4 pb-4 border-b border-primary/20">
+              <div className="flex items-center gap-3 mb-4 pb-4 border-b border-primary/[0.08]">
                 <div 
-                  className="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center text-lg font-bold text-primary-dark cursor-pointer hover:scale-105 transition-transform overflow-hidden"
+                  className="w-12 h-12 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-lg font-bold text-primary-dark cursor-pointer hover:scale-105 transition-transform overflow-hidden"
                   onClick={() => {
                     setViewingUserId(selectedPost.userId)
                     setShowUserProfile(true)
@@ -458,7 +458,7 @@ const Social = () => {
                       key={attachment.id}
                       href={attachment.url}
                       download={attachment.name}
-                      className="flex items-center gap-3 p-3 bg-primary-dark/30 border border-primary/10 rounded-lg hover:bg-primary-dark/50 transition-colors"
+                      className="flex items-center gap-3 p-3 bg-surface/40 border border-primary/[0.04] rounded-lg hover:bg-surface/60 transition-colors"
                     >
                       <File size={20} className="text-primary" />
                       <div className="flex-1">
@@ -475,7 +475,7 @@ const Social = () => {
 
               {/* Poll */}
               {selectedPost.poll && (
-                <div className="mb-6 p-4 bg-primary-dark/30 border border-primary/10 rounded-lg">
+                <div className="mb-6 p-4 bg-surface/40 border border-primary/[0.04] rounded-lg">
                   <h4 className="text-text font-semibold mb-4 flex items-center gap-2">
                     <BarChart3 size={18} />
                     {selectedPost.poll.question}
@@ -495,7 +495,7 @@ const Social = () => {
                           className={`w-full p-3 rounded-lg border transition-all text-left ${
                             hasVoted
                               ? 'bg-primary/20 border-primary/30'
-                              : 'bg-primary-dark/30 border-primary/10 hover:border-primary/20'
+                              : 'bg-surface/40 border-primary/[0.06] hover:border-primary/[0.08]'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-2">
@@ -525,15 +525,15 @@ const Social = () => {
               )}
 
               {/* Post Actions */}
-              <div className="flex items-center gap-6 pb-4 border-b border-primary/20">
+              <div className="flex items-center gap-6 pb-4 border-b border-primary/[0.08]">
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => handleLike(selectedPost.id)}
                   className={`flex items-center gap-2 transition-colors ${
                     selectedPost.likedBy.includes(currentUserId)
-                      ? 'text-red-500'
-                      : 'text-text-secondary hover:text-red-500'
+                      ? 'text-danger'
+                      : 'text-text-secondary hover:text-danger'
                   }`}
                 >
                   <Heart size={20} className={selectedPost.likedBy.includes(currentUserId) ? 'fill-current' : ''} />
@@ -568,7 +568,7 @@ const Social = () => {
                   {selectedPost.commentsList && selectedPost.commentsList.length > 0 ? (
                     selectedPost.commentsList.map((comment) => (
                       <div key={comment.id} className="flex items-start gap-3 p-3 bg-primary-dark/30 rounded-lg">
-                        <div className="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center text-sm font-bold text-primary-dark overflow-hidden flex-shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-sm font-bold text-primary-dark overflow-hidden flex-shrink-0">
                           {comment.userAvatar && (comment.userAvatar.startsWith('data:') || comment.userAvatar.startsWith('http')) ? (
                             <img
                               src={comment.userAvatar}
@@ -608,7 +608,7 @@ const Social = () => {
                     onChange={(e) => setCommentContent(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleComment(selectedPost.id)}
                     placeholder="Escreva um comentário..."
-                    className="flex-1 px-4 py-3 bg-primary-dark border border-primary/20 rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="flex-1 px-4 py-3 bg-primary-dark/60 border border-primary/[0.08] rounded-lg text-text placeholder-text-secondary focus:border-primary/[0.08] focus:ring-1 focus:ring-primary/15"
                   />
                   <motion.button
                     whileHover={{ scale: 1.05 }}
@@ -631,7 +631,7 @@ const Social = () => {
       {searchType === 'posts' ? (
         <div className="space-y-4">
           {filteredPosts.length === 0 ? (
-            <div className="text-center py-12 bg-primary-dark/50 border border-primary/20 rounded-xl">
+            <div className="text-center py-12 bg-surface/40 border border-primary/[0.06] rounded-xl">
               <p className="text-text-secondary">Nenhuma publicação encontrada</p>
               {search && <p className="text-text-secondary mt-2">Tente ajustar sua busca</p>}
             </div>
@@ -642,13 +642,13 @@ const Social = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 onClick={() => fetchPostDetails(post.id)}
-                className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-6 cursor-pointer hover:border-primary/40 transition-all"
+                className="bg-surface/40 border border-primary/[0.06] rounded-xl p-6 cursor-pointer hover:border-primary/20 transition-all"
               >
                 {/* Post Header */}
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div 
-                      className="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center text-lg font-bold text-primary-dark cursor-pointer hover:scale-105 transition-transform overflow-hidden"
+                      className="w-12 h-12 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-lg font-bold text-primary-dark cursor-pointer hover:scale-105 transition-transform overflow-hidden"
                       onClick={(e) => {
                         e.stopPropagation()
                         setViewingUserId(post.userId)
@@ -728,9 +728,9 @@ const Social = () => {
                 )}
 
                 {/* Post Actions */}
-                <div className="flex items-center gap-6 pt-4 border-t border-primary/10">
+                <div className="flex items-center gap-6 pt-4 border-t border-primary/[0.05]">
                   <div className="flex items-center gap-2 text-text-secondary">
-                    <Heart size={18} className={post.likedBy.includes(currentUserId) ? 'text-red-500 fill-current' : ''} />
+                    <Heart size={18} className={post.likedBy.includes(currentUserId) ? 'text-danger fill-current' : ''} />
                     <span className="text-sm">{post.likes}</span>
                   </div>
                   <div className="flex items-center gap-2 text-text-secondary">
@@ -749,7 +749,7 @@ const Social = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredUsers.length === 0 ? (
-            <div className="col-span-full text-center py-12 bg-primary-dark/50 border border-primary/20 rounded-xl">
+            <div className="col-span-full text-center py-12 bg-surface/40 border border-primary/[0.06] rounded-xl">
               <p className="text-text-secondary">Nenhum usuário encontrado</p>
               {search && <p className="text-text-secondary mt-2">Tente ajustar sua busca</p>}
             </div>
@@ -764,10 +764,10 @@ const Social = () => {
                   setViewingUserId(user.id)
                   setShowUserProfile(true)
                 }}
-                className="bg-primary-dark/50 backdrop-blur-sm border border-primary/20 rounded-xl p-6 cursor-pointer hover:border-primary/40 transition-all"
+                className="bg-surface/40 border border-primary/[0.06] rounded-xl p-6 cursor-pointer hover:border-primary/20 transition-all"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-primary flex items-center justify-center text-xl font-bold text-primary-dark overflow-hidden">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/[0.12] flex items-center justify-center text-xl font-bold text-primary-dark overflow-hidden">
                     {user.avatar && (user.avatar.startsWith('data:') || user.avatar.startsWith('http')) ? (
                       <img
                         src={user.avatar}
