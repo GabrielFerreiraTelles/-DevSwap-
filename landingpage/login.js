@@ -1,6 +1,28 @@
+import { 
+  auth, 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword, 
+  GoogleAuthProvider, 
+  signInWithPopup, 
+  GithubAuthProvider 
+} from './firebase-config.js';
+
 let isLogin = true;
 let currentSignupStep = 1;
 const totalSignupSteps = 3;
+
+// Export and expose functions to window since they are used in inline HTML onclicks 
+// but we are now in a module because of the imports above.
+window.toggleFolder = toggleFolder;
+window.toggleNavigation = toggleNavigation;
+window.switchToLogin = switchToLogin;
+window.switchToSignup = switchToSignup;
+window.nextSignupStep = nextSignupStep;
+window.prevSignupStep = prevSignupStep;
+window.handleSubmit = handleSubmit;
+window.handleSignupSubmit = handleSignupSubmit;
+window.loginWithGoogle = loginWithGoogle;
+window.loginWithGithub = loginWithGithub;
 
 function toggleFolder(folderId) {
   const content = document.getElementById(`${folderId}Content`);
@@ -27,33 +49,18 @@ function switchToLogin() {
   isLogin = true;
   currentSignupStep = 1;
 
-  // Update editor tabs
   document.getElementById('editorLoginTab').classList.add('active');
   document.getElementById('editorSignupTab').classList.remove('active');
-
-  // Update Sidebar items
   document.getElementById('sidebarLoginItem')?.classList.add('active');
   document.getElementById('sidebarSignupItem')?.classList.remove('active');
-
-  // Update breadcrumbs
   document.getElementById('breadcrumbFileName').textContent = 'login.tsx';
-
-  // Update Branding Text
   document.getElementById('welcomeTitle').textContent = 'Bem-vindo de volta!';
   document.getElementById('welcomeSubtitle').textContent = 'Entre para continuar sua jornada na DevSwap';
-
-  // Show/hide forms
   document.getElementById('loginForm').style.display = 'flex';
   document.getElementById('signupForm').style.display = 'none';
-
-  // Reset signup form
   resetSignupForm();
-
-  // Update prompt
   document.getElementById('signupPrompt').innerHTML =
     'Não tem uma conta? <button type="button" class="link-button" onclick="switchToSignup()">Cadastre-se</button>';
-
-  // Clear login form
   document.getElementById('loginForm').reset();
 }
 
@@ -61,60 +68,36 @@ function switchToSignup() {
   isLogin = false;
   currentSignupStep = 1;
 
-  // Update editor tabs
   document.getElementById('editorLoginTab').classList.remove('active');
   document.getElementById('editorSignupTab').classList.add('active');
-
-  // Update Sidebar items
   document.getElementById('sidebarLoginItem')?.classList.remove('active');
   document.getElementById('sidebarSignupItem')?.classList.add('active');
-
-  // Update breadcrumbs
   document.getElementById('breadcrumbFileName').textContent = 'signup.tsx';
-
-  // Update Branding Text
   document.getElementById('welcomeTitle').textContent = 'Crie sua conta';
   document.getElementById('welcomeSubtitle').textContent = 'Junte-se à maior comunidade de desenvolvedores';
-
-  // Show/hide forms
   document.getElementById('loginForm').style.display = 'none';
   document.getElementById('signupForm').style.display = 'flex';
-
-  // Show first step
   showSignupStep(1);
-
-  // Update prompt
   document.getElementById('signupPrompt').innerHTML =
     'Já tem uma conta? <button type="button" class="link-button" onclick="switchToLogin()">Entrar</button>';
-
-  // Clear login form
   document.getElementById('loginForm').reset();
 }
 
 function showSignupStep(step) {
-  // Hide all steps
   for (let i = 1; i <= totalSignupSteps; i++) {
     document.getElementById(`signupStep${i}`).style.display = 'none';
     document.getElementById(`stepIndicator${i}`).classList.remove('active');
   }
 
-  // Show current step
   document.getElementById(`signupStep${step}`).style.display = 'flex';
   document.getElementById(`stepIndicator${step}`).classList.add('active');
-
-  // Update progress bar
   const progressWidth = ((step - 1) / (totalSignupSteps - 1)) * 100;
   document.getElementById('progressBarFill').style.width = `${progressWidth}%`;
-
   currentSignupStep = step;
 }
 
 function nextSignupStep() {
-  // Validate current step
-  if (!validateCurrentStep()) {
-    return;
-  }
-
+  if (!validateCurrentStep()) return;
   if (currentSignupStep < totalSignupSteps) {
     showSignupStep(currentSignupStep + 1);
   }
@@ -135,41 +118,34 @@ function validateCurrentStep() {
         return false;
       }
       return true;
-
     case 2:
       const email = document.getElementById('signupEmail').value.trim();
       if (!email) {
         alert('Por favor, preencha seu e-mail.');
         return false;
       }
-      // Basic email validation
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
         alert('Por favor, insira um e-mail válido.');
         return false;
       }
       return true;
-
     case 3:
       const password = document.getElementById('signupPassword').value;
       const confirmPassword = document.getElementById('signupConfirmPassword').value;
-
       if (!password || !confirmPassword) {
         alert('Por favor, preencha ambos os campos de senha.');
         return false;
       }
-
       if (password.length < 6) {
         alert('A senha deve ter pelo menos 6 caracteres.');
         return false;
       }
-
       if (password !== confirmPassword) {
         alert('As senhas não coincidem.');
         return false;
       }
       return true;
-
     default:
       return true;
   }
@@ -180,79 +156,84 @@ function resetSignupForm() {
   showSignupStep(1);
 }
 
-function handleSubmit(event) {
-  event.preventDefault();
-
-  const formData = new FormData(event.target);
-  const data = Object.fromEntries(formData);
-
-  console.log('Login:', data);
-  
-  // Enviar requisição para o backend do DevSwap
-  fetch('http://localhost:5000/api/users/login', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data)
-  })
-  .then(response => {
-    if (!response.ok) {
-      throw new Error('Credenciais inválidas');
-    }
-    return response.json();
-  })
-  .then(user => {
-    console.log('Login successful:', user);
-    // Armazenar token/session (simplificado)
-    localStorage.setItem('devswap_user', JSON.stringify(user));
+// 🔐 FIREBASE SYNC LOGIC
+async function syncWithBackend(firebaseUser) {
+  try {
+    const idToken = await firebaseUser.getIdToken();
     
-    // Redirecionar para o DevSwap
+    const response = await fetch('http://localhost:5000/api/users/sync', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${idToken}`
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error('Falha ao sincronizar com o banco de dados MySQL');
+    }
+
+    const userData = await response.json();
+    localStorage.setItem('devswap_user', JSON.stringify(userData));
+    localStorage.setItem('firebase_token', idToken);
+    
+    // Sucesso! Redirecionar
     window.location.href = '../devswap/client/index.html';
-  })
-  .catch(error => {
-    console.error('Login error:', error);
-    alert('Erro ao fazer login: ' + error.message);
-  });
-}
-
-function handleSignupSubmit(event) {
-  event.preventDefault();
-
-  // Validate last step
-  if (!validateCurrentStep()) {
-    return;
+  } catch (error) {
+    console.error('Sync Error:', error);
+    alert('Erro ao sincronizar perfil: ' + error.message);
   }
+}
+
+async function handleSubmit(event) {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+  const { email, password } = Object.fromEntries(formData);
+
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    await syncWithBackend(userCredential.user);
+  } catch (error) {
+    console.error('Firebase Login Error:', error);
+    alert('Erro no login: ' + error.message);
+  }
+}
+
+async function handleSignupSubmit(event) {
+  event.preventDefault();
+  if (!validateCurrentStep()) return;
 
   const formData = new FormData(event.target);
-  const data = Object.fromEntries(formData);
+  const { email, password, name } = Object.fromEntries(formData);
 
-  console.log('Cadastro:', data);
-  
-  // Enviar requisição para o backend do DevSwap
-  fetch('http://localhost:5000/api/users/register', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data)
-  })
-  .then(response => {
-    if (!response.ok) {
-      throw new Error('Erro ao cadastrar usuário');
-    }
-    return response.json();
-  })
-  .then(user => {
-    console.log('Cadastro successful:', user);
-    // Armazenar token/session (simplificado)
-    localStorage.setItem('devswap_user', JSON.stringify(user));
-    
-    // Redirecionar para o DevSwap
-    window.location.href = '../devswap/client/index.html';
-  })
-  .catch(error => {
-    console.error('Cadastro error:', error);
-    alert('Erro ao fazer cadastro: ' + error.message);
-  });
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    // Podemos anexar o nome ao perfil do Firebase se necessário, 
+    // mas nosso sync já o cria no MySQL.
+    await syncWithBackend(userCredential.user);
+  } catch (error) {
+    console.error('Firebase Signup Error:', error);
+    alert('Erro no cadastro: ' + error.message);
+  }
 }
+
+async function loginWithGoogle() {
+  try {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+    await syncWithBackend(result.user);
+  } catch (error) {
+    alert('Erro Google: ' + error.message);
+  }
+}
+
+async function loginWithGithub() {
+  try {
+    const provider = new GithubAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+    await syncWithBackend(result.user);
+  } catch (error) {
+    alert('Erro GitHub: ' + error.message);
+  }
+}
+

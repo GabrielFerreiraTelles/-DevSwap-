@@ -10,5 +10,222 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
+}
+
+// User Model
+model User {
+  id                Int      @id @default(autoincrement())
+  firebaseUid       String   @unique
+  name              String
+  email             String   @unique
+  password          String? // For authentication (optional with Firebase)
+  xp                Int      @default(0)
+  currentBadge      String   @default("iniciante")
+  nextBadge         String   @default("promessa")
+  xpForNextBadge    Int      @default(100)
+  projectsCompleted Int      @default(0)
+  rating            Float    @default(0)
+  avatar            String?
+  bio               String?
+  skills            String? // JSON string for MySQL
+  yearsOfExperience Int?
+  education         String?
+  portfolioProjects String? // JSON string for MySQL
+  location          String?
+  website           String?
+  github            String?
+  linkedin          String?
+  activeBadges      String? // JSON string for MySQL
+  unlockedBadges    String? // JSON string for MySQL
+  warnings          Int      @default(0)
+  friendsCount      Int      @default(0)
+  followersCount    Int      @default(0)
+  followingCount    Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relations
+  postedProjects    Project[]       @relation("PostedProjects")
+  acceptedProjects  Project[]       @relation("AcceptedProjects")
+  sentMessages      Message[]       @relation("SentMessages")
+  receivedMessages  Message[]       @relation("ReceivedMessages")
+  conversations1    Conversation[]  @relation("Conversation1")
+  conversations2    Conversation[]  @relation("Conversation2")
+  ratingsGiven      Rating[]        @relation("RatingsGiven")
+  ratingsReceived   Rating[]        @relation("RatingsReceived")
+  socialPosts       SocialPost[]
+  badgeProgress     BadgeProgress[]
+  candidateProjects Candidate[]
+}
+
+// Project Model
+model Project {
+  id                  Int      @id @default(autoincrement())
+  title               String
+  description         String   @db.Text
+  budget              Float
+  originalBudget      Float? // Budget before urgent markup
+  tags                String? // JSON string for MySQL
+  technologies        String? // JSON string for MySQL
+  status              String   @default("open") // open, in-progress, completed, cancelled
+  ownerId             Int
+  deadline            Int // Days
+  urgent              Boolean  @default(false)
+  priority            Int      @default(0)
+  selectedCandidateId Int?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // Relations
+  owner             User                @relation("PostedProjects", fields: [ownerId], references: [id])
+  selectedCandidate User?               @relation("AcceptedProjects", fields: [selectedCandidateId], references: [id])
+  candidates        Candidate[]
+  milestones        Milestone[]
+  attachments       ProjectAttachment[]
+  conversations     Conversation[]
+  messages          Message[]           @relation("ProjectMessages")
+}
+
+// Candidate Model
+model Candidate {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  projectId Int
+  appliedAt DateTime @default(now())
+  status    String   @default("pending") // pending, accepted, rejected
+  message   String?
+
+  // Relations
+  user    User    @relation(fields: [userId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
+}
+
+// Milestone Model
+model Milestone {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String    @db.Text
+  percentage  Int // 25, 50, 75, 100
+  amount      Float
+  status      String    @default("pending") // pending, in-progress, completed, approved
+  deadline    Int // Days for this milestone
+  dueDate     DateTime?
+  projectId   Int
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id])
+}
+
+// Project Attachment Model
+model ProjectAttachment {
+  id         Int      @id @default(autoincrement())
+  fileName   String
+  fileUrl    String
+  fileType   String
+  fileSize   Int
+  uploadedAt DateTime @default(now())
+  projectId  Int
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id])
+}
+
+// Conversation Model
+model Conversation {
+  id                 Int       @id @default(autoincrement())
+  projectId          Int
+  projectTitle       String
+  participant1Id     Int
+  participant2Id     Int
+  createdAt          DateTime  @default(now())
+  lastMessageAt      DateTime  @default(now())
+  lastMessage        String?
+  unreadCount        Int       @default(0)
+  proposalAccepted   Boolean   @default(false)
+  proposalAcceptedAt DateTime?
+  deadline           Int? // Days
+  timerStartedAt     String?
+
+  // Relations
+  project  Project   @relation(fields: [projectId], references: [id])
+  user1    User      @relation("Conversation1", fields: [participant1Id], references: [id])
+  user2    User      @relation("Conversation2", fields: [participant2Id], references: [id])
+  messages Message[]
+}
+
+// Message Model
+model Message {
+  id             Int      @id @default(autoincrement())
+  conversationId Int
+  projectId      Int? // Optional project reference
+  senderId       Int
+  receiverId     Int
+  content        String   @db.Text
+  timestamp      DateTime @default(now())
+
+  // Relations
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+  project      Project?     @relation("ProjectMessages", fields: [projectId], references: [id])
+  sender       User         @relation("SentMessages", fields: [senderId], references: [id])
+  receiver     User         @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  attachments  Attachment[]
+}
+
+// Attachment Model
+model Attachment {
+  id         Int      @id @default(autoincrement())
+  messageId  Int
+  fileName   String
+  fileUrl    String
+  fileType   String
+  fileSize   Int
+  uploadedAt DateTime @default(now())
+
+  // Relations
+  message Message @relation(fields: [messageId], references: [id])
+}
+
+// Rating Model
+model Rating {
+  id        Int      @id @default(autoincrement())
+  raterId   Int
+  ratedId   Int
+  projectId Int
+  rating    Float
+  comment   String?  @db.Text
+  createdAt DateTime @default(now())
+
+  // Relations
+  rater User @relation("RatingsGiven", fields: [raterId], references: [id])
+  rated User @relation("RatingsReceived", fields: [ratedId], references: [id])
+}
+
+// Social Post Model
+model SocialPost {
+  id        Int      @id @default(autoincrement())
+  content   String   @db.Text
+  authorId  Int
+  likes     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  author User @relation(fields: [authorId], references: [id])
+}
+
+// Badge Progress Model (for tracking user badge progress)
+model BadgeProgress {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  badgeId    String
+  current    Int       @default(0) // Current progress (0-100)
+  required   Int       @default(100) // Required progress
+  unlocked   Boolean   @default(false)
+  unlockedAt DateTime?
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, badgeId])
 }
