@@ -6,3 +6,6 @@ Texto Principal / Destaque de Ação: #D8DEE9 (Branco Gelo / Cinza Neve)
 Links / Subtítulos / Ícones: #81A1C1 (Azul Aço / Slate)
 
 Texto Secundário / Comentários: #565F89 (Azul Acinzentado Escuro - Sugerido para manter a hierarquia)
+
+
+.
