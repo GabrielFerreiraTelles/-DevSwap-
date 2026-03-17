@@ -1,0 +1,15 @@
+{
+  "name": "devswap-landing",
+  "version": "1.0.0",
+  "description": "DevSwap Landing Page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "keywords": ["devswap", "landing", "page"],
+  "author": "Gabriel Telles",
+  "license": "MIT"
+}

@@ -23,6 +23,7 @@ window.handleSubmit = handleSubmit;
 window.handleSignupSubmit = handleSignupSubmit;
 window.loginWithGoogle = loginWithGoogle;
 window.loginWithGithub = loginWithGithub;
+window.showFileMessage = showFileMessage;
 
 function toggleFolder(folderId) {
   const content = document.getElementById(`${folderId}Content`);
@@ -235,5 +236,56 @@ async function loginWithGithub() {
   } catch (error) {
     alert('Erro GitHub: ' + error.message);
   }
+}
+
+function showFileMessage(message, type = 'info') {
+  // Create a simple notification system
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    max-width: 300px;
+  `;
+  
+  // Set background color based on type
+  switch(type) {
+    case 'success':
+      notification.style.backgroundColor = '#10b981';
+      break;
+    case 'error':
+      notification.style.backgroundColor = '#ef4444';
+      break;
+    case 'warning':
+      notification.style.backgroundColor = '#f59e0b';
+      break;
+    default:
+      notification.style.backgroundColor = '#3b82f6';
+  }
+  
+  notification.textContent = message;
+  document.body.appendChild(notification);
+  
+  // Animate in
+  setTimeout(() => {
+    notification.style.transform = 'translateX(0)';
+  }, 100);
+  
+  // Remove after 3 seconds
+  setTimeout(() => {
+    notification.style.transform = 'translateX(100%)';
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 300);
+  }, 3000);
 }
 
